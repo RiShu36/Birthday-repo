@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Tiny Birthday Surprise — Dec 27</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fdf7f2;
+      --bg-blush: #fcebf0;
+      --card-white: #ffffff;
+      --ink: #3c262d;
+      --ink-soft: #785862;
+      --rose: #d96b8b;
+      --rose-deep: #b94a6c;
+      --gold: #d4a359;
+      --tape: rgba(244, 206, 189, 0.78);
+      --shadow: 0 18px 45px rgba(92, 46, 62, 0.12);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 15% 12%, #ffeef3 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, #fff0d9 0%, transparent 48%),
+        linear-gradient(160deg, var(--bg-cream) 0%, var(--bg-blush) 100%);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 460px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: 18px 18px 44px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+    }
+
+    .step-dots {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 107, 139, 0.18);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(217, 107, 139, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 20px;
+      background: var(--rose);
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 107, 139, 0.22);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      color: var(--ink);
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(92, 46, 62, 0.08);
+    }
+
+    .step {
+      display: none;
+      animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      flex: 1;
+    }
+
+    .step.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(217, 107, 139, 0.18);
+      border-radius: 28px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h1, h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      margin: 0 0 10px;
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    h1 { font-size: 38px; }
+    h2 { font-size: 32px; }
+
+    .lead {
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      line-height: 1.6;
+      margin: 0 auto 20px;
+      max-width: 34ch;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 26px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+      box-shadow: 0 12px 24px rgba(185, 74, 108, 0.28);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-ghost {
+      margin-top: 10px;
+      background: transparent;
+      border: none;
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 8px 12px;
+    }
+
+    /* Envelope */
+    .envelope-wrap {
+      margin: 24px auto 26px;
+      width: 240px;
+      height: 160px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #f7c5d2, #eab0c1);
+      border-radius: 18px;
+      box-shadow: 0 16px 32px rgba(185, 74, 108, 0.22);
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 92px;
+      background: linear-gradient(180deg, #ffdbe4, #f3b8c9);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.65s ease;
+      z-index: 3;
+    }
+
+    .envelope-wrap.open .env-flap { transform: rotateX(175deg); }
+
+    .env-pocket {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #ffeef3, #f7cbd8);
+      clip-path: polygon(0 35%, 50% 68%, 100% 35%, 100% 100%, 0 100%);
+      border-radius: 18px;
+      z-index: 2;
+    }
+
+    .wax-seal {
+      position: absolute;
+      left: 50%; top: 56%;
+      transform: translate(-50%, -50%);
+      width: 54px; height: 54px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #e46b8d, #9e2f52);
+      color: #fff6f8;
+      display: grid; place-items: center;
+      font-size: 22px;
+      z-index: 4;
+      box-shadow: 0 8px 18px rgba(120, 26, 56, 0.35);
+    }
+
+    /* Countdown */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 18px 0 22px;
+    }
+
+    .time-box {
+      background: #fff6f8;
+      border: 1px solid rgba(217, 107, 139, 0.2);
+      border-radius: 16px;
+      padding: 12px 6px;
+    }
+
+    .time-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--rose-deep);
+    }
+
+    .time-lbl {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    /* Cake */
+    .cake-stage {
+      margin: 16px auto 18px;
+      width: 260px;
+      height: 195px;
+      position: relative;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #fff9fb, #fdebf0);
+      border: 1px dashed rgba(217, 107, 139, 0.35);
+      display: grid;
+      place-items: center;
+      touch-action: none;
+      overflow: hidden;
+    }
+
+    .cake-emoji { font-size: 86px; transition: transform 0.3s ease; }
+    .cake-stage.cut .cake-emoji { transform: scale(1.06); }
+
+    /* Polaroid grid */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 14px 0 20px;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 9px 9px 14px;
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(80, 42, 56, 0.12);
+      position: relative;
+      text-align: center;
+    }
+
+    .polaroid:nth-child(odd) { transform: rotate(-1.5deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.5deg); }
+
+    .tape {
+      width: 54px; height: 14px;
+      background: var(--tape);
+      position: absolute;
+      top: -6px; left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      border-radius: 2px;
+    }
+
+    .polaroid-media {
+      aspect-ratio: 4 / 5;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #ffeef3, #fff4e3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      padding: 8px;
+    }
+
+    .polaroid-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .upload-label {
+      margin-top: 8px;
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--rose-deep);
+      background: #fff1f5;
+      border: 1px solid rgba(217, 107, 139, 0.28);
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 19px;
+      color: var(--ink);
+      margin-top: 8px;
+      line-height: 1.15;
+    }
+
+    .polaroid-sub {
+      font-size: 11px;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    /* Letter */
+    .letter-paper {
+      text-align: left;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 29px,
+          rgba(217, 107, 139, 0.14) 30px
+        ),
+        #fffdf9;
+      border-radius: 18px;
+      padding: 22px 18px;
+      border: 1px solid rgba(212, 163, 89, 0.28);
+      font-family: 'Caveat', cursive;
+      font-size: 23px;
+      line-height: 30px;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    /* Wish list */
+    .wish-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      background: #fff7f9;
+      border: 1px solid rgba(217, 107, 139, 0.2);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-shell">
+    <div class="top-bar">
+      <div class="step-dots" id="stepDots"></div>
+      <button class="icon-btn" id="musicBtn" title="Toggle music" aria-label="Toggle music">🔇</button>
+    </div>
+
+    <!-- Step 1: Welcome -->
+    <section class="step active" data-step="0">
+      <div class="card">
+        <div class="eyebrow">December 27 · Made for You</div>
+        <h1>A Tiny Birthday Surprise</h1>
+        <p class="lead">A quiet little corner of the internet, built only for your smiles, your chaos, and your day.</p>
+        <button class="btn-primary" onclick="goToStep(1)">Begin the surprise →</button>
+      </div>
+    </section>
+
+    <!-- Step 2: Envelope -->
+    <section class="step" data-step="1">
+      <div class="card">
+        <div class="eyebrow">Sealed With Love</div>
+        <h2>Tap the wax seal</h2>
+        <p class="lead">Go ahead—break the seal and step inside.</p>
+        <div class="envelope-wrap" id="envelope" onclick="openEnvelope()">
+          <div class="env-back"></div>
+          <div class="env-flap"></div>
+          <div class="env-pocket"></div>
+          <div class="wax-seal">💌</div>
+        </div>
+        <button class="btn-ghost" onclick="goToStep(0)">← Back</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Countdown -->
+    <section class="step" data-step="2">
+      <div class="card">
+        <div class="eyebrow">The Big Day</div>
+        <h2>December 27</h2>
+        <p class="lead" id="countdownNote">Counting down to your birthday magic.</p>
+        <div class="countdown-grid">
+          <div class="time-box"><div class="time-num" id="cdDays">00</div><div class="time-lbl">Days</div></div>
+          <div class="time-box"><div class="time-num" id="cdHours">00</div><div class="time-lbl">Hours</div></div>
+          <div class="time-box"><div class="time-num" id="cdMins">00</div><div class="time-lbl">Mins</div></div>
+          <div class="time-box"><div class="time-num" id="cdSecs">00</div><div class="time-lbl">Secs</div></div>
+        </div>
+        <button class="btn-primary" onclick="goToStep(3)">Make a wish & cut the cake →</button>
+      </div>
+    </section>
+
+    <!-- Step 4: Cake -->
+    <section class="step" data-step="3">
+      <div class="card">
+        <div class="eyebrow">Birthday Ritual</div>
+        <h2>Swipe across the cake</h2>
+        <p class="lead" id="cakeHint">Drag your finger across the cake to make your first slice.</p>
+        <div class="cake-stage" id="cakeStage">
+          <div class="cake-emoji" id="cakeEmoji">🎂</div>
+        </div>
+        <button class="btn-primary" id="cakeNextBtn" onclick="goToStep(4)" style="opacity:0.65;">Continue to our year →</button>
+      </div>
+    </section>
+
+    <!-- Step 5: 12-Month Polaroids -->
+    <section class="step" data-step="4">
+      <div class="card">
+        <div class="eyebrow">January – December</div>
+        <h2>Moments worth keeping forever</h2>
+        <p class="lead">Month-by-month memories—with exact dates saved for our special days. Tap <strong>+ Add photo</strong> in your browser to preview local gallery shots.</p>
+        <div class="polaroid-grid" id="polaroidGrid"></div>
+        <button class="btn-primary" onclick="goToStep(5)">Read your letter →</button>
+      </div>
+    </section>
+
+    <!-- Step 6: Letter -->
+    <section class="step" data-step="5">
+      <div class="card">
+        <div class="eyebrow">From My Heart</div>
+        <h2>A note for you</h2>
+        <div class="letter-paper">
+          Happy birthday, my favorite drama queen (and forever headache).<br /><br />
+          Thank you for turning ordinary evenings into stories, for every laugh that catches me off guard, and for making every month feel a little warmer.<br /><br />
+          Here is to another year of chaos, chai, road trips, and us.<br /><br />
+          — Always yours, Prince
+        </div>
+        <button class="btn-primary" onclick="goToStep(6)">Open birthday wishes →</button>
+      </div>
+    </section>
+
+    <!-- Step 7: Wishes -->
+    <section class="step" data-step="6">
+      <div class="card">
+        <div class="eyebrow">Little Promises</div>
+        <h2>Wishes for your new year</h2>
+        <div class="wish-item">✨ <span>Late-night drives with zero rush and your favorite playlist.</span></div>
+        <div class="wish-item">🍰 <span>Dessert first, zero guilt, and extra coffee on mornings that start slow.</span></div>
+        <div class="wish-item">🏡 <span>New mornings, new memories, and always a hand to hold.</span></div>
+        <button class="btn-primary" style="margin-top:12px;" onclick="celebrate()">Celebrate & replay 🎉</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const MEMORIES = [
+      { month: 'January', tag: '', file: 'jan.jpg', caption: 'New year, same us' },
+      { month: 'February', tag: '', file: 'feb.jpg', caption: 'Soft mornings' },
+      { month: 'March', tag: '', file: 'mar.jpg', caption: 'Golden hour laughs' },
+      { month: 'April', tag: '', file: 'apr.jpg', caption: 'Little adventures' },
+      { month: 'May', tag: '', file: 'may.jpg', caption: 'Warm evenings' },
+      { month: 'June', tag: '', file: 'jun.jpg', caption: 'Rainy-day chai' },
+      { month: 'July', tag: '', file: 'jul.jpg', caption: 'Side-by-side miles' },
+      { month: 'August', tag: '', file: 'aug.jpg', caption: 'Shared smiles' },
+      { month: 'September', tag: '', file: 'sep.jpg', caption: 'Quiet favorites' },
+      { month: 'October', tag: '', file: 'oct.jpg', caption: 'Festive sparks' },
+      { month: 'November', tag: '', file: '20261108_212140.jpg', caption: 'Family & warmth' },
+      { month: 'December', tag: 'Dec 7 · Our Anniversary · Dec 27 · Your Birthday', file: '20261207_210140.jpg', caption: 'Anniversary glow & your day' }
+    ];
+
+    const totalSteps = 7;
+    let currentStep = 0;
+
+    const dotsEl = document.getElementById('stepDots');
+    for (let i = 0; i < totalSteps; i++) {
+      const d = document.createElement('span');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      dotsEl.appendChild(d);
+    }
+
+    function goToStep(idx) {
+      currentStep = Math.max(0, Math.min(totalSteps - 1, idx));
+      document.querySelectorAll('.step').forEach((s, i) => s.classList.toggle('active', i === currentStep));
+      document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === currentStep));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openEnvelope() {
+      const env = document.getElementById('envelope');
+      env.classList.add('open');
+      launchConfetti(45);
+      setTimeout(() => goToStep(2), 700);
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      let target = new Date(now.getFullYear(), 11, 27, 0, 0, 0);
+      if (now > new Date(now.getFullYear(), 11, 27, 23, 59, 59)) {
+        target = new Date(now.getFullYear() + 1, 11, 27, 0, 0, 0);
+      }
+      const diff = Math.max(0, target - now);
+      const days = Math.floor(diff / 86400000);
+      const hrs = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(hrs).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+      if (now.getMonth() === 11 && now.getDate() === 27) {
+        document.getElementById('countdownNote').textContent = 'It is today! Happy Birthday, love!';
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Cake swipe
+    const cakeStage = document.getElementById('cakeStage');
+    let swipes = 0, pointerDown = false, startX = 0;
+    function handleSwipe(dx) {
+      if (Math.abs(dx) > 45) {
+        swipes++;
+        cakeStage.classList.add('cut');
+        document.getElementById('cakeEmoji').textContent = swipes >= 2 ? '🍰✨' : '🎂✂️';
+        document.getElementById('cakeHint').textContent = swipes >= 2 ? 'Wish locked in! Ready for your memories.' : 'One more swipe to finish cutting!';
+        document.getElementById('cakeNextBtn').style.opacity = '1';
+        launchConfetti(28);
+      }
+    }
+    cakeStage.addEventListener('pointerdown', e => { pointerDown = true; startX = e.clientX; });
+    cakeStage.addEventListener('pointerup', e => {
+      if (!pointerDown) return;
+      pointerDown = false;
+      handleSwipe(e.clientX - startX);
+    });
+
+    // Polaroids
+    const grid = document.getElementById('polaroidGrid');
+    MEMORIES.forEach((m, idx) => {
+      const card = document.createElement('div');
+      card.className = 'polaroid';
+      const storageKey = 'bday_photo_' + idx;
+      const saved = localStorage.getItem(storageKey);
+      const src = saved || m.file;
+
+      card.innerHTML = `
+        <div class="tape"></div>
+        <div class="polaroid-media" id="media_${idx}">
+          <img src="${src}" alt="${m.month}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div style="display:none; flex-direction:column; align-items:center; gap:4px; color:#785862; font-size:12px;">
+            <span style="font-size:24px;">🌸</span>
+            <span>${m.month}</span>
+          </div>
+        </div>
+        <div class="polaroid-caption">${m.month}</div>
+        ${m.tag ? `<div class="polaroid-sub">${m.tag}</div>` : `<div class="polaroid-sub">${m.caption}</div>`}
+        <label class="upload-label">
+          + Add photo
+          <input type="file" accept="image/*" hidden onchange="previewPhoto(event, ${idx})" />
+        </label>
+      `;
+      grid.appendChild(card);
+    });
+
+    function previewPhoto(e, idx) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const container = document.getElementById('media_' + idx);
+        container.innerHTML = `<img src="${reader.result}" alt="Memory ${idx + 1}" />`;
+        try { localStorage.setItem('bday_photo_' + idx, reader.result); } catch (_) {}
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Simple gentle Web Audio chime
+    let audioCtx = null, musicTimer = null, playing = false;
+    const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 783.99];
+    let nIdx = 0;
+    document.getElementById('musicBtn').addEventListener('click', () => {
+      playing = !playing;
+      document.getElementById('musicBtn').textContent = playing ? '🎵' : '🔇';
+      if (playing) {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        musicTimer = setInterval(() => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = notes[nIdx++ % notes.length];
+          gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + 1.15);
+        }, 620);
+      } else {
+        clearInterval(musicTimer);
+      }
+    });
+
+    // Confetti
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+    resize(); addEventListener('resize', resize);
+    function launchConfetti(count = 90) {
+      const colors = ['#d96b8b', '#f7b5c8', '#d4a359', '#ffe3ec', '#fff0c2'];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -15 - Math.random() * 80,
+          r: 4 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 3,
+          vy: 2 + Math.random() * 3.5,
+          color: colors[i % colors.length],
+          rot: Math.random() * Math.PI
+        });
+      }
+    }
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.y < canvas.height + 20);
+      for (const p of particles) {
+        p.x += p.vx; p.y += p.vy; p.rot += 0.08;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.color; ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+        ctx.restore();
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    function celebrate() {
+      launchConfetti(140);
+      setTimeout(() => goToStep(0), 600);
+    }
+  </script>
+</body>
+</html>
