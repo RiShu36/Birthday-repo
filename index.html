@@ -1257,14 +1257,21 @@ const FALLBACK_PUZZLE_SVG = "data:image/svg+xml;charset=utf-8," + encodeURICompo
     <text x='150' y='240' text-anchor='middle' fill='#fae3a8' font-family='serif' font-size='22'>December 27</text>
   </svg>`
 );
-let puzzleImgSrc = 'December.jpg';
+let puzzleImgSrc = 'puzzel.png';
+let puzzleInited = false;
 const testImg = new Image();
-testImg.onerror = () => { puzzleImgSrc = FALLBACK_PUZZLE_SVG; };
-testImg.src = 'December.jpg';
+testImg.onload = () => {
+  puzzleImgSrc = 'puzzel.png';
+  if (puzzleInited) renderPuzzle();
+};
+testImg.onerror = () => {
+  puzzleImgSrc = FALLBACK_PUZZLE_SVG;
+  if (puzzleInited) renderPuzzle();
+};
+testImg.src = 'puzzel.png';
 
 let puzzleOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 let selectedTile = null;
-let puzzleInited = false;
 let puzzleSolved = false;
 
 function initPuzzle() {
