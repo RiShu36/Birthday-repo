@@ -348,39 +348,50 @@
       margin-top: 4px;
     }
 
-    /* Realistic SVG Cake Cutting */
+    /* Clean interactive cake cutting */
     .cake-stage {
-      margin: 12px auto 16px;
+      margin: 14px auto 18px;
       width: 100%;
-      max-width: 320px;
-      height: 235px;
+      max-width: 340px;
+      height: 270px;
       position: relative;
-      border-radius: 24px;
-      background:
-        radial-gradient(circle at 50% 25%, #ffffff 0%, #fff1f5 75%);
-      border: 1px solid rgba(207, 92, 126, 0.25);
-      overflow: hidden;
+      background: transparent;
+      border: none;
+      overflow: visible;
       touch-action: none;
       user-select: none;
+      cursor: grab;
     }
 
+    .cake-stage:active { cursor: grabbing; }
+
     .cake-svg {
-      width: 260px;
-      height: 210px;
+      width: 290px;
+      height: 245px;
       position: absolute;
       left: 50%;
-      bottom: 8px;
+      bottom: 0;
       transform: translateX(-50%);
       overflow: visible;
     }
 
-    .cake-left, .cake-right, .cake-slice {
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    .cake-left, .cake-right, .cake-slice, .candle-left, .candle-right {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
 
-    .cake-stage.sliced .cake-left { transform: translateX(-18px) rotate(-2deg); }
-    .cake-stage.sliced .cake-right { transform: translateX(18px) rotate(2deg); }
-    .cake-stage.sliced .cake-slice { transform: translate(28px, -12px) rotate(6deg); }
+    .cake-stage.sliced .cake-left,
+    .cake-stage.sliced .candle-left {
+      transform: translateX(-24px) rotate(-1.5deg);
+    }
+
+    .cake-stage.sliced .cake-right,
+    .cake-stage.sliced .candle-right {
+      transform: translateX(24px) rotate(1.5deg);
+    }
+
+    .cake-stage.sliced .cake-slice {
+      transform: translate(42px, -8px) rotate(4deg);
+    }
 
     .flame {
       transform-origin: center bottom;
@@ -394,33 +405,14 @@
       100% { transform: scale(1.06) rotate(2deg); }
     }
 
-    .knife-guide {
+    .cut-line-svg {
       position: absolute;
-      top: 22px;
-      left: 16%;
-      right: 16%;
-      height: 2px;
-      border-top: 2px dashed rgba(158, 55, 88, 0.35);
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      transition: opacity 0.3s ease;
+      z-index: 6;
     }
-
-    .knife-blade {
-      position: absolute;
-      top: 8px;
-      left: 14%;
-      font-size: 26px;
-      pointer-events: none;
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12));
-      transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s ease;
-    }
-
-    .cake-stage.sliced .knife-blade {
-      left: 76%;
-      transform: rotate(28deg);
-    }
-
-    .cake-stage.sliced .knife-guide { opacity: 0; }
 
     /* Polaroids */
     .polaroid-grid {
@@ -638,49 +630,68 @@
       <div class="card">
         <div class="eyebrow">Your Birthday Wish</div>
         <h2>Make a wish, then cut it</h2>
-        <p class="lead" id="cakeHint">Drag across the cake from left to right—it stays whole until you slice it.</p>
+        <p class="lead" id="cakeHint">Draw a cut straight through the cake to make your wish.</p>
         <div class="cake-stage" id="cakeStage">
-          <div class="knife-guide"></div>
-          <div class="knife-blade" id="knifeBlade">🔪</div>
-          <svg class="cake-svg" viewBox="0 0 260 205" aria-label="Birthday cake">
+          <svg class="cut-line-svg" viewBox="0 0 340 270" aria-hidden="true">
+            <path id="userCutPath" d="" fill="none" stroke="#9e3758" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+          </svg>
+          <svg class="cake-svg" viewBox="0 0 290 245" aria-label="Birthday cake">
+            <defs>
+              <linearGradient id="spongeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f7c8d6" />
+                <stop offset="100%" stop-color="#e39bb2" />
+              </linearGradient>
+              <linearGradient id="icingGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#ffeef4" />
+              </linearGradient>
+            </defs>
+
             <!-- Plate -->
-            <ellipse cx="130" cy="182" rx="108" ry="15" fill="#f3dce4" />
-            <ellipse cx="130" cy="179" rx="94" ry="11" fill="#ffffff" />
+            <ellipse cx="145" cy="216" rx="118" ry="16" fill="#ead2db" opacity="0.65" />
+            <ellipse cx="145" cy="212" rx="102" ry="12" fill="#ffffff" />
 
             <!-- Left half -->
             <g class="cake-left">
-              <path d="M48 118 L128 118 L128 175 L48 175 Z" fill="#f6c6d4" />
-              <path d="M48 118 Q88 102 128 118 L128 138 Q108 148 92 135 Q74 150 48 134 Z" fill="#fff7f9" />
-              <rect x="48" y="146" width="80" height="9" fill="#e58ca8" opacity="0.55" />
+              <path d="M54 134 L144 134 L144 206 L54 206 Z" fill="url(#spongeGrad)" />
+              <path d="M54 168 L144 168 L144 178 L54 178 Z" fill="#cf5c7e" opacity="0.45" />
+              <path d="M54 134 Q99 116 144 134 L144 156 Q124 167 108 152 Q88 170 54 152 Z" fill="url(#icingGrad)" />
             </g>
 
             <!-- Right half -->
             <g class="cake-right">
-              <path d="M132 118 L212 118 L212 175 L132 175 Z" fill="#eeb2c5" />
-              <path d="M132 118 Q172 102 212 118 L212 134 Q188 149 170 135 Q152 147 132 137 Z" fill="#fff4f8" />
-              <rect x="132" y="146" width="80" height="9" fill="#d96b8b" opacity="0.55" />
+              <path d="M146 134 L236 134 L236 206 L146 206 Z" fill="#df97af" />
+              <path d="M146 168 L236 168 L236 178 L146 178 Z" fill="#b94a6c" opacity="0.45" />
+              <path d="M146 134 Q191 116 236 134 L236 152 Q210 169 190 153 Q168 167 146 156 Z" fill="#fff5f8" />
             </g>
 
             <!-- Sliding slice (reveals only after cut) -->
             <g class="cake-slice" id="cakeSlice" opacity="0">
-              <polygon points="130,116 178,128 178,176 130,170" fill="#ffdce6" stroke="#e58ca8" stroke-width="2" />
-              <circle cx="154" cy="120" r="7" fill="#c93b5b" />
+              <polygon points="145,132 198,144 198,206 145,199" fill="#ffe1ea" stroke="#d96b8b" stroke-width="2" />
+              <path d="M145 167 L198 173 L198 182 L145 177 Z" fill="#cf5c7e" opacity="0.45" />
+              <circle cx="171" cy="136" r="7.5" fill="#c43657" />
             </g>
 
-            <!-- Candles -->
-            <g id="candlesGroup">
-              <rect x="86" y="84" width="10" height="32" rx="4" fill="#ffe29a" />
-              <ellipse class="flame" cx="91" cy="74" rx="5.5" ry="10" fill="#ff9f43" />
+            <!-- Left candle -->
+            <g class="candle-left">
+              <rect x="96" y="92" width="11" height="38" rx="5" fill="#ffe39f" />
+              <ellipse class="flame" cx="101.5" cy="80" rx="6" ry="11" fill="#ff9f43" />
+            </g>
 
-              <rect x="125" y="76" width="10" height="40" rx="4" fill="#ffd1e0" />
-              <ellipse class="flame" cx="130" cy="65" rx="6" ry="11" fill="#ff7b54" />
+            <!-- Center candle -->
+            <g class="candle-left">
+              <rect x="139.5" y="82" width="11" height="48" rx="5" fill="#ffd4e3" />
+              <ellipse class="flame" cx="145" cy="69" rx="6.5" ry="12" fill="#ff7b54" />
+            </g>
 
-              <rect x="164" y="84" width="10" height="32" rx="4" fill="#ffe29a" />
-              <ellipse class="flame" cx="169" cy="74" rx="5.5" ry="10" fill="#ff9f43" />
+            <!-- Right candle -->
+            <g class="candle-right">
+              <rect x="183" y="92" width="11" height="38" rx="5" fill="#ffe39f" />
+              <ellipse class="flame" cx="188.5" cy="80" rx="6" ry="11" fill="#ff9f43" />
             </g>
 
             <!-- Cut seam line (appears only when sliced) -->
-            <line id="cutSeam" x1="130" y1="110" x2="130" y2="177" stroke="#9e3758" stroke-width="2.5" stroke-dasharray="5 4" opacity="0" />
+            <line id="cutSeam" x1="145" y1="124" x2="145" y2="208" stroke="#9e3758" stroke-width="2.5" stroke-dasharray="5 4" opacity="0" />
           </svg>
         </div>
         <button class="btn-primary" id="cakeNextBtn" onclick="goToStep(4)" style="opacity:0.55;">Walk through our year together →</button>
@@ -801,9 +812,18 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Cake cutting only on real horizontal swipe/drag
+    // Freehand cake cutting: cake stays whole until user draws a cut across it
     const cakeStage = document.getElementById('cakeStage');
-    let dragging = false, startX = 0, cutDone = false;
+    const cutPathEl = document.getElementById('userCutPath');
+    let drawing = false, cutDone = false, points = [], totalDist = 0;
+
+    function localPt(e) {
+      const rect = cakeStage.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * 340,
+        y: ((e.clientY - rect.top) / rect.height) * 270
+      };
+    }
 
     function completeCakeCut() {
       if (cutDone) return;
@@ -816,24 +836,45 @@
       document.getElementById('cakeNextBtn').style.opacity = '1';
       spawnParticles(55, 'confetti');
       showToast('Happy Birthday! Wish locked in ♥');
+      setTimeout(() => { cutPathEl.setAttribute('d', ''); }, 650);
     }
 
     cakeStage.addEventListener('pointerdown', (e) => {
-      dragging = true;
-      startX = e.clientX;
+      if (cutDone) return;
+      drawing = true;
+      totalDist = 0;
+      const p = localPt(e);
+      points = [p];
+      cutPathEl.setAttribute('d', `M ${p.x.toFixed(1)} ${p.y.toFixed(1)}`);
       cakeStage.setPointerCapture(e.pointerId);
     });
 
     cakeStage.addEventListener('pointermove', (e) => {
-      if (!dragging || cutDone) return;
-      const dx = Math.max(0, Math.min(200, e.clientX - startX));
-      const pct = 14 + (dx / 200) * 62;
-      document.getElementById('knifeBlade').style.left = pct + '%';
-      if (dx > 85) completeCakeCut();
+      if (!drawing || cutDone) return;
+      const p = localPt(e);
+      const prev = points[points.length - 1];
+      totalDist += Math.hypot(p.x - prev.x, p.y - prev.y);
+      points.push(p);
+      cutPathEl.setAttribute('d', points.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`).join(' '));
+      const minX = Math.min(...points.map(pt => pt.x));
+      const maxX = Math.max(...points.map(pt => pt.x));
+      if (totalDist > 90 && (maxX - minX) > 65) {
+        drawing = false;
+        completeCakeCut();
+      }
     });
 
-    cakeStage.addEventListener('pointerup', () => { dragging = false; });
-    cakeStage.addEventListener('pointercancel', () => { dragging = false; });
+    function endCut() {
+      if (!drawing) return;
+      drawing = false;
+      if (!cutDone) {
+        points = [];
+        cutPathEl.setAttribute('d', '');
+      }
+    }
+
+    cakeStage.addEventListener('pointerup', endCut);
+    cakeStage.addEventListener('pointercancel', endCut);
 
     // Polaroids
     const grid = document.getElementById('polaroidGrid');
@@ -969,7 +1010,7 @@
         document.getElementById('cutSeam').setAttribute('opacity', '0');
         document.getElementById('cakeSlice').setAttribute('opacity', '0');
         document.querySelectorAll('.flame').forEach(f => f.classList.remove('blown'));
-        document.getElementById('cakeHint').textContent = 'Drag across the cake from left to right—it stays whole until you slice it.';
+        document.getElementById('cakeHint').textContent = 'Draw a cut straight through the cake to make your wish.';
         document.getElementById('cakeNextBtn').style.opacity = '0.55';
         document.getElementById('envelope').classList.remove('open');
         goToStep(0);
