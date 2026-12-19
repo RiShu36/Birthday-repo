@@ -439,11 +439,12 @@
     transform: scale(1.2);
   }
 
-  /* Scene 5: 3x3 Photo Swap Puzzle */
+  /* Scene 5: 3x3 Photo Swap Puzzle + Full-Image Solved Reveal */
   .puzzle-board {
+    position: relative;
     width: 264px;
     height: 264px;
-    margin: 14px auto 16px;
+    margin: 14px auto 12px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3, 1fr);
@@ -452,6 +453,13 @@
     border-radius: 16px;
     background: rgba(240, 207, 134, 0.14);
     border: 1px solid rgba(240, 207, 134, 0.28);
+    overflow: hidden;
+    transition: gap 0.5s ease, padding 0.5s ease, box-shadow 0.5s ease;
+  }
+  .puzzle-board.solved {
+    gap: 0;
+    padding: 0;
+    box-shadow: 0 0 28px rgba(240, 207, 134, 0.35);
   }
   .puzzle-tile {
     border-radius: 10px;
@@ -459,12 +467,36 @@
     background-repeat: no-repeat;
     cursor: pointer;
     border: 2px solid transparent;
-    transition: transform 0.18s ease, border-color 0.18s ease;
+    transition: transform 0.18s ease, border-color 0.18s ease, border-radius 0.5s ease;
+  }
+  .puzzle-board.solved .puzzle-tile {
+    border-radius: 0;
+    border-color: transparent;
   }
   .puzzle-tile.selected {
     border-color: var(--gold);
     transform: scale(0.95);
     box-shadow: 0 0 14px var(--gold-glow);
+  }
+  .puzzle-full-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.7s ease;
+  }
+  .puzzle-board.solved .puzzle-full-overlay {
+    opacity: 1;
+  }
+  .puzzle-timer-note {
+    font-size: 12px;
+    color: var(--gold);
+    min-height: 18px;
+    margin: 0;
+    letter-spacing: 0.04em;
   }
 
   /* Scene 6: Love Letter */
@@ -788,10 +820,11 @@
   <section id="scene5" class="scene">
     <div class="card">
       <p class="eyebrow">ONE LAST LITTLE GAME</p>
-      <h2 class="title-serif">Piece us back together</h2>
-      <p class="body-copy">Tap any two tiles to swap them and unlock your birthday letter.</p>
+      <h2 class="title-serif" id="puzzleTitle">Piece us back together</h2>
+      <p class="body-copy" id="puzzleCopy">Tap any two tiles to swap them and unlock your birthday letter.</p>
 
       <div class="puzzle-board" id="puzzleBoard"></div>
+      <p class="puzzle-timer-note" id="puzzleTimerNote"></p>
     </div>
   </section>
 
@@ -1248,6 +1281,7 @@ cubeViewport.addEventListener('pointerup', endCubeDrag);
 cubeViewport.addEventListener('pointercancel', endCubeDrag);
 
 /* ---------- Scene 5: 3x3 Photo Swap Puzzle ---------- */
+const PUZZLE_REVEAL_MS = 120000; // 2 minutes to admire the complete photo after solving
 const FALLBACK_PUZZLE_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
   `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'>
     <defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#1e1438'/><stop offset='100%' stop-color='#4d1b35'/></linearGradient></defs>
@@ -1262,17 +1296,23 @@ let puzzleInited = false;
 const testImg = new Image();
 testImg.onload = () => {
   puzzleImgSrc = 'puzzel.png';
-  if (puzzleInited) renderPuzzle();
+  const overlay = document.getElementById('puzzleFullOverlay');
+  if (overlay) overlay.src = puzzleImgSrc;
+  if (puzzleInited && !puzzleSolved) renderPuzzle();
 };
 testImg.onerror = () => {
   puzzleImgSrc = FALLBACK_PUZZLE_SVG;
-  if (puzzleInited) renderPuzzle();
+  const overlay = document.getElementById('puzzleFullOverlay');
+  if (overlay) overlay.src = puzzleImgSrc;
+  if (puzzleInited && !puzzleSolved) renderPuzzle();
 };
 testImg.src = 'puzzel.png';
 
 let puzzleOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 let selectedTile = null;
 let puzzleSolved = false;
+let puzzleRevealTimer = null;
+let puzzleCountdownInterval = null;
 
 function initPuzzle() {
   if (puzzleInited) return;
@@ -1294,6 +1334,49 @@ function renderPuzzle() {
     tile.onclick = () => onTileClick(posIdx);
     board.appendChild(tile);
   });
+
+  const overlay = document.createElement('img');
+  overlay.id = 'puzzleFullOverlay';
+  overlay.className = 'puzzle-full-overlay';
+  overlay.src = puzzleImgSrc;
+  overlay.alt = 'Completed birthday puzzle';
+  board.appendChild(overlay);
+}
+
+function startSolvedRevealHold() {
+  const board = document.getElementById('puzzleBoard');
+  const note = document.getElementById('puzzleTimerNote');
+  const title = document.getElementById('puzzleTitle');
+  const copy = document.getElementById('puzzleCopy');
+
+  board.classList.add('solved');
+  title.textContent = 'Our picture, complete';
+  copy.textContent = 'Take your time taking it all in—your letter popup will appear shortly.';
+
+  const endAt = Date.now() + PUZZLE_REVEAL_MS;
+  const tickNote = () => {
+    const remSec = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+    const mins = Math.floor(remSec / 60);
+    const secs = String(remSec % 60).padStart(2, '0');
+    note.textContent = `Popup in ${mins}:${secs}`;
+  };
+  tickNote();
+
+  clearInterval(puzzleCountdownInterval);
+  clearTimeout(puzzleRevealTimer);
+
+  puzzleCountdownInterval = setInterval(tickNote, 500);
+  puzzleRevealTimer = setTimeout(() => {
+    clearInterval(puzzleCountdownInterval);
+    note.textContent = '';
+    showUnlockPopup({
+      icon: '💌',
+      title: 'You unlocked my letter',
+      copy: 'Every piece fits together—just like you and me.',
+      btnText: 'Open your letter ✨',
+      onConfirm: () => showScene('scene6')
+    });
+  }, PUZZLE_REVEAL_MS);
 }
 
 function onTileClick(posIdx) {
@@ -1315,15 +1398,7 @@ function onTileClick(posIdx) {
   if (puzzleOrder.every((v, i) => v === i)) {
     puzzleSolved = true;
     burst(window.innerWidth / 2, window.innerHeight / 2, 50);
-    setTimeout(() => {
-      showUnlockPopup({
-        icon: '💌',
-        title: 'You unlocked my letter',
-        copy: 'Every piece fits together—just like you and me.',
-        btnText: 'Open your letter ✨',
-        onConfirm: () => showScene('scene6')
-      });
-    }, 550);
+    startSolvedRevealHold();
   }
 }
 
