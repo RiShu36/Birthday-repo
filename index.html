@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,22 +10,15 @@
   <style>
     :root {
       --gold: #f0d28b;
-      --gold-deep: #c9a152;
-      --rose: #e8b4bc;
-      --glass-bg: rgba(14, 12, 26, 0.36);
-      --glass-border: rgba(240, 210, 139, 0.24);
-      --ink: #5a1616;
+      --glass-bg: rgba(14, 12, 26, 0.34);
+      --glass-border: rgba(240, 210, 139, 0.25);
+      --ink: #7c2424;
       --parchment-light: #f6ebd1;
       --parchment-mid: #ebd6ad;
-      --parchment-dark: #d2b482;
+      --parchment-dark: #d4b582;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       width: 100%;
@@ -37,22 +29,8 @@
       font-family: 'Inter', sans-serif;
     }
 
-    #skyCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    #lanternLayer {
-      position: fixed;
-      inset: 0;
-      z-index: 30;
-      pointer-events: none;
-      overflow: hidden;
-    }
+    #skyCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    #lanternLayer { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
 
     .app-shell {
       position: relative;
@@ -73,620 +51,219 @@
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
       border-radius: 28px;
-      padding: 28px 22px 26px;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      padding: 26px 20px 24px;
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       text-align: center;
       position: relative;
     }
-
     .glass-card::-webkit-scrollbar { width: 0; height: 0; }
 
-    .scene {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      animation: sceneFadeIn 0.7s ease forwards;
-    }
-
+    .scene { display: none; flex-direction: column; align-items: center; animation: sceneFadeIn 0.65s ease forwards; }
     .scene.active { display: flex; }
 
     @keyframes sceneFadeIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 10px;
-      opacity: 0.9;
-    }
-
+    .eyebrow { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
     .title-gold {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.1rem, 8vw, 2.85rem);
+      font-size: clamp(2.05rem, 8vw, 2.8rem);
       font-weight: 600;
       line-height: 1.08;
-      background: linear-gradient(135deg, #fff5d9 0%, #f0d28b 42%, #d8a956 75%, #fff0c8 100%);
+      background: linear-gradient(135deg, #fff5d9 0%, #f0d28b 45%, #d8a956 78%, #fff0c8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      background-clip: text;
-      filter: drop-shadow(0 0 18px rgba(240, 210, 139, 0.28));
       margin-bottom: 8px;
     }
-
-    .script-sub {
-      font-family: 'Caveat', cursive;
-      font-size: 1.65rem;
-      color: var(--gold);
-      line-height: 1.2;
-      margin-bottom: 22px;
-      text-shadow: 0 2px 12px rgba(240, 210, 139, 0.22);
-    }
-
-    .body-copy {
-      font-size: 0.95rem;
-      line-height: 1.65;
-      color: rgba(244, 239, 230, 0.88);
-      max-width: 340px;
-      margin: 0 auto 22px;
-    }
+    .script-sub { font-family: 'Caveat', cursive; font-size: 1.65rem; color: var(--gold); line-height: 1.2; margin-bottom: 20px; }
+    .body-copy { font-size: 0.94rem; line-height: 1.62; color: rgba(244, 239, 230, 0.88); max-width: 340px; margin: 0 auto 20px; }
 
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      width: 100%;
-      padding: 15px 22px;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #19130a;
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      width: 100%; padding: 14px 22px; border-radius: 999px; border: none; cursor: pointer;
+      font-size: 0.95rem; font-weight: 600; color: #19130a;
       background: linear-gradient(135deg, #f6dfa4 0%, #e6be6c 100%);
       box-shadow: 0 10px 26px rgba(240, 210, 139, 0.28);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
-
-    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(240, 210, 139, 0.36); }
-    .btn-primary:active { transform: scale(0.98); }
 
     .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 10px 18px;
-      border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 16px; border-radius: 999px;
       border: 1px solid rgba(240, 210, 139, 0.38);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--gold);
-      font-size: 0.84rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
+      background: rgba(255, 255, 255, 0.04); color: var(--gold); font-size: 0.84rem; cursor: pointer;
     }
 
-    .btn-ghost:hover { background: rgba(240, 210, 139, 0.12); }
+    /* Countdown */
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; margin-bottom: 20px; }
+    .count-box { border-radius: 16px; padding: 13px 6px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(240, 210, 139, 0.2); }
+    .count-num { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 4px; }
+    .count-label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(244, 239, 230, 0.65); }
 
-    /* Scene 0: Countdown */
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      width: 100%;
-      margin-bottom: 22px;
-    }
-
-    .count-box {
-      border-radius: 16px;
-      padding: 14px 6px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(240, 210, 139, 0.2);
-      backdrop-filter: blur(6px);
-    }
-
-    .count-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.95rem;
-      font-weight: 700;
-      color: var(--gold);
-      line-height: 1;
-      margin-bottom: 5px;
-    }
-
-    .count-label {
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(244, 239, 230, 0.65);
-    }
-
-    /* Scene 1: 3D Envelope */
+    /* Envelope (SVG-backed geometry so mobile never clips or distorts) */
     .envelope-stage {
-      width: 280px;
-      height: 205px;
-      margin: 18px auto 22px;
-      perspective: 1100px;
+      position: relative;
+      width: 290px;
+      height: 230px;
+      margin: 26px auto 18px;
+      perspective: 1200px;
       cursor: pointer;
-      position: relative;
-    }
-
-    .envelope-body {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 10px;
-      background: linear-gradient(160deg, #ead8b8, #d4b88e);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
     }
 
     .envelope-note {
       position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 14px;
-      height: 150px;
-      border-radius: 8px;
-      background: linear-gradient(180deg, #fbf3e1, #efe0bf);
-      color: #4f2c1f;
-      padding: 18px 14px;
+      left: 22px;
+      right: 22px;
+      top: 44px;
+      height: 146px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #fcf5e6, #efe0bf);
+      color: #5b2626;
+      padding: 16px 14px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
+      text-align: center;
       font-family: 'Caveat', cursive;
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       line-height: 1.25;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
-      transform: translateY(0);
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
       z-index: 2;
+      transform: translateY(14px);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
     }
 
-    .envelope-pocket {
+    .envelope-back {
       position: absolute;
-      inset: 0;
-      border-radius: 10px;
-      overflow: hidden;
-      z-index: 3;
-      pointer-events: none;
+      left: 0; right: 0; bottom: 0;
+      height: 182px;
+      border-radius: 12px;
+      background: linear-gradient(165deg, #dfcaa6, #c6a87b);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+      z-index: 1;
     }
 
-    .envelope-pocket::before,
-    .envelope-pocket::after {
-      content: '';
+    .envelope-front-svg {
       position: absolute;
-      bottom: 0;
-      width: 0;
-      height: 0;
-      border-style: solid;
-    }
-
-    .envelope-pocket::before {
-      left: 0;
-      border-width: 102px 0 103px 142px;
-      border-color: transparent transparent transparent #dfc59c;
-    }
-
-    .envelope-pocket::after {
-      right: 0;
-      border-width: 102px 142px 103px 0;
-      border-color: transparent #d7bb90 transparent transparent;
-    }
-
-    .envelope-bottom {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 0;
-      border-style: solid;
-      border-width: 0 140px 108px 140px;
-      border-color: transparent transparent #e6cfa9 transparent;
+      left: 0; right: 0; bottom: 0;
+      width: 290px; height: 182px;
       z-index: 4;
       pointer-events: none;
-      border-radius: 0 0 10px 10px;
     }
 
-    .envelope-flap {
+    .envelope-flap-svg {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 0;
-      height: 0;
-      border-style: solid;
-      border-width: 112px 140px 0 140px;
-      border-color: #eedcbd transparent transparent transparent;
-      transform-origin: top center;
+      left: 0; top: 48px;
+      width: 290px; height: 104px;
+      transform-origin: 50% 0%;
       transform: rotateX(0deg);
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 5;
-      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.16));
+      pointer-events: none;
     }
 
     .wax-seal {
       position: absolute;
-      top: 86px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 48px;
-      height: 48px;
+      left: 50%; top: 122px;
+      transform: translate(-50%, -50%);
+      width: 48px; height: 48px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #b53636, #7a1919 72%);
-      border: 2px solid rgba(240, 210, 139, 0.55);
+      background: radial-gradient(circle at 35% 30%, #b93838, #781717 72%);
+      border: 2px solid rgba(240, 210, 139, 0.6);
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
       z-index: 6;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-
-    .envelope-stage.opened .wax-seal {
-      opacity: 0;
-      transform: translateX(-50%) scale(0.75);
-      pointer-events: none;
-    }
-
-    .envelope-stage.opened .envelope-flap {
-      transform: rotateX(180deg);
-      z-index: 1;
-    }
-
-    .envelope-stage.opened .envelope-note {
-      transform: translateY(-88px);
-      z-index: 7;
-    }
-
-    /* Scene 2: Two-Tier Cake + Free-Angle Slice */
-    .cake-stage {
-      position: relative;
-      width: 300px;
-      height: 235px;
-      margin: 8px auto 12px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      touch-action: none;
-      user-select: none;
-      cursor: pointer;
-    }
-
-    .cake-assembly {
-      position: relative;
-      width: 240px;
-      height: 215px;
-      overflow: visible;
-    }
-
-    .cake-half {
-      position: absolute;
-      inset: 0;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
-      overflow: visible;
-    }
-
-    .cake-plate {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 224px;
-      height: 22px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, #fff3da 0%, #e5d2ab 60%, #bfa67b 100%);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
-    }
-
-    .tier-bottom {
-      position: absolute;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 176px;
-      height: 54px;
-      border-radius: 10px 10px 12px 12px;
-      background: linear-gradient(180deg, #e7a9bb 0%, #d2849b 100%);
-      box-shadow: inset 0 -6px 10px rgba(0, 0, 0, 0.14);
-    }
-
-    .tier-bottom::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 15px;
-      border-radius: 10px 10px 8px 8px;
-      background: linear-gradient(180deg, #fff8ee, #f3e6d3);
-    }
-
-    .tier-top {
-      position: absolute;
-      bottom: 70px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 128px;
-      height: 46px;
-      border-radius: 10px 10px 8px 8px;
-      background: linear-gradient(180deg, #ecb2c3 0%, #d68aa1 100%);
-    }
-
-    .tier-top::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 14px;
-      border-radius: 10px 10px 7px 7px;
-      background: linear-gradient(180deg, #fffaf2, #f5e9d7);
-    }
-
-    .candles-row {
-      position: absolute;
-      bottom: 114px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 96px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-    }
-
-    .candle {
-      position: relative;
-      width: 10px;
-      height: 36px;
-      border-radius: 4px 4px 2px 2px;
-      background: linear-gradient(90deg, #f3e4bd, #fff8e8 50%, #e4cf9b);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    }
-
-    .candle::before {
-      content: '';
-      position: absolute;
-      top: -6px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 2px;
-      height: 7px;
-      background: #2b1d14;
-      border-radius: 2px;
-    }
-
-    .flame {
-      position: absolute;
-      top: -22px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 12px;
-      height: 18px;
-      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-      background: radial-gradient(circle at 50% 70%, #ffffff 0%, #ffe680 35%, #ff9924 72%, rgba(255, 110, 0, 0) 100%);
-      box-shadow: 0 0 18px rgba(255, 185, 70, 0.9), 0 0 34px rgba(255, 150, 40, 0.5);
-      animation: flicker 0.22s infinite alternate ease-in-out;
+      display: flex; align-items: center; justify-content: center;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
-    .candle.blown .flame {
-      opacity: 0;
-      transform: translateX(-50%) scale(0.2);
-      animation: none;
-    }
+    .envelope-stage.opened .wax-seal { opacity: 0; transform: translate(-50%, -50%) scale(0.65); }
+    .envelope-stage.opened .envelope-flap-svg { transform: rotateX(-176deg); z-index: 1; }
+    .envelope-stage.opened .envelope-note { transform: translateY(-48px); z-index: 3; }
 
-    @keyframes flicker {
-      from { transform: translateX(-50%) rotate(-3deg) scaleY(1); }
-      to { transform: translateX(-50%) rotate(3deg) scaleY(1.08); }
+    /* Cake */
+    .cake-stage {
+      position: relative; width: 300px; height: 235px; margin: 6px auto 10px;
+      display: flex; align-items: flex-end; justify-content: center; touch-action: none; user-select: none; cursor: pointer;
     }
-
-    .smoke-wisp {
-      position: absolute;
-      top: -20px;
-      left: 50%;
-      width: 6px;
-      height: 30px;
-      border-radius: 50%;
-      opacity: 0;
-      pointer-events: none;
-      background: radial-gradient(circle, rgba(235, 232, 240, 0.8), rgba(200, 198, 212, 0));
-      filter: blur(2px);
-    }
-
-    .candle.blown .smoke-wisp {
-      animation: smokeRise 1.9s ease-out forwards;
-    }
-
-    @keyframes smokeRise {
-      0% { opacity: 0.75; transform: translate(-50%, 0) scale(0.7); }
-      45% { opacity: 0.5; transform: translate(-30%, -26px) scale(1.7); }
-      100% { opacity: 0; transform: translate(-75%, -62px) scale(2.8); }
-    }
-
-    #slashCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 12;
-    }
-
-    .wish-reveal {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      margin-top: 8px;
-      animation: sceneFadeIn 0.6s ease forwards;
-    }
-
+    .cake-assembly { position: relative; width: 240px; height: 215px; overflow: visible; }
+    .cake-half { position: absolute; inset: 0; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); overflow: visible; }
+    .cake-plate { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 224px; height: 22px; border-radius: 50%; background: radial-gradient(ellipse at center, #fff3da 0%, #e5d2ab 60%, #bfa67b 100%); }
+    .tier-bottom { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); width: 176px; height: 54px; border-radius: 10px 10px 12px 12px; background: linear-gradient(180deg, #e7a9bb 0%, #d2849b 100%); }
+    .tier-bottom::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 15px; border-radius: 10px 10px 8px 8px; background: linear-gradient(180deg, #fff8ee, #f3e6d3); }
+    .tier-top { position: absolute; bottom: 70px; left: 50%; transform: translateX(-50%); width: 128px; height: 46px; border-radius: 10px 10px 8px 8px; background: linear-gradient(180deg, #ecb2c3 0%, #d68aa1 100%); }
+    .tier-top::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 14px; border-radius: 10px 10px 7px 7px; background: linear-gradient(180deg, #fffaf2, #f5e9d7); }
+    .candles-row { position: absolute; bottom: 114px; left: 50%; transform: translateX(-50%); width: 96px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .candle { position: relative; width: 10px; height: 36px; border-radius: 4px 4px 2px 2px; background: linear-gradient(90deg, #f3e4bd, #fff8e8 50%, #e4cf9b); }
+    .flame { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); width: 12px; height: 18px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; background: radial-gradient(circle at 50% 70%, #fff 0%, #ffe680 35%, #ff9924 72%, rgba(255,110,0,0) 100%); box-shadow: 0 0 18px rgba(255,185,70,0.9); animation: flicker 0.22s infinite alternate ease-in-out; transition: opacity 0.35s ease, transform 0.35s ease; }
+    .candle.blown .flame { opacity: 0; transform: translateX(-50%) scale(0.2); animation: none; }
+    @keyframes flicker { from { transform: translateX(-50%) rotate(-3deg) scaleY(1); } to { transform: translateX(-50%) rotate(3deg) scaleY(1.08); } }
+    .smoke-wisp { position: absolute; top: -20px; left: 50%; width: 6px; height: 30px; border-radius: 50%; opacity: 0; pointer-events: none; background: radial-gradient(circle, rgba(235,232,240,0.82), rgba(200,198,212,0)); filter: blur(2px); }
+    .candle.blown .smoke-wisp { animation: smokeRise 1.9s ease-out forwards; }
+    @keyframes smokeRise { 0% { opacity: 0.78; transform: translate(-50%,0) scale(0.7); } 50% { opacity: 0.5; transform: translate(-25%,-28px) scale(1.8); } 100% { opacity: 0; transform: translate(-75%,-64px) scale(2.8); } }
+    #slashCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 12; }
+    .wish-reveal { display: none; flex-direction: column; align-items: center; margin-top: 8px; }
     .wish-reveal.show { display: flex; }
 
-    /* Scene 3: Cube of Moments */
-    .cube-stage {
-      width: 200px;
-      height: 200px;
-      margin: 22px auto 26px;
-      perspective: 900px;
-      touch-action: none;
-      cursor: grab;
-    }
-
-    .cube-stage:active { cursor: grabbing; }
-
-    .cube {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      transform-style: preserve-3d;
-      transform: rotateX(-14deg) rotateY(22deg);
-    }
-
+    /* Cube of Moments */
+    .cube-stage { width: 204px; height: 204px; margin: 18px auto 22px; perspective: 920px; touch-action: none; cursor: grab; }
+    .cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transform: rotateX(-14deg) rotateY(22deg); }
     .cube-face {
-      position: absolute;
-      width: 200px;
-      height: 200px;
-      border-radius: 16px;
-      border: 1.5px solid rgba(240, 210, 139, 0.5);
-      overflow: hidden;
+      position: absolute; width: 204px; height: 204px; border-radius: 16px;
+      border: 1.5px solid rgba(240, 210, 139, 0.55); overflow: hidden;
       background: linear-gradient(145deg, #1b162f, #2d2142);
-      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.45);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
+      display: flex; align-items: flex-end; justify-content: center;
     }
+    .cube-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .cube-caption { position: relative; z-index: 2; width: 100%; padding: 8px 10px; background: linear-gradient(180deg, transparent, rgba(8,6,18,0.86)); font-family: 'Cormorant Garamond', serif; color: var(--gold); }
+    .face-front  { transform: rotateY(0deg) translateZ(102px); }
+    .face-right  { transform: rotateY(90deg) translateZ(102px); }
+    .face-back   { transform: rotateY(180deg) translateZ(102px); }
+    .face-left   { transform: rotateY(-90deg) translateZ(102px); }
+    .face-top    { transform: rotateX(90deg) translateZ(102px); }
+    .face-bottom { transform: rotateX(-90deg) translateZ(102px); }
 
-    .cube-face img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    /* Puzzle */
+    .puzzle-wrap { position: relative; width: 276px; height: 276px; margin: 10px auto 14px; border-radius: 16px; overflow: hidden; border: 1.5px solid rgba(240,210,139,0.4); }
+    .puzzle-board { width: 100%; height: 100%; display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(3,1fr); gap: 2px; background: rgba(240,210,139,0.16); }
+    .puzzle-tile { width: 100%; height: 100%; background-repeat: no-repeat; background-size: 276px 276px; cursor: pointer; }
+    .puzzle-tile.selected { outline: 2px solid var(--gold); transform: scale(0.94); z-index: 2; }
+    .puzzle-complete-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity 0.8s ease; }
+    .puzzle-wrap.solved .puzzle-complete-img { opacity: 1; }
+    .puzzle-actions { display: flex; gap: 10px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
 
-    .cube-caption {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      padding: 8px 10px;
-      background: linear-gradient(180deg, transparent, rgba(8, 6, 18, 0.85));
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-    }
-
-    .face-front  { transform: rotateY(0deg) translateZ(100px); }
-    .face-back   { transform: rotateY(180deg) translateZ(100px); }
-    .face-right  { transform: rotateY(90deg) translateZ(100px); }
-    .face-left   { transform: rotateY(-90deg) translateZ(100px); }
-    .face-top    { transform: rotateX(90deg) translateZ(100px); }
-    .face-bottom { transform: rotateX(-90deg) translateZ(100px); }
-
-    /* Scene 4: 3x3 Puzzle */
-    .puzzle-wrap {
-      position: relative;
-      width: 276px;
-      height: 276px;
-      margin: 12px auto 16px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1.5px solid rgba(240, 210, 139, 0.4);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-    }
-
-    .puzzle-board {
-      width: 100%;
-      height: 100%;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(3, 1fr);
-      gap: 2px;
-      background: rgba(240, 210, 139, 0.16);
-    }
-
-    .puzzle-tile {
-      width: 100%;
-      height: 100%;
-      background-repeat: no-repeat;
-      background-size: 276px 276px;
-      cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .puzzle-tile.selected {
-      transform: scale(0.94);
-      outline: 2px solid var(--gold);
-      z-index: 2;
-    }
-
-    .puzzle-complete-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.8s ease;
-    }
-
-    .puzzle-wrap.solved .puzzle-complete-img {
-      opacity: 1;
-    }
-
-    .puzzle-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* Scene 5: Parchment Letter + Double-Dipping Quill */
+    /* Parchment Diary Letter */
     .parchment {
-      position: relative;
-      width: 100%;
-      min-height: 310px;
-      padding: 26px 20px 64px;
-      border-radius: 14px;
-      text-align: left;
+      position: relative; width: 100%; min-height: 330px; padding: 26px 20px 72px; border-radius: 14px; text-align: left;
       background:
-        radial-gradient(circle at 20% 15%, rgba(255, 250, 236, 0.9), transparent 55%),
-        radial-gradient(circle at 80% 85%, rgba(196, 158, 102, 0.35), transparent 55%),
-        linear-gradient(160deg, var(--parchment-light), var(--parchment-mid) 60%, var(--parchment-dark));
+        radial-gradient(circle at 18% 14%, rgba(255,251,240,0.92), transparent 55%),
+        radial-gradient(circle at 82% 86%, rgba(190,152,96,0.34), transparent 55%),
+        linear-gradient(160deg, var(--parchment-light), var(--parchment-mid) 62%, var(--parchment-dark));
       color: var(--ink);
       border: 1px solid rgba(138, 98, 48, 0.45);
-      box-shadow: inset 0 0 28px rgba(124, 86, 36, 0.25), 0 16px 36px rgba(0, 0, 0, 0.45);
-      margin-bottom: 18px;
-      overflow: hidden;
+      box-shadow: inset 0 0 28px rgba(124, 86, 36, 0.24), 0 16px 36px rgba(0, 0, 0, 0.45);
+      margin-bottom: 16px;
     }
 
     #letterText {
       font-family: 'Caveat', cursive;
       font-size: 27px;
       font-weight: 600;
-      line-height: 1.42;
+      line-height: 1.44;
       color: var(--ink);
       white-space: pre-wrap;
-      min-height: 165px;
+      min-height: 185px;
     }
 
     #letterSig {
       font-family: 'Caveat', cursive;
       font-size: 29px;
       font-weight: 700;
-      color: #7c2424;
-      margin-top: 18px;
+      color: var(--ink);
+      margin-top: 16px;
       text-align: right;
       min-height: 38px;
     }
@@ -694,87 +271,37 @@
     .ink-dock {
       position: absolute;
       right: 16px;
-      bottom: 12px;
+      bottom: 14px;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       gap: 10px;
       pointer-events: none;
     }
 
     #quillSvg {
-      width: 42px;
-      height: 42px;
-      transform-origin: 4px 38px;
+      width: 44px; height: 44px;
+      transform-origin: 6px 38px;
       transition: transform 0.35s ease;
     }
+    #quillSvg.dipping { transform: translate(24px, 8px) rotate(-20deg); }
 
-    #quillSvg.dipping {
-      transform: translate(18px, 8px) rotate(-18deg) scale(0.96);
-    }
-
-    /* Scene 6: Release Wishes */
-    .wish-input {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(240, 210, 139, 0.35);
-      background: rgba(255, 255, 255, 0.06);
-      color: #fff6e6;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.94rem;
-      outline: none;
-      margin-bottom: 12px;
-    }
-
-    .wish-input::placeholder { color: rgba(244, 239, 230, 0.48); }
-
-    .sky-lantern {
+    .ink-status {
       position: absolute;
-      bottom: -110px;
-      width: 46px;
-      height: 58px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      animation: lanternFloat linear forwards;
-      pointer-events: none;
+      left: 20px;
+      bottom: 18px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.15rem;
+      color: rgba(124, 36, 36, 0.72);
+      opacity: 0;
+      transition: opacity 0.25s ease;
     }
+    .ink-status.visible { opacity: 1; }
 
-    .lantern-body {
-      width: 40px;
-      height: 48px;
-      border-radius: 18px 18px 10px 10px;
-      background: radial-gradient(circle at 50% 68%, #fffbe0 0%, #ffd473 36%, #e3822d 80%, #9f4412 100%);
-      box-shadow: 0 0 24px rgba(255, 195, 90, 0.95), 0 0 46px rgba(240, 140, 45, 0.55);
-      position: relative;
-    }
-
-    .lantern-body::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 18px;
-      height: 5px;
-      border-radius: 3px;
-      background: #4e230d;
-    }
-
-    .lantern-tag {
-      margin-top: 8px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(14, 12, 26, 0.72);
-      border: 1px solid rgba(240, 210, 139, 0.45);
-      color: #fff2ce;
-      font-size: 11px;
-      white-space: nowrap;
-      max-width: 180px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
+    /* Lanterns */
+    .wish-input { width: 100%; padding: 13px 16px; border-radius: 14px; border: 1px solid rgba(240,210,139,0.35); background: rgba(255,255,255,0.06); color: #fff6e6; font-size: 0.94rem; outline: none; margin-bottom: 12px; }
+    .sky-lantern { position: absolute; bottom: -110px; width: 46px; height: 58px; display: flex; flex-direction: column; align-items: center; animation: lanternFloat linear forwards; pointer-events: none; }
+    .lantern-body { width: 40px; height: 48px; border-radius: 18px 18px 10px 10px; background: radial-gradient(circle at 50% 68%, #fffbe0 0%, #ffd473 36%, #e3822d 80%, #9f4412 100%); box-shadow: 0 0 26px rgba(255,195,90,0.95), 0 0 48px rgba(240,140,45,0.6); }
+    .lantern-tag { margin-top: 8px; padding: 3px 9px; border-radius: 999px; background: rgba(14,12,26,0.75); border: 1px solid rgba(240,210,139,0.45); color: #fff2ce; font-size: 11px; white-space: nowrap; }
     @keyframes lanternFloat {
       0% { transform: translateY(0) translateX(0) scale(0.85); opacity: 0; }
       8% { opacity: 1; }
@@ -789,60 +316,53 @@
 
   <main class="app-shell">
     <section class="glass-card">
-      <!-- Scene 0: Home / Countdown -->
+      <!-- Scene 0 -->
       <div class="scene active" id="scene0">
         <h1 class="title-gold">Happy Birthday</h1>
         <p class="script-sub">to my favorite person in the universe</p>
-
         <div class="countdown-grid">
           <div class="count-box"><div class="count-num" id="cdDays">00</div><div class="count-label">Days</div></div>
           <div class="count-box"><div class="count-num" id="cdHours">00</div><div class="count-label">Hrs</div></div>
           <div class="count-box"><div class="count-num" id="cdMins">00</div><div class="count-label">Min</div></div>
           <div class="count-box"><div class="count-num" id="cdSecs">00</div><div class="count-label">Sec</div></div>
         </div>
-
-        <p class="body-copy">
-          I made a quiet little celebration under the stars just for you—our year together, a few surprises, and everything I want to say tonight.
-        </p>
-
-        <button class="btn-primary" id="startBtn">
-          <span>Open your birthday surprise</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-        </button>
+        <p class="body-copy">I made a quiet little celebration under the stars just for you—our year together, a few surprises, and everything I want to say tonight.</p>
+        <button class="btn-primary" id="startBtn">Open your birthday surprise</button>
       </div>
 
-      <!-- Scene 1: Wax-Sealed Envelope -->
+      <!-- Scene 1: Envelope -->
       <div class="scene" id="scene1">
         <p class="eyebrow">First Surprise</p>
         <h2 class="title-gold">A note for you</h2>
         <p class="body-copy">Tap the wax seal to open your envelope.</p>
 
         <div class="envelope-stage" id="envelopeStage">
-          <div class="envelope-body">
-            <div class="envelope-note">
-              For the one who makes<br />every ordinary day feel<br />like magic.
-            </div>
-            <div class="envelope-pocket"></div>
-            <div class="envelope-bottom"></div>
-            <div class="envelope-flap"></div>
-            <div class="wax-seal" aria-label="Wax seal">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="#f0d28b"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-            </div>
+          <div class="envelope-back"></div>
+          <div class="envelope-note">For the one who makes<br />every ordinary day feel<br />like magic.</div>
+
+          <svg class="envelope-flap-svg" viewBox="0 0 290 104" fill="none">
+            <path d="M0 0 L290 0 L145 102 Z" fill="#eedcbd" stroke="#d5ba8d" stroke-width="1.2" />
+          </svg>
+
+          <svg class="envelope-front-svg" viewBox="0 0 290 182" fill="none">
+            <path d="M0 0 L145 104 L0 182 Z" fill="#dfc59c" />
+            <path d="M290 0 L145 104 L290 182 Z" fill="#d5b88c" />
+            <path d="M0 182 L145 78 L290 182 Z" fill="#e8d2ae" />
+          </svg>
+
+          <div class="wax-seal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#f0d28b"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
           </div>
         </div>
 
-        <button class="btn-primary" id="toCakeBtn" style="display:none;">
-          <span>Make a wish</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-        </button>
+        <button class="btn-primary" id="toCakeBtn" style="display:none;">Make a wish</button>
       </div>
 
-      <!-- Scene 2: Candlelight Cake -->
+      <!-- Scene 2: Cake -->
       <div class="scene" id="scene2">
         <p class="eyebrow">Candlelight Wish</p>
         <h2 class="title-gold" id="cakeHeading">Make a wish &amp; blow</h2>
         <p class="body-copy" id="cakeHint">Tap the candles to blow them out in one gentle breath.</p>
-
         <div class="cake-stage" id="cakeStage">
           <div class="cake-assembly" id="cakeAssembly">
             <div class="cake-half" id="cakeHalfLeft">
@@ -868,89 +388,68 @@
           </div>
           <canvas id="slashCanvas" width="300" height="235"></canvas>
         </div>
-
         <div class="wish-reveal" id="wishReveal">
           <p class="script-sub" style="margin-bottom:14px;">Wish made</p>
-          <button class="btn-primary" id="toCubeBtn">
-            <span>Open Cube of Moments</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-          </button>
+          <button class="btn-primary" id="toCubeBtn">Open Cube of Moments</button>
         </div>
       </div>
 
-      <!-- Scene 3: Cube of Moments -->
+      <!-- Scene 3: Cube -->
       <div class="scene" id="scene3">
         <p class="eyebrow">Our Year Together</p>
         <h2 class="title-gold">Cube of Moments</h2>
-        <p class="body-copy">Drag to spin through our memories.</p>
-
+        <p class="body-copy" id="cubeHint">Drag to spin through our memories.</p>
         <div class="cube-stage" id="cubeStage">
           <div class="cube" id="memoryCube">
-            <div class="cube-face face-front"><img alt="January" /><span class="cube-caption">January</span></div>
-            <div class="cube-face face-right"><img alt="March" /><span class="cube-caption">March</span></div>
-            <div class="cube-face face-back"><img alt="May" /><span class="cube-caption">May</span></div>
-            <div class="cube-face face-left"><img alt="July" /><span class="cube-caption">July</span></div>
-            <div class="cube-face face-top"><img alt="September" /><span class="cube-caption">September</span></div>
-            <div class="cube-face face-bottom"><img alt="November" /><span class="cube-caption">November</span></div>
+            <div class="cube-face face-front"><img data-base="jan" alt="January" /><span class="cube-caption">January</span></div>
+            <div class="cube-face face-right"><img data-base="mar" alt="March" /><span class="cube-caption">March</span></div>
+            <div class="cube-face face-back"><img data-base="may" alt="May" /><span class="cube-caption">May</span></div>
+            <div class="cube-face face-left"><img data-base="jul" alt="July" /><span class="cube-caption">July</span></div>
+            <div class="cube-face face-top"><img data-base="sep" alt="September" /><span class="cube-caption">September</span></div>
+            <div class="cube-face face-bottom"><img data-base="nov" alt="November" /><span class="cube-caption">November</span></div>
           </div>
         </div>
-
         <div class="puzzle-actions">
           <button class="btn-ghost" id="toggleSpinBtn">Pause spin</button>
+          <button class="btn-ghost" id="retryPhotosBtn">Reload photos</button>
         </div>
-
-        <button class="btn-primary" id="toPuzzleBtn">
-          <span>Unlock the puzzle</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-        </button>
+        <button class="btn-primary" id="toPuzzleBtn">Unlock the puzzle</button>
       </div>
 
-      <!-- Scene 4: 3x3 Puzzle (No Skip Button) -->
+      <!-- Scene 4: Puzzle (No Skip Button) -->
       <div class="scene" id="scene4">
         <p class="eyebrow">Memory Lock</p>
         <h2 class="title-gold">Piece us together</h2>
         <p class="body-copy" id="puzzleHint">Tap two tiles to swap them until the picture is complete.</p>
-
         <div class="puzzle-wrap" id="puzzleWrap">
           <div class="puzzle-board" id="puzzleBoard"></div>
           <img class="puzzle-complete-img" id="puzzleCompleteImg" alt="Completed memory" />
         </div>
-
-        <div class="puzzle-actions">
-          <button class="btn-ghost" id="shufflePuzzleBtn">Shuffle</button>
-        </div>
-
-        <button class="btn-primary" id="toLetterBtn" style="display:none;">
-          <span>Read your letter</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-        </button>
+        <div class="puzzle-actions"><button class="btn-ghost" id="shufflePuzzleBtn">Shuffle</button></div>
+        <button class="btn-primary" id="toLetterBtn" style="display:none;">Read your letter</button>
       </div>
 
-      <!-- Scene 5: Parchment Love Letter -->
+      <!-- Scene 5: Parchment Diary Letter -->
       <div class="scene" id="scene5">
         <p class="eyebrow">From My Heart</p>
         <h2 class="title-gold" style="margin-bottom:14px;">For you tonight</h2>
-
         <div class="parchment">
           <div id="letterText"></div>
           <div id="letterSig"></div>
+          <span class="ink-status" id="inkStatus">Dipping quill in ink...</span>
           <div class="ink-dock">
             <svg id="quillSvg" viewBox="0 0 48 48" fill="none">
               <path d="M40 6C28 8 18 17 12 31L7 42l11-5C32 31 41 20 40 6z" fill="#6b2525" stroke="#3b1111" stroke-width="1.5"/>
               <path d="M7 42L33 14" stroke="#e9d2a2" stroke-width="1.6" stroke-linecap="round"/>
             </svg>
-            <svg width="24" height="28" viewBox="0 0 24 28" fill="none">
+            <svg width="26" height="30" viewBox="0 0 24 28" fill="none">
               <rect x="7" y="2" width="10" height="5" rx="2" fill="#3a2618"/>
               <path d="M6 10h12l2 14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2l2-14z" fill="#23182e" stroke="#8f6c3c" stroke-width="1.2"/>
-              <rect x="6" y="16" width="12" height="8" rx="1" fill="#5a1616" opacity="0.85"/>
+              <rect x="6" y="16" width="12" height="8" rx="1" fill="#7c2424" opacity="0.9"/>
             </svg>
           </div>
         </div>
-
-        <button class="btn-primary" id="toWishesBtn" style="display:none;">
-          <span>Release your wishes</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-        </button>
+        <button class="btn-primary" id="toWishesBtn" style="display:none;">Release your wishes</button>
       </div>
 
       <!-- Scene 6: Release Wishes -->
@@ -958,144 +457,89 @@
         <p class="eyebrow">Sky Lanterns</p>
         <h2 class="title-gold">Release your wishes</h2>
         <p class="body-copy">Write a wish below and send it floating up into the night sky.</p>
-
         <input type="text" id="wishInput" class="wish-input" maxlength="48" placeholder="Write a birthday wish..." />
-        <button class="btn-primary" id="sendWishBtn" style="margin-bottom:12px;">
-          <span>Send lantern skyward</span>
-        </button>
+        <button class="btn-primary" id="sendWishBtn" style="margin-bottom:12px;">Send lantern skyward</button>
         <button class="btn-ghost" id="replayBtn">Replay from the beginning</button>
       </div>
     </section>
   </main>
 
   <script>
-    /* ========= 1. Moving Space Sky + Shooting Stars ========= */
+    /* Sky + Shooting Stars */
     const skyCanvas = document.getElementById('skyCanvas');
     const skyCtx = skyCanvas.getContext('2d');
     let sw = 0, sh = 0;
-    const stars = [];
-    const shootingStars = [];
+    const stars = [], shootingStars = [];
 
     function resizeSky() {
       sw = skyCanvas.width = window.innerWidth;
       sh = skyCanvas.height = window.innerHeight;
       stars.length = 0;
-      const count = Math.min(180, Math.floor((sw * sh) / 5500));
-      for (let i = 0; i < count; i++) {
-        stars.push({
-          x: Math.random() * sw,
-          y: Math.random() * sh,
-          r: Math.random() * 1.5 + 0.35,
-          a: Math.random() * 0.8 + 0.2,
-          tw: Math.random() * 0.02 + 0.005,
-          sp: Math.random() * 0.14 + 0.03,
-          warm: Math.random() > 0.55
-        });
+      for (let i = 0; i < Math.min(180, Math.floor((sw * sh) / 5500)); i++) {
+        stars.push({ x: Math.random() * sw, y: Math.random() * sh, r: Math.random() * 1.5 + 0.35, a: Math.random() * 0.8 + 0.2, tw: Math.random() * 0.02 + 0.005, sp: Math.random() * 0.14 + 0.03, warm: Math.random() > 0.55 });
       }
     }
     window.addEventListener('resize', resizeSky);
     resizeSky();
 
-    function spawnShootingStar() {
-      shootingStars.push({
-        x: Math.random() * sw * 0.85,
-        y: Math.random() * sh * 0.4,
-        len: 100 + Math.random() * 110,
-        vx: 7 + Math.random() * 4.5,
-        vy: 3.4 + Math.random() * 2.4,
-        life: 1
-      });
-    }
     setInterval(() => {
-      if (Math.random() < 0.78) spawnShootingStar();
-    }, 2400);
+      if (Math.random() < 0.8) {
+        shootingStars.push({ x: Math.random() * sw * 0.85, y: Math.random() * sh * 0.4, len: 110 + Math.random() * 110, vx: 7.5 + Math.random() * 4.5, vy: 3.4 + Math.random() * 2.3, life: 1 });
+      }
+    }, 2200);
 
     let nebulaT = 0;
     function drawSky() {
       nebulaT += 0.002;
       skyCtx.fillStyle = '#06050f';
       skyCtx.fillRect(0, 0, sw, sh);
-
-      const g1 = skyCtx.createRadialGradient(
-        sw * (0.28 + Math.sin(nebulaT) * 0.08), sh * 0.28, 10,
-        sw * 0.3, sh * 0.3, sw * 0.55
-      );
-      g1.addColorStop(0, 'rgba(130, 82, 165, 0.2)');
-      g1.addColorStop(1, 'rgba(0,0,0,0)');
-      skyCtx.fillStyle = g1;
-      skyCtx.fillRect(0, 0, sw, sh);
-
-      const g2 = skyCtx.createRadialGradient(
-        sw * (0.76 + Math.cos(nebulaT * 0.8) * 0.08), sh * 0.72, 10,
-        sw * 0.74, sh * 0.7, sw * 0.5
-      );
-      g2.addColorStop(0, 'rgba(218, 174, 92, 0.14)');
-      g2.addColorStop(1, 'rgba(0,0,0,0)');
-      skyCtx.fillStyle = g2;
-      skyCtx.fillRect(0, 0, sw, sh);
+      const g1 = skyCtx.createRadialGradient(sw * (0.28 + Math.sin(nebulaT) * 0.08), sh * 0.28, 10, sw * 0.3, sh * 0.3, sw * 0.55);
+      g1.addColorStop(0, 'rgba(130, 82, 165, 0.22)'); g1.addColorStop(1, 'rgba(0,0,0,0)');
+      skyCtx.fillStyle = g1; skyCtx.fillRect(0, 0, sw, sh);
+      const g2 = skyCtx.createRadialGradient(sw * (0.76 + Math.cos(nebulaT * 0.8) * 0.08), sh * 0.72, 10, sw * 0.74, sh * 0.7, sw * 0.5);
+      g2.addColorStop(0, 'rgba(218, 174, 92, 0.16)'); g2.addColorStop(1, 'rgba(0,0,0,0)');
+      skyCtx.fillStyle = g2; skyCtx.fillRect(0, 0, sw, sh);
 
       for (const s of stars) {
-        s.a += s.tw;
-        if (s.a > 1 || s.a < 0.15) s.tw *= -1;
-        s.y -= s.sp;
-        if (s.y < -4) { s.y = sh + 4; s.x = Math.random() * sw; }
-        skyCtx.beginPath();
-        skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        skyCtx.fillStyle = s.warm
-          ? `rgba(255, 232, 182, ${s.a.toFixed(2)})`
-          : `rgba(214, 226, 255, ${s.a.toFixed(2)})`;
+        s.a += s.tw; if (s.a > 1 || s.a < 0.15) s.tw *= -1;
+        s.y -= s.sp; if (s.y < -4) { s.y = sh + 4; s.x = Math.random() * sw; }
+        skyCtx.beginPath(); skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        skyCtx.fillStyle = s.warm ? `rgba(255,232,182,${s.a.toFixed(2)})` : `rgba(214,226,255,${s.a.toFixed(2)})`;
         skyCtx.fill();
       }
-
       for (let i = shootingStars.length - 1; i >= 0; i--) {
         const st = shootingStars[i];
-        st.x += st.vx;
-        st.y += st.vy;
-        st.life -= 0.017;
+        st.x += st.vx; st.y += st.vy; st.life -= 0.017;
         if (st.life <= 0) { shootingStars.splice(i, 1); continue; }
-        const tailX = st.x - st.len;
-        const tailY = st.y - st.len * (st.vy / st.vx);
-        const grad = skyCtx.createLinearGradient(st.x, st.y, tailX, tailY);
-        grad.addColorStop(0, `rgba(255, 246, 214, ${st.life})`);
-        grad.addColorStop(1, 'rgba(255, 246, 214, 0)');
-        skyCtx.strokeStyle = grad;
-        skyCtx.lineWidth = 2;
-        skyCtx.beginPath();
-        skyCtx.moveTo(st.x, st.y);
-        skyCtx.lineTo(tailX, tailY);
-        skyCtx.stroke();
+        const grad = skyCtx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * (st.vy / st.vx));
+        grad.addColorStop(0, `rgba(255,246,214,${st.life})`); grad.addColorStop(1, 'rgba(255,246,214,0)');
+        skyCtx.strokeStyle = grad; skyCtx.lineWidth = 2;
+        skyCtx.beginPath(); skyCtx.moveTo(st.x, st.y); skyCtx.lineTo(st.x - st.len, st.y - st.len * (st.vy / st.vx)); skyCtx.stroke();
       }
       requestAnimationFrame(drawSky);
     }
     drawSky();
 
-    /* ========= 2. Scene Navigation ========= */
     function showScene(id) {
       document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
       document.getElementById(id).classList.add('active');
     }
 
-    /* ========= 3. Countdown to December 27 ========= */
+    /* Countdown */
     function updateCountdown() {
       const now = new Date();
       let target = new Date(now.getFullYear(), 11, 27, 0, 0, 0);
       if (now > target) target = new Date(now.getFullYear() + 1, 11, 27, 0, 0, 0);
       const diff = Math.max(0, target - now);
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
-      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
-      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
-      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
-      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+      document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
     }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
+    updateCountdown(); setInterval(updateCountdown, 1000);
     document.getElementById('startBtn').addEventListener('click', () => showScene('scene1'));
 
-    /* ========= 4. Envelope ========= */
+    /* Envelope */
     const envelopeStage = document.getElementById('envelopeStage');
     const toCakeBtn = document.getElementById('toCakeBtn');
     envelopeStage.addEventListener('click', () => {
@@ -1105,7 +549,7 @@
     });
     toCakeBtn.addEventListener('click', () => showScene('scene2'));
 
-    /* ========= 5. Cake Blow + Free-Angle Slice ========= */
+    /* Cake */
     const cakeStage = document.getElementById('cakeStage');
     const cakeHeading = document.getElementById('cakeHeading');
     const cakeHint = document.getElementById('cakeHint');
@@ -1114,203 +558,136 @@
     const slashCanvas = document.getElementById('slashCanvas');
     const slashCtx = slashCanvas.getContext('2d');
     const wishReveal = document.getElementById('wishReveal');
-
-    let candlesBlown = false;
-    let cakeSliced = false;
-    let swipeStart = null;
+    let candlesBlown = false, cakeSliced = false, swipeStart = null;
 
     cakeStage.addEventListener('pointerdown', (e) => {
       if (!candlesBlown) {
         candlesBlown = true;
-        const candles = document.querySelectorAll('#candlesRowLeft .candle');
-        candles.forEach((c, idx) => {
-          setTimeout(() => c.classList.add('blown'), idx * 140);
-        });
+        document.querySelectorAll('#candlesRowLeft .candle').forEach((c, i) => setTimeout(() => c.classList.add('blown'), i * 140));
         cakeHeading.textContent = 'Now slice the cake';
         cakeHint.textContent = 'Swipe across the cake in any direction.';
         return;
       }
       if (!cakeSliced) {
-        const rect = cakeStage.getBoundingClientRect();
-        swipeStart = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+        const r = cakeStage.getBoundingClientRect();
+        swipeStart = { x: e.clientX - r.left, y: e.clientY - r.top };
       }
     });
-
     cakeStage.addEventListener('pointermove', (e) => {
       if (!candlesBlown || cakeSliced || !swipeStart) return;
-      const rect = cakeStage.getBoundingClientRect();
-      const cur = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      const r = cakeStage.getBoundingClientRect();
       slashCtx.clearRect(0, 0, slashCanvas.width, slashCanvas.height);
-      slashCtx.strokeStyle = '#f6dfa4';
-      slashCtx.lineWidth = 3;
-      slashCtx.shadowColor = '#f0d28b';
-      slashCtx.shadowBlur = 12;
-      slashCtx.beginPath();
-      slashCtx.moveTo(swipeStart.x, swipeStart.y);
-      slashCtx.lineTo(cur.x, cur.y);
-      slashCtx.stroke();
+      slashCtx.strokeStyle = '#f6dfa4'; slashCtx.lineWidth = 3; slashCtx.shadowColor = '#f0d28b'; slashCtx.shadowBlur = 12;
+      slashCtx.beginPath(); slashCtx.moveTo(swipeStart.x, swipeStart.y); slashCtx.lineTo(e.clientX - r.left, e.clientY - r.top); slashCtx.stroke();
     });
-
     cakeStage.addEventListener('pointerup', (e) => {
       if (!candlesBlown || cakeSliced || !swipeStart) return;
-      const rect = cakeStage.getBoundingClientRect();
-      const end = { x: e.clientX - rect.left, y: e.clientY - rect.top };
-      const dist = Math.hypot(end.x - swipeStart.x, end.y - swipeStart.y);
-      if (dist > 36) {
-        cakeSliced = true;
-        cakeHalfRight.style.display = 'block';
-        const pct = Math.min(82, Math.max(18, ((swipeStart.x + end.x) / 2 / rect.width) * 100));
-        const skew = ((end.x - swipeStart.x) / rect.width) * 14;
-        const topX = Math.min(92, Math.max(8, pct - skew));
-        const botX = Math.min(92, Math.max(8, pct + skew));
+      const r = cakeStage.getBoundingClientRect();
+      const end = { x: e.clientX - r.left, y: e.clientY - r.top };
+      if (Math.hypot(end.x - swipeStart.x, end.y - swipeStart.y) > 36) {
+        cakeSliced = true; cakeHalfRight.style.display = 'block';
+        const pct = Math.min(82, Math.max(18, ((swipeStart.x + end.x) / 2 / r.width) * 100));
+        const skew = ((end.x - swipeStart.x) / r.width) * 14;
+        const topX = Math.min(92, Math.max(8, pct - skew)), botX = Math.min(92, Math.max(8, pct + skew));
         cakeHalfLeft.style.clipPath = `polygon(0 0, ${topX}% 0, ${botX}% 100%, 0 100%)`;
         cakeHalfRight.style.clipPath = `polygon(${topX}% 0, 100% 0, 100% 100%, ${botX}% 100%)`;
         requestAnimationFrame(() => {
           cakeHalfLeft.style.transform = 'translate(-14px, 4px) rotate(-3deg)';
           cakeHalfRight.style.transform = 'translate(14px, 4px) rotate(3deg)';
         });
-        setTimeout(() => {
-          slashCtx.clearRect(0, 0, slashCanvas.width, slashCanvas.height);
-          wishReveal.classList.add('show');
-          cakeHint.textContent = 'May every wish you made tonight come true.';
-        }, 700);
-      } else {
-        slashCtx.clearRect(0, 0, slashCanvas.width, slashCanvas.height);
-      }
+        setTimeout(() => { slashCtx.clearRect(0, 0, slashCanvas.width, slashCanvas.height); wishReveal.classList.add('show'); }, 700);
+      } else { slashCtx.clearRect(0, 0, slashCanvas.width, slashCanvas.height); }
       swipeStart = null;
     });
-
     document.getElementById('toCubeBtn').addEventListener('click', () => showScene('scene3'));
 
-    /* ========= 6. Cube of Moments (jan/mar/may/jul/sep/nov.jpg) ========= */
-    const cubeImageFiles = ['jan.jpg', 'mar.jpg', 'may.jpg', 'jul.jpg', 'sep.jpg', 'nov.jpg'];
-    const fallbackSvg = (label) =>
-      'data:image/svg+xml;utf8,' +
-      encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400">
-          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#2a1f45"/><stop offset="100%" stop-color="#120d21"/>
-          </linearGradient></defs>
-          <rect width="400" height="400" fill="url(#g)"/>
-          <circle cx="200" cy="175" r="56" fill="#f0d28b" opacity="0.22"/>
-          <text x="200" y="210" text-anchor="middle" fill="#f0d28b" font-family="Georgia,serif" font-size="34">${label}</text>
-        </svg>`
-      );
+    /* Cube Images with Candidate Path Probe */
+    const candidateDirs = ['', './', 'images/', 'assets/', 'img/'];
+    const candidateExts = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
+    const fallbackSvg = (label) => 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2a1f45"/><stop offset="100%" stop-color="#120d21"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><text x="200" y="210" text-anchor="middle" fill="#f0d28b" font-family="Georgia,serif" font-size="36">${label}</text></svg>`);
 
-    document.querySelectorAll('#memoryCube .cube-face img').forEach((img, idx) => {
-      const label = img.alt || `Memory ${idx + 1}`;
-      img.src = cubeImageFiles[idx];
-      img.onerror = () => { img.onerror = null; img.src = fallbackSvg(label); };
-    });
-
-    const memoryCube = document.getElementById('memoryCube');
-    const cubeStage = document.getElementById('cubeStage');
-    const toggleSpinBtn = document.getElementById('toggleSpinBtn');
-    let rx = -14, ry = 22, autoSpin = true, draggingCube = false, lastX = 0, lastY = 0;
-
-    function animateCube() {
-      if (autoSpin && !draggingCube) ry += 0.28;
-      memoryCube.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-      requestAnimationFrame(animateCube);
-    }
-    animateCube();
-
-    toggleSpinBtn.addEventListener('click', () => {
-      autoSpin = !autoSpin;
-      toggleSpinBtn.textContent = autoSpin ? 'Pause spin' : 'Resume spin';
-    });
-
-    cubeStage.addEventListener('pointerdown', (e) => {
-      draggingCube = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
-    window.addEventListener('pointermove', (e) => {
-      if (!draggingCube) return;
-      ry += (e.clientX - lastX) * 0.55;
-      rx -= (e.clientY - lastY) * 0.55;
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
-    window.addEventListener('pointerup', () => { draggingCube = false; });
-
-    document.getElementById('toPuzzleBtn').addEventListener('click', () => {
-      showScene('scene4');
-      initPuzzle();
-    });
-
-    /* ========= 7. 3x3 Puzzle (puzzel.png, No Skip Button) ========= */
-    const puzzleFallback =
-      'data:image/svg+xml;utf8,' +
-      encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600">
-          <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#1c1538"/><stop offset="100%" stop-color="#090713"/>
-          </linearGradient></defs>
-          <rect width="600" height="600" fill="url(#bg)"/>
-          <circle cx="300" cy="260" r="110" fill="#f0d28b" opacity="0.9"/>
-          <circle cx="338" cy="238" r="95" fill="#17112e"/>
-          <text x="300" y="465" text-anchor="middle" fill="#f0d28b" font-family="Georgia,serif" font-size="38">Always Us</text>
-        </svg>`
-      );
-
-    let activePuzzleSrc = 'puzzel.png';
-    const puzzleWrap = document.getElementById('puzzleWrap');
-    const puzzleBoard = document.getElementById('puzzleBoard');
-    const puzzleCompleteImg = document.getElementById('puzzleCompleteImg');
-    const puzzleHint = document.getElementById('puzzleHint');
-    const toLetterBtn = document.getElementById('toLetterBtn');
-    let order = [0,1,2,3,4,5,6,7,8];
-    let selectedSlot = null;
-    let puzzleSolved = false;
-
-    function loadPuzzleSource(cb) {
-      const test = new Image();
-      test.onload = () => { activePuzzleSrc = 'puzzel.png'; cb(); };
-      test.onerror = () => { activePuzzleSrc = puzzleFallback; cb(); };
-      test.src = 'puzzel.png';
-    }
-
-    function shuffleOrder() {
-      order = [0,1,2,3,4,5,6,7,8];
-      for (let i = order.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [order[i], order[j]] = [order[j], order[i]];
+    function probeImage(base, cb) {
+      const candidates = [];
+      for (const d of candidateDirs) {
+        for (const ext of candidateExts) {
+          candidates.push(`${d}${base}.${ext}`);
+        }
       }
-      if (order.every((v, i) => v === i)) [order[0], order[1]] = [order[1], order[0]];
-      selectedSlot = null;
-      puzzleSolved = false;
-      puzzleWrap.classList.remove('solved');
-      toLetterBtn.style.display = 'none';
-      puzzleHint.textContent = 'Tap two tiles to swap them until the picture is complete.';
+      let idx = 0;
+      const img = new Image();
+      function next() {
+        if (idx >= candidates.length) { cb(null); return; }
+        const url = candidates[idx++];
+        img.onload = () => cb(url);
+        img.onerror = next;
+        img.src = `${url}?v=${Date.now()}`;
+      }
+      next();
     }
 
+    function loadCubePhotos() {
+      const cubeHint = document.getElementById('cubeHint');
+      let loaded = 0;
+      const imgs = Array.from(document.querySelectorAll('#memoryCube .cube-face img'));
+      imgs.forEach((img, i) => {
+        const base = img.dataset.base;
+        const label = img.alt || `Memory ${i + 1}`;
+        probeImage(base, (foundUrl) => {
+          if (foundUrl) {
+            img.src = foundUrl;
+            loaded++;
+          } else {
+            img.src = fallbackSvg(label);
+          }
+          cubeHint.textContent = loaded === imgs.length
+            ? 'Drag to spin through our memories.'
+            : `Loaded ${loaded}/${imgs.length} photos — drag to spin.`;
+        });
+      });
+    }
+    loadCubePhotos();
+    document.getElementById('retryPhotosBtn').addEventListener('click', loadCubePhotos);
+
+    const memoryCube = document.getElementById('memoryCube'), cubeStage = document.getElementById('cubeStage'), toggleSpinBtn = document.getElementById('toggleSpinBtn');
+    let rx = -14, ry = 22, autoSpin = true, draggingCube = false, lastX = 0, lastY = 0;
+    (function animCube() { if (autoSpin && !draggingCube) ry += 0.28; memoryCube.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`; requestAnimationFrame(animCube); })();
+    toggleSpinBtn.addEventListener('click', () => { autoSpin = !autoSpin; toggleSpinBtn.textContent = autoSpin ? 'Pause spin' : 'Resume spin'; });
+    cubeStage.addEventListener('pointerdown', (e) => { draggingCube = true; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener('pointermove', (e) => { if (!draggingCube) return; ry += (e.clientX - lastX) * 0.55; rx -= (e.clientY - lastY) * 0.55; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener('pointerup', () => { draggingCube = false; });
+    document.getElementById('toPuzzleBtn').addEventListener('click', () => { showScene('scene4'); initPuzzle(); });
+
+    /* 3x3 Puzzle */
+    const puzzleFallback = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="#17112e"/><circle cx="300" cy="260" r="110" fill="#f0d28b"/><circle cx="338" cy="238" r="95" fill="#17112e"/><text x="300" y="465" text-anchor="middle" fill="#f0d28b" font-family="Georgia,serif" font-size="38">Always Us</text></svg>`);
+    let activePuzzleSrc = 'puzzel.png', order = [0,1,2,3,4,5,6,7,8], selectedSlot = null, puzzleSolved = false;
+    const puzzleWrap = document.getElementById('puzzleWrap'), puzzleBoard = document.getElementById('puzzleBoard'), puzzleCompleteImg = document.getElementById('puzzleCompleteImg'), puzzleHint = document.getElementById('puzzleHint'), toLetterBtn = document.getElementById('toLetterBtn');
+
+    function initPuzzle() {
+      probeImage('puzzel', (url) => {
+        activePuzzleSrc = url || puzzleFallback;
+        order = [0,1,2,3,4,5,6,7,8];
+        for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+        if (order.every((v, i) => v === i)) [order[0], order[1]] = [order[1], order[0]];
+        selectedSlot = null; puzzleSolved = false; puzzleWrap.classList.remove('solved'); toLetterBtn.style.display = 'none';
+        renderPuzzle();
+      });
+    }
     function renderPuzzle() {
-      puzzleBoard.innerHTML = '';
-      puzzleCompleteImg.src = activePuzzleSrc;
+      puzzleBoard.innerHTML = ''; puzzleCompleteImg.src = activePuzzleSrc;
       order.forEach((tileIdx, slotIdx) => {
         const tile = document.createElement('div');
         tile.className = 'puzzle-tile' + (selectedSlot === slotIdx ? ' selected' : '');
-        const col = tileIdx % 3;
-        const row = Math.floor(tileIdx / 3);
         tile.style.backgroundImage = `url("${activePuzzleSrc}")`;
-        tile.style.backgroundPosition = `${-col * 92}px ${-row * 92}px`;
+        tile.style.backgroundPosition = `${-(tileIdx % 3) * 92}px ${-Math.floor(tileIdx / 3) * 92}px`;
         tile.addEventListener('click', () => {
           if (puzzleSolved) return;
-          if (selectedSlot === null) {
-            selectedSlot = slotIdx;
-            renderPuzzle();
-          } else if (selectedSlot === slotIdx) {
-            selectedSlot = null;
-            renderPuzzle();
-          } else {
+          if (selectedSlot === null) { selectedSlot = slotIdx; renderPuzzle(); }
+          else if (selectedSlot === slotIdx) { selectedSlot = null; renderPuzzle(); }
+          else {
             [order[selectedSlot], order[slotIdx]] = [order[slotIdx], order[selectedSlot]];
-            selectedSlot = null;
-            renderPuzzle();
+            selectedSlot = null; renderPuzzle();
             if (order.every((v, i) => v === i)) {
-              puzzleSolved = true;
-              puzzleWrap.classList.add('solved');
-              puzzleHint.textContent = 'Memory unlocked.';
+              puzzleSolved = true; puzzleWrap.classList.add('solved'); puzzleHint.textContent = 'Memory unlocked.';
               setTimeout(() => { toLetterBtn.style.display = 'inline-flex'; }, 550);
             }
           }
@@ -1318,78 +695,57 @@
         puzzleBoard.appendChild(tile);
       });
     }
+    document.getElementById('shufflePuzzleBtn').addEventListener('click', initPuzzle);
+    toLetterBtn.addEventListener('click', () => { showScene('scene5'); startLetterTyping(); });
 
-    function initPuzzle() {
-      loadPuzzleSource(() => {
-        shuffleOrder();
-        renderPuzzle();
-      });
-    }
-
-    document.getElementById('shufflePuzzleBtn').addEventListener('click', () => {
-      shuffleOrder();
-      renderPuzzle();
-    });
-
-    toLetterBtn.addEventListener('click', () => {
-      showScene('scene5');
-      startLetterTyping();
-    });
-
-    /* ========= 8. Slow Double-Dipping Quill Letter ========= */
+    /* Slow Double-Dipping Quill Letter */
     const letterBody =
-      "Happy Birthday, my love.\n\n" +
-      "Every quiet laugh, every late-night ride, every ordinary moment feels brighter just because I get to share it with you. " +
-      "Thank you for being my home, my peace, and my favorite story.\n\n" +
-      "Here is to every year still waiting for us under the stars.";
+      "My dearest,\n\n" +
+      "Some people come into your life like a season, and some stay like the sky itself. " +
+      "With you, even the quietest evenings feel full—every laugh, every mile, every glance that says we already know.\n\n" +
+      "Happy birthday to the warmth I never want to lose.";
     const letterSignature = "— Always Yours, Prince ♥";
-
-    const letterTextEl = document.getElementById('letterText');
-    const letterSigEl = document.getElementById('letterSig');
-    const quillSvg = document.getElementById('quillSvg');
-    const toWishesBtn = document.getElementById('toWishesBtn');
+    const letterTextEl = document.getElementById('letterText'), letterSigEl = document.getElementById('letterSig'), quillSvg = document.getElementById('quillSvg'), inkStatus = document.getElementById('inkStatus'), toWishesBtn = document.getElementById('toWishesBtn');
     let typingTimer = null;
 
     function startLetterTyping() {
       clearTimeout(typingTimer);
-      letterTextEl.textContent = '';
-      letterSigEl.textContent = '';
-      toWishesBtn.style.display = 'none';
-      let bodyIdx = 0;
-      let sigIdx = 0;
-      let charsSinceDip = 0;
+      letterTextEl.textContent = ''; letterSigEl.textContent = ''; toWishesBtn.style.display = 'none';
+      let bIdx = 0, sIdx = 0, inkLevel = 1.0, charsSinceDip = 0;
 
-      function scheduleNextChar() {
-        if (charsSinceDip >= 44) {
+      function step() {
+        if (inkLevel <= 0.22 || charsSinceDip >= 46) {
           charsSinceDip = 0;
           quillSvg.classList.add('dipping');
+          inkStatus.classList.add('visible');
           typingTimer = setTimeout(() => {
+            inkLevel = 1.0;
             quillSvg.classList.remove('dipping');
-            typingTimer = setTimeout(scheduleNextChar, 220);
-          }, 420);
+            inkStatus.classList.remove('visible');
+            typingTimer = setTimeout(step, 260);
+          }, 680);
           return;
         }
-
-        if (bodyIdx < letterBody.length) {
-          letterTextEl.textContent += letterBody[bodyIdx++];
-          charsSinceDip++;
-          typingTimer = setTimeout(scheduleNextChar, 75);
-        } else if (sigIdx < letterSignature.length) {
-          letterSigEl.textContent += letterSignature[sigIdx++];
-          typingTimer = setTimeout(scheduleNextChar, 120);
+        if (bIdx < letterBody.length) {
+          const span = document.createElement('span');
+          span.textContent = letterBody[bIdx++];
+          span.style.opacity = Math.max(0.45, inkLevel).toFixed(2);
+          letterTextEl.appendChild(span);
+          inkLevel -= 0.016; charsSinceDip++;
+          typingTimer = setTimeout(step, 82);
+        } else if (sIdx < letterSignature.length) {
+          letterSigEl.textContent += letterSignature[sIdx++];
+          typingTimer = setTimeout(step, 125);
         } else {
           toWishesBtn.style.display = 'inline-flex';
         }
       }
-      typingTimer = setTimeout(scheduleNextChar, 450);
+      typingTimer = setTimeout(step, 450);
     }
 
-    toWishesBtn.addEventListener('click', () => {
-      showScene('scene6');
-      for (let i = 0; i < 4; i++) setTimeout(() => launchLantern(''), i * 500);
-    });
+    toWishesBtn.addEventListener('click', () => { showScene('scene6'); for (let i = 0; i < 4; i++) setTimeout(() => launchLantern(''), i * 500); });
 
-    /* ========= 9. Sky Lanterns ========= */
+    /* Lanterns */
     const lanternLayer = document.getElementById('lanternLayer');
     function launchLantern(text) {
       const el = document.createElement('div');
@@ -1397,33 +753,21 @@
       el.style.left = `${10 + Math.random() * 80}%`;
       el.style.setProperty('--sway', `${(Math.random() - 0.5) * 90}px`);
       el.style.animationDuration = `${11 + Math.random() * 5}s`;
-      el.innerHTML = `<div class="lantern-body"></div>` +
-        (text ? `<div class="lantern-tag">${text.replace(/</g, '&lt;')}</div>` : '');
+      el.innerHTML = `<div class="lantern-body"></div>` + (text ? `<div class="lantern-tag">${text.replace(/</g, '&lt;')}</div>` : '');
       lanternLayer.appendChild(el);
       setTimeout(() => el.remove(), 17000);
     }
-
     document.getElementById('sendWishBtn').addEventListener('click', () => {
       const input = document.getElementById('wishInput');
-      const val = input.value.trim();
-      launchLantern(val || 'Forever yours');
+      launchLantern(input.value.trim() || 'Forever yours');
       input.value = '';
     });
-
     document.getElementById('replayBtn').addEventListener('click', () => {
-      candlesBlown = false;
-      cakeSliced = false;
-      envelopeStage.classList.remove('opened');
-      toCakeBtn.style.display = 'none';
-      cakeHalfLeft.style.clipPath = 'none';
-      cakeHalfLeft.style.transform = 'none';
-      cakeHalfRight.style.display = 'none';
-      cakeHalfRight.style.transform = 'none';
+      candlesBlown = false; cakeSliced = false; envelopeStage.classList.remove('opened'); toCakeBtn.style.display = 'none';
+      cakeHalfLeft.style.clipPath = 'none'; cakeHalfLeft.style.transform = 'none'; cakeHalfRight.style.display = 'none'; cakeHalfRight.style.transform = 'none';
       document.querySelectorAll('#candlesRowLeft .candle').forEach(c => c.classList.remove('blown'));
-      cakeHeading.textContent = 'Make a wish & blow';
-      cakeHint.textContent = 'Tap the candles to blow them out in one gentle breath.';
-      wishReveal.classList.remove('show');
-      showScene('scene0');
+      cakeHeading.textContent = 'Make a wish & blow'; cakeHint.textContent = 'Tap the candles to blow them out in one gentle breath.';
+      wishReveal.classList.remove('show'); showScene('scene0');
     });
   </script>
 </body>
