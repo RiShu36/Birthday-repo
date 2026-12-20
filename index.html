@@ -162,7 +162,7 @@
     .wish-reveal { display: none; flex-direction: column; align-items: center; margin-top: 8px; }
     .wish-reveal.show { display: flex; }
 
-    /* Cube of Moments — Extra vertical clearance so corners never overlap buttons */
+    /* Cube of Moments */
     .cube-stage {
       width: 186px;
       height: 186px;
@@ -230,13 +230,6 @@
       margin-top: 16px;
       text-align: right;
       min-height: 38px;
-    }
-
-    #quillCursor {
-      display: inline-block;
-      width: 1px;
-      height: 1em;
-      vertical-align: bottom;
     }
 
     #movingQuill {
@@ -592,7 +585,8 @@
     document.getElementById('toPuzzleBtn').addEventListener('click', () => { showScene('scene4'); initPuzzle(); });
 
     /* 3x3 Puzzle (puzzel.png, No Skip Button) */
-    let activePuzzleSrc = 'puzzel.png', order = [0,1,2,3,4,5,6,7,8], selectedSlot = null, puzzleSolved = false;
+    const activePuzzleSrc = 'puzzel.png';
+    let order = [0,1,2,3,4,5,6,7,8], selectedSlot = null, puzzleSolved = false;
     const puzzleWrap = document.getElementById('puzzleWrap'), puzzleBoard = document.getElementById('puzzleBoard'), puzzleCompleteImg = document.getElementById('puzzleCompleteImg'), puzzleHint = document.getElementById('puzzleHint'), toLetterBtn = document.getElementById('toLetterBtn');
 
     function initPuzzle() {
