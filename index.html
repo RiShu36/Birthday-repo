@@ -137,7 +137,7 @@
       z-index: 6; display: flex; align-items: center; justify-content: center;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
-    .envelope-stage.opened .wax-seal { opacity: 0; transform: translate(-50%, -50%) scale(0.65); pointer-events: none; }
+    .envelope-stage.opened .wax-seal { opacity: 0; transform: translate(-50%, -50%) scale(0.65); }
     .envelope-stage.opened .envelope-flap-svg { transform: rotateX(-176deg); z-index: 1; }
     .envelope-stage.opened .envelope-note { transform: translateY(-48px); z-index: 3; }
 
@@ -189,7 +189,7 @@
     .face-top    { transform: rotateX(90deg) translateZ(93px); }
     .face-bottom { transform: rotateX(-90deg) translateZ(93px); }
 
-    /* Puzzle (300% background-size + percentage positions eliminate seam drift) */
+    /* Puzzle — exact percentage slicing (no seam drift) */
     .puzzle-wrap { position: relative; width: 276px; height: 276px; margin: 10px auto 14px; border-radius: 16px; overflow: hidden; border: 1.5px solid rgba(240,210,139,0.4); }
     .puzzle-board { width: 100%; height: 100%; display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(3,1fr); gap: 2px; background: rgba(240,210,139,0.16); }
     .puzzle-tile { width: 100%; height: 100%; background-repeat: no-repeat; background-size: 300% 300%; cursor: pointer; }
@@ -198,9 +198,9 @@
     .puzzle-wrap.solved .puzzle-complete-img { opacity: 1; }
     .puzzle-actions { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; position: relative; z-index: 5; }
 
-    /* Parchment Diary Letter with Active Moving Quill */
+    /* Parchment Diary Letter with Manual Double-Dip Quill */
     .parchment {
-      position: relative; width: 100%; min-height: 340px; padding: 26px 20px 76px; border-radius: 14px; text-align: left;
+      position: relative; width: 100%; min-height: 350px; padding: 26px 20px 80px; border-radius: 14px; text-align: left;
       background:
         radial-gradient(circle at 18% 14%, rgba(255,251,240,0.94), transparent 55%),
         radial-gradient(circle at 82% 86%, rgba(190,152,96,0.34), transparent 55%),
@@ -240,31 +240,52 @@
       top: 0;
       pointer-events: none;
       z-index: 8;
-      transform: translate(0, 0) rotate(-6deg);
+      transform: translate(20px, 24px) rotate(-6deg);
       transition: transform 0.14s ease-out;
     }
 
     #movingQuill.dipping {
-      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .ink-bottle {
+    .ink-bottle-btn {
       position: absolute;
-      right: 18px;
-      bottom: 14px;
-      z-index: 6;
-      pointer-events: none;
+      right: 16px;
+      bottom: 12px;
+      z-index: 9;
+      background: none;
+      border: none;
+      padding: 6px;
+      border-radius: 12px;
+      cursor: default;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .ink-bottle-btn.ready {
+      cursor: pointer;
+      animation: bottlePulse 1.15s infinite ease-in-out;
+      filter: drop-shadow(0 0 10px rgba(124, 36, 36, 0.75));
+    }
+
+    @keyframes bottlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.14); }
     }
 
     .ink-status {
       position: absolute;
-      left: 20px;
-      bottom: 18px;
+      left: 18px;
+      bottom: 20px;
       font-family: 'Caveat', cursive;
-      font-size: 1.18rem;
-      color: rgba(124, 36, 36, 0.8);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: rgba(124, 36, 36, 0.9);
       opacity: 0;
       transition: opacity 0.25s ease;
+      pointer-events: none;
     }
     .ink-status.visible { opacity: 1; }
 
@@ -296,7 +317,7 @@
   <div id="lanternLayer"></div>
 
   <main class="app-shell">
-    <section class="glass-card" id="glassCard">
+    <section class="glass-card">
       <!-- Scene 0 -->
       <div class="scene active" id="scene0">
         <h1 class="title-gold">Happy Birthday</h1>
@@ -402,7 +423,7 @@
         <button class="btn-primary" id="toLetterBtn" style="display:none;">Read your letter</button>
       </div>
 
-      <!-- Scene 5: Parchment Diary Letter with Moving Quill -->
+      <!-- Scene 5: Parchment Diary Letter with Manual Double-Dip Quill -->
       <div class="scene" id="scene5">
         <p class="eyebrow">From My Heart</p>
         <h2 class="title-gold" style="margin-bottom:14px;">For you tonight</h2>
@@ -415,12 +436,14 @@
             <path d="M7 42L33 14" stroke="#e9d2a2" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
 
-          <span class="ink-status" id="inkStatus">Dipping quill in ink...</span>
-          <svg class="ink-bottle" id="inkBottle" width="28" height="32" viewBox="0 0 24 28" fill="none">
-            <rect x="7" y="2" width="10" height="5" rx="2" fill="#3a2618"/>
-            <path d="M6 10h12l2 14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2l2-14z" fill="#23182e" stroke="#8f6c3c" stroke-width="1.2"/>
-            <rect x="6" y="16" width="12" height="8" rx="1" fill="#7c2424" opacity="0.95"/>
-          </svg>
+          <span class="ink-status" id="inkStatus">Tap the ink bottle to dip</span>
+          <button type="button" class="ink-bottle-btn" id="inkBottleBtn" aria-label="Dip quill in ink">
+            <svg width="30" height="34" viewBox="0 0 24 28" fill="none">
+              <rect x="7" y="2" width="10" height="5" rx="2" fill="#3a2618"/>
+              <path d="M6 10h12l2 14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2l2-14z" fill="#23182e" stroke="#8f6c3c" stroke-width="1.2"/>
+              <rect x="6" y="16" width="12" height="8" rx="1" fill="#7c2424" opacity="0.95"/>
+            </svg>
+          </button>
         </div>
         <button class="btn-primary" id="toWishesBtn" style="display:none;">Release your wishes</button>
       </div>
@@ -493,11 +516,9 @@
     }
     drawSky();
 
-    const glassCard = document.getElementById('glassCard');
     function showScene(id) {
       document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
       document.getElementById(id).classList.add('active');
-      glassCard.scrollTop = 0;
     }
 
     /* Countdown */
@@ -517,12 +538,10 @@
     /* Envelope */
     const envelopeStage = document.getElementById('envelopeStage');
     const toCakeBtn = document.getElementById('toCakeBtn');
-    let envelopeTimer = null;
     envelopeStage.addEventListener('click', () => {
       if (envelopeStage.classList.contains('opened')) return;
       envelopeStage.classList.add('opened');
-      clearTimeout(envelopeTimer);
-      envelopeTimer = setTimeout(() => { toCakeBtn.style.display = 'inline-flex'; }, 950);
+      setTimeout(() => { toCakeBtn.style.display = 'inline-flex'; }, 950);
     });
     toCakeBtn.addEventListener('click', () => showScene('scene2'));
 
@@ -535,33 +554,17 @@
     const slashCanvas = document.getElementById('slashCanvas');
     const slashCtx = slashCanvas.getContext('2d');
     const wishReveal = document.getElementById('wishReveal');
-    let candlesBlown = false, cakeSliced = false, swipeStart = null, cakeSliceTimer = null;
-    const candleTimers = [];
+    let candlesBlown = false, cakeSliced = false, swipeStart = null;
 
-    function resetCakeState() {
-      candlesBlown = false;
-      cakeSliced = false;
+    function resetSwipe() {
       swipeStart = null;
-      clearTimeout(cakeSliceTimer);
-      while (candleTimers.length) clearTimeout(candleTimers.pop());
       slashCtx.clearRect(0, 0, slashCanvas.width, slashCanvas.height);
-      cakeHalfLeft.style.clipPath = 'none';
-      cakeHalfLeft.style.transform = 'none';
-      cakeHalfRight.style.clipPath = 'none';
-      cakeHalfRight.style.transform = 'none';
-      cakeHalfRight.style.display = 'none';
-      document.querySelectorAll('#candlesRowLeft .candle').forEach(c => c.classList.remove('blown'));
-      cakeHeading.textContent = 'Make a wish & blow';
-      cakeHint.textContent = 'Tap the candles to blow them out in one gentle breath.';
-      wishReveal.classList.remove('show');
     }
 
     cakeStage.addEventListener('pointerdown', (e) => {
       if (!candlesBlown) {
         candlesBlown = true;
-        document.querySelectorAll('#candlesRowLeft .candle').forEach((c, i) => {
-          candleTimers.push(setTimeout(() => c.classList.add('blown'), i * 140));
-        });
+        document.querySelectorAll('#candlesRowLeft .candle').forEach((c, i) => setTimeout(() => c.classList.add('blown'), i * 140));
         cakeHeading.textContent = 'Now slice the cake';
         cakeHint.textContent = 'Swipe across the cake in any direction.';
         return;
@@ -578,42 +581,41 @@
       slashCtx.strokeStyle = '#f6dfa4'; slashCtx.lineWidth = 3; slashCtx.shadowColor = '#f0d28b'; slashCtx.shadowBlur = 12;
       slashCtx.beginPath(); slashCtx.moveTo(swipeStart.x, swipeStart.y); slashCtx.lineTo(e.clientX - r.left, e.clientY - r.top); slashCtx.stroke();
     });
-    function finishCakeSwipe(e) {
+    cakeStage.addEventListener('pointercancel', resetSwipe);
+    cakeStage.addEventListener('pointerup', (e) => {
       if (!candlesBlown || cakeSliced || !swipeStart) return;
       const r = cakeStage.getBoundingClientRect();
       const end = { x: e.clientX - r.left, y: e.clientY - r.top };
       if (Math.hypot(end.x - swipeStart.x, end.y - swipeStart.y) > 36) {
-        cakeSliced = true; cakeHalfRight.style.display = 'block';
+        cakeSliced = true;
+        cakeHalfRight.style.display = 'block';
         const pct = Math.min(82, Math.max(18, ((swipeStart.x + end.x) / 2 / r.width) * 100));
         const skew = ((end.x - swipeStart.x) / r.width) * 14;
-        const topX = Math.min(92, Math.max(8, pct - skew)), botX = Math.min(92, Math.max(8, pct + skew));
+        const topX = Math.min(92, Math.max(8, pct - skew));
+        const botX = Math.min(92, Math.max(8, pct + skew));
         cakeHalfLeft.style.clipPath = `polygon(0 0, ${topX}% 0, ${botX}% 100%, 0 100%)`;
         cakeHalfRight.style.clipPath = `polygon(${topX}% 0, 100% 0, 100% 100%, ${botX}% 100%)`;
         requestAnimationFrame(() => {
           cakeHalfLeft.style.transform = 'translate(-14px, 4px) rotate(-3deg)';
           cakeHalfRight.style.transform = 'translate(14px, 4px) rotate(3deg)';
         });
-        clearTimeout(cakeSliceTimer);
-        cakeSliceTimer = setTimeout(() => { slashCtx.clearRect(0, 0, slashCanvas.width, slashCanvas.height); wishReveal.classList.add('show'); }, 700);
-      } else { slashCtx.clearRect(0, 0, slashCanvas.width, slashCanvas.height); }
-      swipeStart = null;
-    }
-    cakeStage.addEventListener('pointerup', finishCakeSwipe);
-    cakeStage.addEventListener('pointercancel', () => { slashCtx.clearRect(0, 0, slashCanvas.width, slashCanvas.height); swipeStart = null; });
+        setTimeout(() => { resetSwipe(); wishReveal.classList.add('show'); }, 700);
+      } else {
+        resetSwipe();
+      }
+    });
     document.getElementById('toCubeBtn').addEventListener('click', () => showScene('scene3'));
 
-    /* Cube Images + Rotation */
-    const makeFallbackSvg = (label) =>
+    /* Cube Rotation + Graceful SVG Fallback for Missing Photos */
+    const cubeFallbackSvg = (label) =>
       'data:image/svg+xml;utf8,' +
-      encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2a1f45"/><stop offset="100%" stop-color="#120d21"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><text x="200" y="210" text-anchor="middle" fill="#f0d28b" font-family="Georgia,serif" font-size="36">${label}</text></svg>`
-      );
+      encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2a1f45"/><stop offset="100%" stop-color="#120d21"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><text x="200" y="210" text-anchor="middle" fill="#f0d28b" font-family="Georgia,serif" font-size="36">${label}</text></svg>`);
 
     document.querySelectorAll('#memoryCube .cube-face img').forEach((img) => {
-      img.addEventListener('error', function onErr() {
-        this.removeEventListener('error', onErr);
-        this.src = makeFallbackSvg(this.alt || 'Memory');
-      });
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = cubeFallbackSvg(img.alt || 'Memory');
+      };
     });
 
     const memoryCube = document.getElementById('memoryCube'), cubeStage = document.getElementById('cubeStage'), toggleSpinBtn = document.getElementById('toggleSpinBtn');
@@ -625,23 +627,23 @@
     window.addEventListener('pointerup', () => { draggingCube = false; });
     document.getElementById('toPuzzleBtn').addEventListener('click', () => { showScene('scene4'); initPuzzle(); });
 
-    /* 3x3 Puzzle (puzzel.png, No Skip Button, Exact Percentage Crops) */
+    /* 3x3 Puzzle (exact 300% slicing, No Skip Button) */
     const puzzleFallback =
       'data:image/svg+xml;utf8,' +
-      encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="#17112e"/><circle cx="300" cy="260" r="110" fill="#f0d28b"/><circle cx="338" cy="238" r="95" fill="#17112e"/><text x="300" y="465" text-anchor="middle" fill="#f0d28b" font-family="Georgia,serif" font-size="38">Always Us</text></svg>`
-      );
-    let activePuzzleSrc = 'puzzel.png', order = [0,1,2,3,4,5,6,7,8], selectedSlot = null, puzzleSolved = false, puzzleSolveTimer = null;
+      encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="#17112e"/><circle cx="300" cy="260" r="110" fill="#f0d28b"/><circle cx="338" cy="238" r="95" fill="#17112e"/><text x="300" y="465" text-anchor="middle" fill="#f0d28b" font-family="Georgia,serif" font-size="38">Always Us</text></svg>`);
+
+    let activePuzzleSrc = 'puzzel.png';
+    let order = [0,1,2,3,4,5,6,7,8], selectedSlot = null, puzzleSolved = false;
     const puzzleWrap = document.getElementById('puzzleWrap'), puzzleBoard = document.getElementById('puzzleBoard'), puzzleCompleteImg = document.getElementById('puzzleCompleteImg'), puzzleHint = document.getElementById('puzzleHint'), toLetterBtn = document.getElementById('toLetterBtn');
 
-    puzzleCompleteImg.addEventListener('error', () => {
-      activePuzzleSrc = puzzleFallback;
-      puzzleCompleteImg.src = puzzleFallback;
-      renderPuzzle();
-    });
-
     function initPuzzle() {
-      clearTimeout(puzzleSolveTimer);
+      const testImg = new Image();
+      testImg.onload = () => { activePuzzleSrc = 'puzzel.png'; buildPuzzle(); };
+      testImg.onerror = () => { activePuzzleSrc = puzzleFallback; buildPuzzle(); };
+      testImg.src = 'puzzel.png';
+    }
+
+    function buildPuzzle() {
       order = [0,1,2,3,4,5,6,7,8];
       for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
       if (order.every((v, i) => v === i)) [order[0], order[1]] = [order[1], order[0]];
@@ -649,16 +651,15 @@
       puzzleHint.textContent = 'Tap two tiles to swap them until the picture is complete.';
       renderPuzzle();
     }
+
     function renderPuzzle() {
       puzzleBoard.innerHTML = ''; puzzleCompleteImg.src = activePuzzleSrc;
-      const pctSteps = ['0%', '50%', '100%'];
+      const posMap = ['0%', '50%', '100%'];
       order.forEach((tileIdx, slotIdx) => {
         const tile = document.createElement('div');
         tile.className = 'puzzle-tile' + (selectedSlot === slotIdx ? ' selected' : '');
-        const col = tileIdx % 3;
-        const row = Math.floor(tileIdx / 3);
         tile.style.backgroundImage = `url("${activePuzzleSrc}")`;
-        tile.style.backgroundPosition = `${pctSteps[col]} ${pctSteps[row]}`;
+        tile.style.backgroundPosition = `${posMap[tileIdx % 3]} ${posMap[Math.floor(tileIdx / 3)]}`;
         tile.addEventListener('click', () => {
           if (puzzleSolved) return;
           if (selectedSlot === null) { selectedSlot = slotIdx; renderPuzzle(); }
@@ -668,18 +669,17 @@
             selectedSlot = null; renderPuzzle();
             if (order.every((v, i) => v === i)) {
               puzzleSolved = true; puzzleWrap.classList.add('solved'); puzzleHint.textContent = 'Memory unlocked.';
-              clearTimeout(puzzleSolveTimer);
-              puzzleSolveTimer = setTimeout(() => { toLetterBtn.style.display = 'inline-flex'; }, 550);
+              setTimeout(() => { toLetterBtn.style.display = 'inline-flex'; }, 550);
             }
           }
         });
         puzzleBoard.appendChild(tile);
       });
     }
-    document.getElementById('shufflePuzzleBtn').addEventListener('click', initPuzzle);
+    document.getElementById('shufflePuzzleBtn').addEventListener('click', buildPuzzle);
     toLetterBtn.addEventListener('click', () => { showScene('scene5'); startLetterTyping(); });
 
-    /* Moving Double-Dipping Quill Letter with Visible Ink Fade */
+    /* Manual Double-Dip Quill Letter */
     const letterBody =
       "My dearest,\n\n" +
       "Some people come into your life like a season, and some stay like the sky itself. " +
@@ -691,32 +691,103 @@
     const letterTextEl = document.getElementById('letterText');
     const letterSigEl = document.getElementById('letterSig');
     const movingQuill = document.getElementById('movingQuill');
-    const inkBottle = document.getElementById('inkBottle');
+    const inkBottleBtn = document.getElementById('inkBottleBtn');
     const inkStatus = document.getElementById('inkStatus');
     const toWishesBtn = document.getElementById('toWishesBtn');
+
     let typingTimer = null;
+    let bIdx = 0, sIdx = 0, inkLevel = 1.0, charsSinceDip = 0;
+    let pausedForDip = false, isDipping = false;
 
     function moveQuillToEl(el) {
       const boxRect = parchmentBox.getBoundingClientRect();
       const elRect = el.getBoundingClientRect();
-      const x = elRect.right - boxRect.left + parchmentBox.scrollLeft - 8;
-      const y = elRect.bottom - boxRect.top + parchmentBox.scrollTop - 40;
+      const x = elRect.right - boxRect.left - 8;
+      const y = elRect.bottom - boxRect.top - 40;
       movingQuill.classList.remove('dipping');
       movingQuill.style.transform = `translate(${x}px, ${y}px) rotate(${(-10 + Math.random() * 8).toFixed(1)}deg)`;
     }
 
-    function dipQuill(cb) {
-      const boxRect = parchmentBox.getBoundingClientRect();
-      const botRect = inkBottle.getBoundingClientRect();
-      const dx = botRect.left - boxRect.left + parchmentBox.scrollLeft + 8;
-      const dy = botRect.top - boxRect.top + parchmentBox.scrollTop - 32;
-      movingQuill.classList.add('dipping');
+    function promptUserToDip() {
+      pausedForDip = true;
+      clearTimeout(typingTimer);
+      inkBottleBtn.classList.add('ready');
+      inkStatus.textContent = 'Tap the ink bottle to dip';
       inkStatus.classList.add('visible');
-      movingQuill.style.transform = `translate(${dx}px, ${dy}px) rotate(-18deg)`;
+    }
+
+    function runDoubleDip(onDone) {
+      if (isDipping) return;
+      isDipping = true;
+      pausedForDip = false;
+      inkBottleBtn.classList.remove('ready');
+      inkStatus.textContent = 'Dipping...';
+      inkStatus.classList.add('visible');
+
+      const boxRect = parchmentBox.getBoundingClientRect();
+      const botRect = inkBottleBtn.getBoundingClientRect();
+      const dx = botRect.left - boxRect.left + 8;
+      const dyDown = botRect.top - boxRect.top - 22;
+      const dyUp = botRect.top - boxRect.top - 48;
+
+      movingQuill.classList.add('dipping');
+      // Dip 1 down
+      movingQuill.style.transform = `translate(${dx}px, ${dyDown}px) rotate(-18deg)`;
       typingTimer = setTimeout(() => {
-        inkStatus.classList.remove('visible');
-        cb();
-      }, 720);
+        // Lift 1
+        movingQuill.style.transform = `translate(${dx}px, ${dyUp}px) rotate(-10deg)`;
+        typingTimer = setTimeout(() => {
+          // Dip 2 down
+          movingQuill.style.transform = `translate(${dx}px, ${dyDown}px) rotate(-20deg)`;
+          typingTimer = setTimeout(() => {
+            // Lift 2 and resume
+            movingQuill.style.transform = `translate(${dx}px, ${dyUp}px) rotate(-10deg)`;
+            typingTimer = setTimeout(() => {
+              inkLevel = 1.0;
+              charsSinceDip = 0;
+              isDipping = false;
+              inkStatus.classList.remove('visible');
+              onDone();
+            }, 260);
+          }, 300);
+        }, 260);
+      }, 320);
+    }
+
+    inkBottleBtn.addEventListener('click', () => {
+      if (!pausedForDip || isDipping) return;
+      runDoubleDip(() => {
+        typingTimer = setTimeout(stepLetter, 180);
+      });
+    });
+
+    function stepLetter() {
+      if (pausedForDip || isDipping) return;
+
+      if (bIdx < letterBody.length && (inkLevel <= 0.24 || charsSinceDip >= 44)) {
+        promptUserToDip();
+        return;
+      }
+
+      if (bIdx < letterBody.length) {
+        const span = document.createElement('span');
+        span.textContent = letterBody[bIdx++];
+        span.style.opacity = Math.max(0.24, inkLevel).toFixed(2);
+        letterTextEl.appendChild(span);
+        moveQuillToEl(span);
+        inkLevel -= 0.018;
+        charsSinceDip++;
+        typingTimer = setTimeout(stepLetter, 82);
+      } else if (sIdx < letterSignature.length) {
+        const span = document.createElement('span');
+        span.textContent = letterSignature[sIdx++];
+        span.style.opacity = '1';
+        letterSigEl.appendChild(span);
+        moveQuillToEl(span);
+        typingTimer = setTimeout(stepLetter, 125);
+      } else {
+        toWishesBtn.style.display = 'inline-flex';
+      }
     }
 
     function startLetterTyping() {
@@ -724,46 +795,21 @@
       letterTextEl.textContent = '';
       letterSigEl.textContent = '';
       toWishesBtn.style.display = 'none';
-
-      let bIdx = 0, sIdx = 0, inkLevel = 1.0, charsSinceDip = 0;
-
-      function step() {
-        if (inkLevel <= 0.25 || charsSinceDip >= 44) {
-          charsSinceDip = 0;
-          dipQuill(() => {
-            inkLevel = 1.0;
-            typingTimer = setTimeout(step, 260);
-          });
-          return;
-        }
-        if (bIdx < letterBody.length) {
-          const span = document.createElement('span');
-          span.textContent = letterBody[bIdx++];
-          span.style.opacity = Math.max(0.28, inkLevel).toFixed(2);
-          letterTextEl.appendChild(span);
-          moveQuillToEl(span);
-          inkLevel -= 0.018;
-          charsSinceDip++;
-          typingTimer = setTimeout(step, 82);
-        } else if (sIdx < letterSignature.length) {
-          const span = document.createElement('span');
-          span.textContent = letterSignature[sIdx++];
-          span.style.opacity = '1';
-          letterSigEl.appendChild(span);
-          moveQuillToEl(span);
-          typingTimer = setTimeout(step, 125);
-        } else {
-          dipQuill(() => {
-            toWishesBtn.style.display = 'inline-flex';
-          });
-        }
-      }
-      typingTimer = setTimeout(step, 450);
+      inkBottleBtn.classList.remove('ready');
+      inkStatus.classList.remove('visible');
+      bIdx = 0; sIdx = 0; inkLevel = 1.0; charsSinceDip = 0;
+      pausedForDip = false; isDipping = false;
+      movingQuill.classList.remove('dipping');
+      movingQuill.style.transform = 'translate(20px, 24px) rotate(-6deg)';
+      typingTimer = setTimeout(stepLetter, 450);
     }
 
-    toWishesBtn.addEventListener('click', () => { showScene('scene6'); for (let i = 0; i < 4; i++) setTimeout(() => launchLantern(''), i * 500); });
+    toWishesBtn.addEventListener('click', () => {
+      showScene('scene6');
+      for (let i = 0; i < 4; i++) setTimeout(() => launchLantern(''), i * 500);
+    });
 
-    /* Lanterns */
+    /* Lanterns — clamped so wish pills never clip off screen */
     const lanternLayer = document.getElementById('lanternLayer');
     function launchLantern(text) {
       const el = document.createElement('div');
@@ -780,13 +826,17 @@
       launchLantern(input.value.trim() || 'Forever yours');
       input.value = '';
     });
+
     document.getElementById('replayBtn').addEventListener('click', () => {
-      clearTimeout(envelopeTimer);
       clearTimeout(typingTimer);
-      clearTimeout(puzzleSolveTimer);
-      envelopeStage.classList.remove('opened');
-      toCakeBtn.style.display = 'none';
-      resetCakeState();
+      pausedForDip = false; isDipping = false;
+      candlesBlown = false; cakeSliced = false; resetSwipe();
+      envelopeStage.classList.remove('opened'); toCakeBtn.style.display = 'none';
+      cakeHalfLeft.style.clipPath = 'none'; cakeHalfLeft.style.transform = 'none';
+      cakeHalfRight.style.display = 'none'; cakeHalfRight.style.clipPath = 'none'; cakeHalfRight.style.transform = 'none';
+      document.querySelectorAll('#candlesRowLeft .candle').forEach(c => c.classList.remove('blown'));
+      cakeHeading.textContent = 'Make a wish & blow'; cakeHint.textContent = 'Tap the candles to blow them out in one gentle breath.';
+      wishReveal.classList.remove('show');
       showScene('scene0');
     });
   </script>
