@@ -35,7 +35,6 @@
       font-family: 'Montserrat', sans-serif;
     }
 
-    /* Astral Nebula Background */
     .astral-nebula {
       position: fixed;
       inset: 0;
@@ -53,7 +52,6 @@
       100% { transform: scale(1.06) translate(-1%, 1.5%); opacity: 1; }
     }
 
-    /* Twinkling Stars Canvas */
     #starsCanvas {
       position: fixed;
       inset: 0;
@@ -63,7 +61,6 @@
       pointer-events: none;
     }
 
-    /* Brighter Continuous Shooting Stars (Scenes 0–5) */
     .shooting-stars-layer {
       position: fixed;
       inset: 0;
@@ -73,9 +70,7 @@
       transition: opacity 0.8s ease;
     }
 
-    .shooting-stars-layer.hidden {
-      opacity: 0;
-    }
+    .shooting-stars-layer.hidden { opacity: 0; }
 
     .shooting-star {
       position: absolute;
@@ -110,23 +105,12 @@
     .shooting-star:nth-child(6) { top: 52%; left: -22%; animation-duration: 4.7s; animation-delay: 1.8s; width: 140px; }
 
     @keyframes shootAcross {
-      0% {
-        transform: translate3d(0, 0, 0) rotate(32deg);
-        opacity: 0;
-      }
-      8% {
-        opacity: 1;
-      }
-      65% {
-        opacity: 0.95;
-      }
-      100% {
-        transform: translate3d(135vw, 82vh, 0) rotate(32deg);
-        opacity: 0;
-      }
+      0% { transform: translate3d(0, 0, 0) rotate(32deg); opacity: 0; }
+      8% { opacity: 1; }
+      65% { opacity: 0.95; }
+      100% { transform: translate3d(135vw, 82vh, 0) rotate(32deg); opacity: 0; }
     }
 
-    /* Background Sky Lanterns (ONLY Scene 6) */
     #lanternsLayer {
       position: fixed;
       inset: 0;
@@ -148,23 +132,12 @@
     }
 
     @keyframes lanternRise {
-      0% {
-        transform: translate3d(0, 0, 0) scale(0.85);
-        opacity: 0;
-      }
-      10% {
-        opacity: 0.85;
-      }
-      85% {
-        opacity: 0.7;
-      }
-      100% {
-        transform: translate3d(var(--drift, 0px), -118vh, 0) scale(0.55);
-        opacity: 0;
-      }
+      0% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0; }
+      10% { opacity: 0.85; }
+      85% { opacity: 0.7; }
+      100% { transform: translate3d(var(--drift, 0px), -118vh, 0) scale(0.55); opacity: 0; }
     }
 
-    /* Main Container */
     .app-shell {
       position: relative;
       z-index: 10;
@@ -197,9 +170,7 @@
       animation: sceneFadeIn 0.7s ease forwards;
     }
 
-    .scene.active {
-      display: flex;
-    }
+    .scene.active { display: flex; }
 
     @keyframes sceneFadeIn {
       from { opacity: 0; transform: translateY(12px) scale(0.98); }
@@ -233,7 +204,6 @@
       margin-bottom: 20px;
     }
 
-    /* Scene 0: Compact Countdown & Golden Orb */
     .countdown-grid {
       display: flex;
       gap: 10px;
@@ -286,9 +256,7 @@
       transition: transform 0.25s ease;
     }
 
-    .orb-btn:active {
-      transform: scale(0.94);
-    }
+    .orb-btn:active { transform: scale(0.94); }
 
     .orb-btn span {
       font-family: 'Montserrat', sans-serif;
@@ -304,7 +272,6 @@
       50% { transform: scale(1.05); box-shadow: 0 0 46px rgba(245, 200, 105, 0.85); }
     }
 
-    /* Primary Pill Button */
     .gold-btn {
       margin-top: 20px;
       padding: 13px 30px;
@@ -321,17 +288,9 @@
       transition: transform 0.2s ease, opacity 0.3s ease;
     }
 
-    .gold-btn:active {
-      transform: scale(0.96);
-    }
+    .gold-btn:active { transform: scale(0.96); }
+    .gold-btn.hidden { opacity: 0; pointer-events: none; transform: translateY(10px); }
 
-    .gold-btn.hidden {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(10px);
-    }
-
-    /* Scene 1: Blow the Candle */
     .candle-stage {
       margin: 18px 0 12px;
       display: flex;
@@ -350,21 +309,14 @@
       transition: opacity 0.5s ease, transform 0.5s ease;
     }
 
-    .flame.out {
-      opacity: 0;
-      transform: scale(0.2) translateY(-10px);
-    }
+    .flame.out { opacity: 0; transform: scale(0.2) translateY(-10px); }
 
     @keyframes flicker {
       from { transform: scale(1) rotate(-2deg); }
       to { transform: scale(1.06, 0.95) rotate(2deg); }
     }
 
-    .candle-wick {
-      width: 3px;
-      height: 10px;
-      background: #2b211a;
-    }
+    .candle-wick { width: 3px; height: 10px; background: #2b211a; }
 
     .candle-body {
       width: 36px;
@@ -374,7 +326,6 @@
       box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.15);
     }
 
-    /* Scene 2: Slice the Cake */
     .cake-wrap {
       position: relative;
       width: 280px;
@@ -383,19 +334,9 @@
       touch-action: none;
     }
 
-    #cakeCanvas {
-      width: 100%;
-      height: 100%;
-      border-radius: 18px;
-    }
+    #cakeCanvas { width: 100%; height: 100%; border-radius: 18px; }
+    .hint-text { font-size: 0.78rem; opacity: 0.78; margin-top: 8px; }
 
-    .hint-text {
-      font-size: 0.78rem;
-      opacity: 0.78;
-      margin-top: 8px;
-    }
-
-    /* Scene 3: Swipeable 12 Months Carousel (No Buttons) */
     .carousel-viewport {
       width: 100%;
       overflow-x: auto;
@@ -407,9 +348,7 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    .carousel-viewport::-webkit-scrollbar {
-      display: none;
-    }
+    .carousel-viewport::-webkit-scrollbar { display: none; }
 
     .month-card {
       flex: 0 0 82%;
@@ -426,12 +365,7 @@
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
     }
 
-    .month-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .month-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .month-placeholder {
       position: absolute;
@@ -446,9 +380,7 @@
       background: linear-gradient(160deg, #272047 0%, #191330 100%);
     }
 
-    .month-card.missing .month-placeholder {
-      display: flex;
-    }
+    .month-card.missing .month-placeholder { display: flex; }
 
     .month-caption {
       position: absolute;
@@ -462,7 +394,6 @@
       color: var(--gold);
     }
 
-    /* Scene 4: 3x3 Puzzle */
     .puzzle-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -480,10 +411,19 @@
       width: 100%;
       height: 100%;
       border-radius: 8px;
-      background-size: 264px 264px;
+      background-size: 300% 300%;
       background-repeat: no-repeat;
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: rgba(255, 244, 214, 0.85);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
     }
 
     .puzzle-tile.selected {
@@ -499,7 +439,6 @@
       margin-top: 6px;
     }
 
-    /* Scene 5: Parisian Watercolor Letter */
     .letter-box {
       width: 100%;
       text-align: left;
@@ -525,16 +464,8 @@
       pointer-events: none;
     }
 
-    #letterText {
-      position: relative;
-      z-index: 2;
-      white-space: pre-wrap;
-      transition: opacity 0.3s ease;
-    }
-
-    #letterText.ink-low {
-      opacity: 0.55;
-    }
+    #letterText { position: relative; z-index: 2; white-space: pre-wrap; transition: opacity 0.3s ease; }
+    #letterText.ink-low { opacity: 0.55; }
 
     .ink-status {
       font-size: 0.72rem;
@@ -545,7 +476,6 @@
       font-style: italic;
     }
 
-    /* Scene 6: Make a Wish & Smooth Floating Golden Wish */
     .wish-input {
       width: 100%;
       padding: 13px 16px;
@@ -560,9 +490,7 @@
       text-align: center;
     }
 
-    .wish-input::placeholder {
-      color: rgba(249, 239, 217, 0.55);
-    }
+    .wish-input::placeholder { color: rgba(249, 239, 217, 0.55); }
 
     .floating-golden-wish {
       position: fixed;
@@ -586,20 +514,10 @@
     }
 
     @keyframes wishFloatUp {
-      0% {
-        transform: translate3d(-50%, 0, 0) scale(0.95);
-        opacity: 0;
-      }
-      10% {
-        opacity: 1;
-      }
-      82% {
-        opacity: 0.88;
-      }
-      100% {
-        transform: translate3d(-50%, -115vh, 0) scale(0.65);
-        opacity: 0;
-      }
+      0% { transform: translate3d(-50%, 0, 0) scale(0.95); opacity: 0; }
+      10% { opacity: 1; }
+      82% { opacity: 0.88; }
+      100% { transform: translate3d(-50%, -115vh, 0) scale(0.65); opacity: 0; }
     }
   </style>
 </head>
@@ -620,85 +538,62 @@
 
   <div class="app-shell">
     <div class="glass-card">
-
-      <!-- Scene 0: Home / Welcome -->
       <section class="scene active" id="scene0">
         <div class="eyebrow">December 27</div>
         <h1>A Surprise Awaits</h1>
         <p class="subtitle">Ready for your surprise?</p>
-
         <div class="countdown-grid">
           <div class="countdown-box"><div class="countdown-num" id="cdDays">00</div><div class="countdown-label">Days</div></div>
           <div class="countdown-box"><div class="countdown-num" id="cdHours">00</div><div class="countdown-label">Hours</div></div>
           <div class="countdown-box"><div class="countdown-num" id="cdMins">00</div><div class="countdown-label">Mins</div></div>
           <div class="countdown-box"><div class="countdown-num" id="cdSecs">00</div><div class="countdown-label">Secs</div></div>
         </div>
-
-        <button class="orb-btn" id="enterGiftBtn" type="button">
-          Open Surprise
-          <span>Tap to begin</span>
-        </button>
+        <button class="orb-btn" id="enterGiftBtn" type="button">Open Surprise<span>Tap to begin</span></button>
       </section>
 
-      <!-- Scene 1: Make a Wish / Blow the Candle -->
       <section class="scene" id="scene1">
         <div class="eyebrow">First Moment</div>
         <h2>Blow Out the Candle</h2>
         <p class="subtitle">Close your eyes &amp; tap the flame</p>
-
         <div class="candle-stage" id="candleTap">
           <div class="flame" id="candleFlame"></div>
           <div class="candle-wick"></div>
           <div class="candle-body"></div>
         </div>
-
         <p class="hint-text" id="candleHint">Tap the flame to make your birthday wish</p>
         <button class="gold-btn hidden" id="toCakeBtn" type="button">Cut the cake</button>
       </section>
 
-      <!-- Scene 2: Slice the Cake -->
       <section class="scene" id="scene2">
         <div class="eyebrow">Celebration</div>
         <h2>Slice Your Cake</h2>
         <p class="subtitle">Swipe across the center of the cake</p>
-
-        <div class="cake-wrap">
-          <canvas id="cakeCanvas" width="280" height="220"></canvas>
-        </div>
-
+        <div class="cake-wrap"><canvas id="cakeCanvas" width="280" height="220"></canvas></div>
         <p class="hint-text" id="cakeHint">Draw a smooth line straight across the cake body</p>
         <button class="gold-btn hidden" id="toMonthsBtn" type="button">Relive our year</button>
       </section>
 
-      <!-- Scene 3: 12 Months of Us (Swipeable, No Prev/Pause/Next Buttons) -->
       <section class="scene" id="scene3">
         <div class="eyebrow">Our Year Together</div>
         <h2>12 Months of Us</h2>
         <p class="subtitle">Swipe left or right to relive</p>
-
         <div class="carousel-viewport" id="carouselViewport"></div>
-
         <button class="gold-btn" id="toPuzzleBtn" type="button">Unlock the puzzle</button>
       </section>
 
-      <!-- Scene 4: 3x3 Puzzle -->
       <section class="scene" id="scene4">
         <div class="eyebrow">One Last Key</div>
         <h2>Piece Us Together</h2>
         <p class="subtitle">Tap two tiles to swap them</p>
-
         <div class="puzzle-grid" id="puzzleGrid"></div>
         <div class="puzzle-status" id="puzzleStatus"></div>
-
         <button class="gold-btn hidden" id="toLetterBtn" type="button">Open your letter</button>
       </section>
 
-      <!-- Scene 5: Love Letter -->
       <section class="scene" id="scene5">
         <div class="eyebrow">From My Heart</div>
         <h2>My Letter to You</h2>
         <p class="subtitle">Written under Parisian stars</p>
-
         <div class="letter-box">
           <div id="letterText"></div>
           <svg class="eiffel-watermark" viewBox="0 0 100 160" fill="none" stroke="#4a3728" stroke-width="2">
@@ -707,28 +602,30 @@
             <path d="M46 45 H54 M44 25 H56 M50 0 V8" />
           </svg>
         </div>
-
         <div class="ink-status" id="inkStatus"></div>
         <button class="gold-btn hidden" id="toWishesBtn" type="button">Send a sky wish</button>
       </section>
 
-      <!-- Scene 6: Wishes & Floating Lanterns -->
       <section class="scene" id="scene6">
         <div class="eyebrow">Finale</div>
         <h2>Release a Wish</h2>
         <p class="subtitle">Watch it rise into the night sky</p>
-
         <input type="text" class="wish-input" id="wishInput" placeholder="Write your wish for our new year..." maxlength="80" />
         <button class="gold-btn" id="sendWishBtn" type="button">Release lantern</button>
         <p class="hint-text" style="margin-top: 14px;">Happy Birthday, my love. Forever yours.</p>
       </section>
-
     </div>
   </div>
 
   <script>
     const SKIP_PUZZLE_FOR_TESTING = false;
-    const PUZZLE_IMAGE_SRC = './yesterday_month_image.jpg';
+    const PUZZLE_CANDIDATES = [
+      './yesterday_month_image.jpg',
+      './yesterday_month_image.png',
+      './puzzel.png',
+      './puzzle.jpg',
+      './december.jpg'
+    ];
 
     const MONTHS = [
       { key: 'jan', name: 'January' },
@@ -745,7 +642,6 @@
       { key: 'december', name: 'December' }
     ];
 
-    /* ---------- Stars Background ---------- */
     const starsCanvas = document.getElementById('starsCanvas');
     const sCtx = starsCanvas.getContext('2d');
     let stars = [];
@@ -779,7 +675,6 @@
     drawStars();
     window.addEventListener('resize', resizeStars);
 
-    /* ---------- Scene Navigation + Sky Effects Control ---------- */
     const shootingStarsLayer = document.getElementById('shootingStarsLayer');
     const lanternsLayer = document.getElementById('lanternsLayer');
     let lanternTimer = null;
@@ -823,34 +718,24 @@
 
       if (id === 'scene2') drawCake(false);
       if (id === 'scene3') buildCarousel();
-      if (id === 'scene4') renderPuzzle();
+      if (id === 'scene4') initPuzzle();
       if (id === 'scene5') startLetterTypewriter();
     }
 
-    /* ---------- Scene 0: Countdown to December 27 ---------- */
     function updateCountdown() {
       const now = new Date();
-      let targetYear = now.getFullYear();
-      let target = new Date(targetYear, 11, 27, 0, 0, 0);
-      if (now > target) {
-        target = new Date(targetYear + 1, 11, 27, 0, 0, 0);
-      }
+      let target = new Date(now.getFullYear(), 11, 27, 0, 0, 0);
+      if (now > target) target = new Date(now.getFullYear() + 1, 11, 27, 0, 0, 0);
       const diff = Math.max(0, target - now);
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
-      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
-      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
-      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
-      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+      document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
-
     document.getElementById('enterGiftBtn').addEventListener('click', () => showScene('scene1'));
 
-    /* ---------- Scene 1: Blow the Candle ---------- */
     document.getElementById('candleTap').addEventListener('click', () => {
       document.getElementById('candleFlame').classList.add('out');
       document.getElementById('candleHint').textContent = 'Your wish is tucked among the stars.';
@@ -858,7 +743,6 @@
     });
     document.getElementById('toCakeBtn').addEventListener('click', () => showScene('scene2'));
 
-    /* ---------- Scene 2: Cake Slicing (Deliberate Swipe Across Body) ---------- */
     const cakeCanvas = document.getElementById('cakeCanvas');
     const cCtx = cakeCanvas.getContext('2d');
     let cakeSliced = false;
@@ -868,7 +752,6 @@
       cCtx.clearRect(0, 0, 280, 220);
       const offset = sliced ? 10 : 0;
 
-      // Left half
       cCtx.save();
       cCtx.translate(-offset, 0);
       cCtx.fillStyle = '#d9b07a';
@@ -881,7 +764,6 @@
       cCtx.fill();
       cCtx.restore();
 
-      // Right half
       cCtx.save();
       cCtx.translate(offset, 0);
       cCtx.fillStyle = '#cfa36b';
@@ -894,7 +776,6 @@
       cCtx.fill();
       cCtx.restore();
 
-      // Plate
       cCtx.fillStyle = 'rgba(245, 211, 140, 0.35)';
       cCtx.beginPath();
       cCtx.ellipse(140, 184, 112, 12, 0, 0, Math.PI * 2);
@@ -930,15 +811,10 @@
       e.preventDefault();
       const pt = getCanvasPoint(e);
       swipePoints.push(pt);
-
-      const inCakeY = pt.y >= 88 && pt.y <= 180;
-      if (!inCakeY) return;
-
       const xs = swipePoints.filter(p => p.y >= 85 && p.y <= 185).map(p => p.x);
       if (xs.length >= 2) {
         const minX = Math.min(...xs);
         const maxX = Math.max(...xs);
-        // Require a deliberate swipe spanning across the center body of the cake
         if (minX < 95 && maxX > 185 && (maxX - minX) > 105) {
           cakeSliced = true;
           drawCake(true);
@@ -954,7 +830,23 @@
     cakeCanvas.addEventListener('touchmove', handleSwipeMove, { passive: false });
     document.getElementById('toMonthsBtn').addEventListener('click', () => showScene('scene3'));
 
-    /* ---------- Scene 3: 12 Months Carousel (Auto-Fallback Case & Extension) ---------- */
+    function resolveImageSource(candidates, onSuccess, onFail) {
+      let idx = 0;
+      const probe = new Image();
+      probe.decoding = 'async';
+      const tryNext = () => {
+        if (idx >= candidates.length) {
+          onFail();
+          return;
+        }
+        const url = candidates[idx++];
+        probe.onload = () => onSuccess(url);
+        probe.onerror = tryNext;
+        probe.src = url;
+      };
+      tryNext();
+    }
+
     let carouselBuilt = false;
     function buildCarousel() {
       if (carouselBuilt) return;
@@ -966,29 +858,8 @@
         const card = document.createElement('div');
         card.className = 'month-card';
 
-        const cap = m.key.charAt(0).toUpperCase() + m.key.slice(1);
-        const candidates = [
-          `./${m.key}.jpg`,
-          `./${cap}.jpg`,
-          `./${m.key}.JPG`,
-          `./${m.key}.png`
-        ];
-        let attempt = 0;
-
         const img = document.createElement('img');
         img.alt = m.name;
-        img.loading = 'eager';
-        img.src = candidates[attempt];
-
-        img.onerror = () => {
-          attempt++;
-          if (attempt < candidates.length) {
-            img.src = candidates[attempt];
-          } else {
-            img.style.display = 'none';
-            card.classList.add('missing');
-          }
-        };
 
         const placeholder = document.createElement('div');
         placeholder.className = 'month-placeholder';
@@ -1002,33 +873,67 @@
         card.appendChild(placeholder);
         card.appendChild(caption);
         vp.appendChild(card);
+
+        const cap = m.key.charAt(0).toUpperCase() + m.key.slice(1);
+        resolveImageSource(
+          [`./${m.key}.jpg`, `./${cap}.jpg`, `./${m.key}.JPG`, `./${m.key}.png`, `./${cap}.png`],
+          (validUrl) => { img.src = validUrl; },
+          () => { img.remove(); card.classList.add('missing'); }
+        );
       });
     }
 
     document.getElementById('toPuzzleBtn').addEventListener('click', () => {
-      if (SKIP_PUZZLE_FOR_TESTING) showScene('scene5');
-      else showScene('scene4');
+      showScene(SKIP_PUZZLE_FOR_TESTING ? 'scene5' : 'scene4');
     });
 
-    /* ---------- Scene 4: 3x3 Puzzle with 5-Second Delay Before Letter Button ---------- */
     let tilesOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
     let selectedTileIdx = null;
     let puzzleSolved = false;
+    let resolvedPuzzleBg = null;
 
-    function shuffleOrder() {
-      tilesOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-      for (let i = tilesOrder.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [tilesOrder[i], tilesOrder[j]] = [tilesOrder[j], tilesOrder[i]];
+    function createFallbackPuzzleDataUrl() {
+      const c = document.createElement('canvas');
+      c.width = 300;
+      c.height = 300;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 300, 300);
+      g.addColorStop(0, '#3a2761');
+      g.addColorStop(0.5, '#8a5a36');
+      g.addColorStop(1, '#f5d38c');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 300, 300);
+      ctx.strokeStyle = 'rgba(255, 245, 214, 0.45)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(18, 18, 264, 264);
+      ctx.fillStyle = '#fff5d6';
+      ctx.font = '600 34px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('DEC 27', 150, 145);
+      ctx.font = 'italic 24px Georgia, serif';
+      ctx.fillText('Forever Us', 150, 185);
+      return c.toDataURL('image/png');
+    }
+
+    function initPuzzle() {
+      if (!resolvedPuzzleBg) {
+        resolvedPuzzleBg = createFallbackPuzzleDataUrl();
+        resolveImageSource(PUZZLE_CANDIDATES, (validUrl) => {
+          resolvedPuzzleBg = validUrl;
+          renderPuzzle();
+        }, () => {});
       }
-      if (tilesOrder.every((v, i) => v === i)) {
-        [tilesOrder[0], tilesOrder[1]] = [tilesOrder[1], tilesOrder[0]];
+      if (!puzzleSolved && tilesOrder.every((v, i) => v === i)) {
+        for (let i = tilesOrder.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [tilesOrder[i], tilesOrder[j]] = [tilesOrder[j], tilesOrder[i]];
+        }
+        if (tilesOrder.every((v, i) => v === i)) [tilesOrder[0], tilesOrder[1]] = [tilesOrder[1], tilesOrder[0]];
       }
+      renderPuzzle();
     }
 
     function renderPuzzle() {
-      if (puzzleSolved) return;
-      if (tilesOrder.every((v, i) => v === i)) shuffleOrder();
       const grid = document.getElementById('puzzleGrid');
       grid.innerHTML = '';
 
@@ -1037,9 +942,9 @@
         tile.className = 'puzzle-tile' + (selectedTileIdx === idx ? ' selected' : '');
         const r = Math.floor(pieceId / 3);
         const c = pieceId % 3;
-        tile.style.backgroundImage = `url('${PUZZLE_IMAGE_SRC}')`;
-        tile.style.backgroundPosition = `${-c * 88}px ${-r * 88}px`;
-
+        tile.style.backgroundImage = `url('${resolvedPuzzleBg}')`;
+        tile.style.backgroundPosition = `${c * 50}% ${r * 50}%`;
+        tile.textContent = puzzleSolved ? '' : String(pieceId + 1);
         tile.addEventListener('click', () => onTileClick(idx));
         grid.appendChild(tile);
       });
@@ -1070,7 +975,6 @@
 
     document.getElementById('toLetterBtn').addEventListener('click', () => showScene('scene5'));
 
-    /* ---------- Scene 5: Typewriter Letter with Ink Refill Pause ---------- */
     const LETTER_CONTENT = `My dearest love,\n\nEvery season with you feels like a quiet walk under warm Parisian lights—soft, timeless, and completely ours.\n\nThank you for the laughter in small moments, the late-night rides, and every memory we turned into home.\n\nHere's to your birthday, and to every chapter still waiting for us.\n\nForever yours.`;
     let letterStarted = false;
 
@@ -1088,8 +992,6 @@
           document.getElementById('toWishesBtn').classList.remove('hidden');
           return;
         }
-
-        // Gradual ink refill pause halfway through
         if (i === 115) {
           el.classList.add('ink-low');
           status.textContent = 'Dipping the quill for fresh ink...';
@@ -1102,30 +1004,24 @@
           }, 1400);
           return;
         }
-
         i++;
         el.textContent = LETTER_CONTENT.slice(0, i);
         setTimeout(typeNext, 32);
       }
-
       typeNext();
     }
 
     document.getElementById('toWishesBtn').addEventListener('click', () => showScene('scene6'));
 
-    /* ---------- Scene 6: Release Golden Wish Lantern ---------- */
     function releaseGoldenWish() {
       const input = document.getElementById('wishInput');
       const text = input.value.trim();
       if (!text) return;
-
       const floater = document.createElement('div');
       floater.className = 'floating-golden-wish';
       floater.textContent = text;
       document.body.appendChild(floater);
       input.value = '';
-
-      // Removed cleanly after the 8.5s glide and full fade-out finish
       setTimeout(() => floater.remove(), 8800);
     }
 
