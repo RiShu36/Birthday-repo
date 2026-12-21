@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1579,7 +1580,10 @@
       img.alt = m.label;
       img.loading = 'eager';
       img.onerror = () => {
-        if (!img.dataset.retried) {
+        if (!img.dataset.triedPng) {
+          img.dataset.triedPng = 'true';
+          img.src = `./${m.file.replace(/\.jpg$/i, '.png')}`;
+        } else if (!img.dataset.retried) {
           img.dataset.retried = 'true';
           img.src = `./${m.file}?v=${Date.now()}`;
         } else {
@@ -1674,7 +1678,7 @@
         if (posIdx === selectedTileIdx) tile.classList.add('selected');
         const col = pieceIdx % 3;
         const row = Math.floor(pieceIdx / 3);
-        tile.style.backgroundImage = `url('./puzzel.png'), linear-gradient(135deg, #3c345a, #1d192f)`;
+        tile.style.backgroundImage = `url('./yesterday_month_image.jpg'), linear-gradient(135deg, #3c345a, #1d192f)`;
         tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
         tile.addEventListener('click', () => {
           if (puzzleSolved) return;
@@ -1908,3 +1912,4 @@
   </script>
 </body>
 </html>
+```
