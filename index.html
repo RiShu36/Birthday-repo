@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="app-build" content="2026-12-21-v36" />
   <title>For You, Forever — December 27</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -618,6 +619,9 @@
   </div>
 
   <script>
+    const BUILD_ID = '2026-12-21-v36';
+    console.log('Birthday app build:', BUILD_ID);
+
     const SKIP_PUZZLE_FOR_TESTING = false;
     const PUZZLE_CANDIDATES = [
       './yesterday_month_image.jpg',
@@ -716,7 +720,7 @@
         stopLanterns();
       }
 
-      if (id === 'scene2') drawCake(false);
+      if (id === 'scene2') drawCake(cakeSliced);
       if (id === 'scene3') buildCarousel();
       if (id === 'scene4') initPuzzle();
       if (id === 'scene5') startLetterTypewriter();
@@ -832,14 +836,14 @@
 
     function resolveImageSource(candidates, onSuccess, onFail) {
       let idx = 0;
-      const probe = new Image();
-      probe.decoding = 'async';
       const tryNext = () => {
         if (idx >= candidates.length) {
           onFail();
           return;
         }
         const url = candidates[idx++];
+        const probe = new Image();
+        probe.decoding = 'async';
         probe.onload = () => onSuccess(url);
         probe.onerror = tryNext;
         probe.src = url;
@@ -890,6 +894,7 @@
     let tilesOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
     let selectedTileIdx = null;
     let puzzleSolved = false;
+    let puzzleTimerStarted = false;
     let resolvedPuzzleBg = null;
 
     function createFallbackPuzzleDataUrl() {
@@ -963,10 +968,13 @@
           puzzleSolved = true;
           renderPuzzle();
           document.getElementById('puzzleStatus').textContent = 'You pieced us together...';
-          setTimeout(() => {
-            document.getElementById('puzzleStatus').textContent = 'Your letter is ready.';
-            document.getElementById('toLetterBtn').classList.remove('hidden');
-          }, 5000);
+          if (!puzzleTimerStarted) {
+            puzzleTimerStarted = true;
+            setTimeout(() => {
+              document.getElementById('puzzleStatus').textContent = 'Your letter is ready.';
+              document.getElementById('toLetterBtn').classList.remove('hidden');
+            }, 5000);
+          }
           return;
         }
       }
@@ -998,9 +1006,7 @@
           setTimeout(() => {
             el.classList.remove('ink-low');
             status.textContent = '';
-            i++;
-            el.textContent = LETTER_CONTENT.slice(0, i);
-            setTimeout(typeNext, 34);
+            typeNext();
           }, 1400);
           return;
         }
