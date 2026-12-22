@@ -1080,26 +1080,65 @@
           cctx.restore();
         }
 
-        if (sliceOffset > 1) {
+               if (sliceOffset > 1) {
           cctx.save();
+          // Back cut face of the main (left) cake body
           cctx.beginPath();
-          cctx.moveTo(cx, topY);
-          cctx.lineTo(cx + 12 * scale, topY + 26 * scale);
-          cctx.lineTo(cx + 12 * scale, botY + 26 * scale);
+          cctx.moveTo(cx, topY - topRy * 0.05);
+          cctx.lineTo(cx + 16 * scale, topY + 22 * scale);
+          cctx.lineTo(cx + 16 * scale, botY + 22 * scale);
           cctx.lineTo(cx, botY);
           cctx.closePath();
-          cctx.fillStyle = '#75182f';
+          cctx.fillStyle = '#6d132b';
           cctx.fill();
 
-          cctx.fillStyle = '#f7ebd5';
-          cctx.fillRect(cx, topY + 34 * scale, 10 * scale, 8 * scale);
-          cctx.fillRect(cx, topY + 64 * scale, 10 * scale, 8 * scale);
+          // Cream filling layers on main cake cut face
+          cctx.fillStyle = '#fdf4e3';
+          [0.32, 0.64].forEach((pct) => {
+            const ly = topY + cakeH * pct;
+            cctx.beginPath();
+            cctx.moveTo(cx, ly);
+            cctx.lineTo(cx + 16 * scale, ly + 22 * scale);
+            cctx.lineTo(cx + 16 * scale, ly + 29 * scale);
+            cctx.lineTo(cx, ly + 7 * scale);
+            cctx.closePath();
+            cctx.fill();
+          });
           cctx.restore();
         }
 
         drawCakeBody(0, 0, false);
+
         if (cakeCut) {
-          drawCakeBody(sliceOffset * 1.35, sliceOffset * 0.45, true);
+          const sx = sliceOffset * 0.95;
+          const sy = sliceOffset * 0.28;
+
+          // Exposed inner sponge & cream layers on the pulled-out slice
+          cctx.save();
+          cctx.translate(sx, sy);
+          cctx.beginPath();
+          cctx.moveTo(cx, topY);
+          cctx.lineTo(cx + 14 * scale, topY + 20 * scale);
+          cctx.lineTo(cx + 14 * scale, botY + 20 * scale);
+          cctx.lineTo(cx, botY);
+          cctx.closePath();
+          cctx.fillStyle = '#8b1b37';
+          cctx.fill();
+
+          cctx.fillStyle = '#fff8ec';
+          [0.32, 0.64].forEach((pct) => {
+            const ly = topY + cakeH * pct;
+            cctx.beginPath();
+            cctx.moveTo(cx, ly);
+            cctx.lineTo(cx + 14 * scale, ly + 20 * scale);
+            cctx.lineTo(cx + 14 * scale, ly + 27 * scale);
+            cctx.lineTo(cx, ly + 7 * scale);
+            cctx.closePath();
+            cctx.fill();
+          });
+          cctx.restore();
+
+          drawCakeBody(sx, sy, true);
         }
 
         const baseLineY = topY - 12 * scale;
