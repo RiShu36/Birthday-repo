@@ -468,12 +468,12 @@
     .cake-modal {
       position: fixed;
       inset: 0;
-      z-index: 30;
+      z-index: 40;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background: rgba(9, 5, 20, 0.62);
+      background: rgba(9, 5, 20, 0.78);
       backdrop-filter: blur(8px);
       opacity: 0;
       visibility: hidden;
@@ -489,7 +489,7 @@
     .cake-modal-card {
       width: 100%;
       max-width: 340px;
-      background: linear-gradient(160deg, rgba(35, 21, 61, 0.96), rgba(16, 9, 32, 0.97));
+      background: linear-gradient(160deg, rgba(35, 21, 61, 0.98), rgba(16, 9, 32, 0.99));
       border: 1px solid rgba(245, 210, 122, 0.52);
       border-radius: 24px;
       padding: 32px 24px;
@@ -1080,27 +1080,30 @@
           cctx.restore();
         }
 
-               if (sliceOffset > 1) {
+        // Exposed inner cake face on the main (left) cake body
+        if (sliceOffset > 1) {
           cctx.save();
-          // Back cut face of the main (left) cake body
+          const cutDepth = 20 * scale;
+          const cutDrop  = 12 * scale;
+
           cctx.beginPath();
-          cctx.moveTo(cx, topY - topRy * 0.05);
-          cctx.lineTo(cx + 16 * scale, topY + 22 * scale);
-          cctx.lineTo(cx + 16 * scale, botY + 22 * scale);
+          cctx.moveTo(cx, topY);
+          cctx.lineTo(cx + cutDepth, topY - cutDrop);
+          cctx.lineTo(cx + cutDepth, botY - cutDrop);
           cctx.lineTo(cx, botY);
           cctx.closePath();
           cctx.fillStyle = '#6d132b';
           cctx.fill();
 
-          // Cream filling layers on main cake cut face
+          // Flat, horizontal cream filling layers matching the cut plane
           cctx.fillStyle = '#fdf4e3';
           [0.32, 0.64].forEach((pct) => {
             const ly = topY + cakeH * pct;
             cctx.beginPath();
             cctx.moveTo(cx, ly);
-            cctx.lineTo(cx + 16 * scale, ly + 22 * scale);
-            cctx.lineTo(cx + 16 * scale, ly + 29 * scale);
-            cctx.lineTo(cx, ly + 7 * scale);
+            cctx.lineTo(cx + cutDepth, ly - cutDrop);
+            cctx.lineTo(cx + cutDepth, ly - cutDrop + 6.5 * scale);
+            cctx.lineTo(cx, ly + 6.5 * scale);
             cctx.closePath();
             cctx.fill();
           });
@@ -1111,15 +1114,26 @@
 
         if (cakeCut) {
           const sx = sliceOffset * 0.95;
-          const sy = sliceOffset * 0.28;
+          const sy = sliceOffset * 0.22;
+
+          // Soft contact shadow on the plate under the pulled-out slice
+          cctx.save();
+          cctx.fillStyle = 'rgba(20, 10, 25, 0.28)';
+          cctx.beginPath();
+          cctx.ellipse(cx + sx + 48 * scale, botY + sy + 6 * scale, 52 * scale, 12 * scale, 0, 0, Math.PI * 2);
+          cctx.fill();
+          cctx.restore();
 
           // Exposed inner sponge & cream layers on the pulled-out slice
           cctx.save();
           cctx.translate(sx, sy);
+          const cutDepth = 18 * scale;
+          const cutDrop  = 10 * scale;
+
           cctx.beginPath();
           cctx.moveTo(cx, topY);
-          cctx.lineTo(cx + 14 * scale, topY + 20 * scale);
-          cctx.lineTo(cx + 14 * scale, botY + 20 * scale);
+          cctx.lineTo(cx + cutDepth, topY - cutDrop);
+          cctx.lineTo(cx + cutDepth, botY - cutDrop);
           cctx.lineTo(cx, botY);
           cctx.closePath();
           cctx.fillStyle = '#8b1b37';
@@ -1130,9 +1144,9 @@
             const ly = topY + cakeH * pct;
             cctx.beginPath();
             cctx.moveTo(cx, ly);
-            cctx.lineTo(cx + 14 * scale, ly + 20 * scale);
-            cctx.lineTo(cx + 14 * scale, ly + 27 * scale);
-            cctx.lineTo(cx, ly + 7 * scale);
+            cctx.lineTo(cx + cutDepth, ly - cutDrop);
+            cctx.lineTo(cx + cutDepth, ly - cutDrop + 6.5 * scale);
+            cctx.lineTo(cx, ly + 6.5 * scale);
             cctx.closePath();
             cctx.fill();
           });
@@ -1147,12 +1161,11 @@
         cctx.textAlign = 'center';
         cctx.textBaseline = 'alphabetic';
 
-        const candleShiftX = cakeCut ? -sliceOffset * 0.08 : 0;
+        const candleShiftX = cakeCut ? -sliceOffset * 0.65 : 0;
         const digits = [
-          { char: '3', x: cx - 30 * scale + candleShiftX },
-          { char: '0', x: cx - 4 * scale + candleShiftX }
+          { char: '3', x: cx - 18 * scale + candleShiftX },
+          { char: '0', x: cx + 18 * scale + candleShiftX }
         ];
-
 
         candleHitBoxes = [];
 
