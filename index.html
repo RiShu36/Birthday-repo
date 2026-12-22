@@ -1909,199 +1909,167 @@
     resizeCake();
     requestAnimationFrame(drawCakeScene);
 
-    // 6. Scene 3: Responsive 2-Page Scrapbook Flipbook
-    const MONTHS = [
-      {
-        name: 'January',
-        file: 'jan.jpg',
-        note: "Official start of 'this year we'll be super organized.' Status: still looking for the charger."
-      },
-      {
-        name: 'February',
-        file: 'feb.jpg',
-        note: "Still pretending we remember what happened in the first two weeks of the year."
-      },
-      {
-        name: 'March',
-        file: 'march.jpg',
-        note: "Survived another month of 'let's just stay in' vs. 'okay, fine, let's go out.'"
-      },
-      {
-        name: 'April',
-        file: 'april.jpg',
-        note: "Peak confidence that we can plan things ahead of time. Spoiler: we winged it."
-      },
-      {
-        name: 'May',
-        file: 'may.jpg',
-        note: "Somehow made it nearly halfway through 2026 without losing our minds."
-      },
-      {
-        name: 'June',
-        file: 'june.jpg',
-        note: "Mid-year review: 10/10 vibes, 2/10 decision-making on what to eat."
-      },
-      {
-        name: 'July',
-        file: 'july.jpg',
-        note: "Weather said stay inside. We debated it for 45 minutes and still went out."
-      },
-      {
-        name: 'August',
-        file: 'august.jpg',
-        note: "Another month of saying 'we need to take more photos' and taking 47 blurry ones."
-      },
-      {
-        name: 'September',
-        file: 'september.jpg',
-        note: "Officially entering the 'how is it almost October already?' phase of the year."
-      },
-      {
-        name: 'October',
-        file: 'october.jpg',
-        note: "Good times, questionable sleep schedules, and zero regrets."
-      },
-      {
-        name: 'November',
-        file: 'november.jpg',
-        note: "Mentally already in December. Physically still catching up from September."
-      },
-      {
-        name: 'December',
-        file: 'december.jpg',
-        note: "Made it to the finish line! Also, happy 30th to my favorite human. 🎉"
-      }
-    ];
+   // 6. Scene 3: Responsive 2-Page Scrapbook Flipbook (exact repo filenames)
+const ASSET_VERSION = 'e3f96fb'; // bump on each commit to bypass mobile cache
 
-    // Preload all 12 monthly images
-    MONTHS.forEach((m) => {
-      const preload = new Image();
-      preload.src = m.file;
-    });
+const MONTHS = [
+  { name: 'January',   file: 'jan.jpg',       note: "Official start of 'this year we'll be super organized.' Status: still looking for the charger." },
+  { name: 'February',  file: 'feb.jpg',       note: "Still pretending we remember what happened in the first two weeks of the year." },
+  { name: 'March',     file: 'march.jpg',     note: "Survived another month of 'let's just stay in' vs. 'okay, fine, let's go out.'" },
+  { name: 'April',     file: 'april.jpg',     note: "Peak confidence that we can plan things ahead of time. Spoiler: we winged it." },
+  { name: 'May',       file: 'may.jpg',       note: "Somehow made it nearly halfway through 2026 without losing our minds." },
+  { name: 'June',      file: 'june.jpg',      note: "Mid-year review: 10/10 vibes, 2/10 decision-making on what to eat." },
+  { name: 'July',      file: 'july.jpg',      note: "Weather said stay inside. We debated it for 45 minutes and still went out." },
+  { name: 'August',    file: 'august.jpg',    note: "Another month of saying 'we need to take more photos' and taking 47 blurry ones." },
+  { name: 'September', file: 'september.jpg', note: "Officially entering the 'how is it almost October already?' phase of the year." },
+  { name: 'October',   file: 'october.jpg',   note: "Good times, questionable sleep schedules, and zero regrets." },
+  { name: 'November',  file: 'november.jpg',  note: "Mentally already in December. Physically still catching up from September." },
+  { name: 'December',  file: 'december.jpg',  note: "Made it to the finish line! Also, happy 30th to my favorite human. 🎉" }
+];
 
-    const bookCover = document.getElementById('book-cover');
-    const bookSpread = document.getElementById('book-spread');
-    const bookViewport = document.getElementById('book-viewport');
-    const spreadStamp = document.getElementById('spread-stamp');
-    const spreadMonthTitle = document.getElementById('spread-month-title');
-    const spreadHumour = document.getElementById('spread-humour');
-    const spreadCounter = document.getElementById('spread-counter');
-    const spreadImg = document.getElementById('spread-img');
-    const spreadFallback = document.getElementById('spread-fallback');
-    const fbMonthText = document.getElementById('fb-month-text');
-    const fbFileText = document.getElementById('fb-file-text');
-    const spreadCaption = document.getElementById('spread-caption');
-    const bookPrevBtn = document.getElementById('book-prev-btn');
-    const bookNextBtn = document.getElementById('book-next-btn');
-    const flipbookStatus = document.getElementById('flipbook-status');
-    const toPuzzleBtn = document.getElementById('to-puzzle-btn');
+const bookCover = document.getElementById('book-cover');
+const bookSpread = document.getElementById('book-spread');
+const bookViewport = document.getElementById('book-viewport');
+const spreadStamp = document.getElementById('spread-stamp');
+const spreadMonthTitle = document.getElementById('spread-month-title');
+const spreadHumour = document.getElementById('spread-humour');
+const spreadCounter = document.getElementById('spread-counter');
+const spreadImg = document.getElementById('spread-img');
+const spreadFallback = document.getElementById('spread-fallback');
+const fbMonthText = document.getElementById('fb-month-text');
+const fbFileText = document.getElementById('fb-file-text');
+const spreadCaption = document.getElementById('spread-caption');
+const bookPrevBtn = document.getElementById('book-prev-btn');
+const bookNextBtn = document.getElementById('book-next-btn');
+const flipbookStatus = document.getElementById('flipbook-status');
+const toPuzzleBtn = document.getElementById('to-puzzle-btn');
 
-    let bookPageIdx = -1; // -1 = closed cover, 0..11 = months
-    const visitedMonths = new Set();
+let bookPageIdx = -1;
+let renderToken = 0;
+const visitedMonths = new Set();
 
-    spreadImg.addEventListener('load', () => {
-      spreadImg.style.display = 'block';
-      spreadFallback.style.display = 'none';
-    });
+function monthUrl(file) {
+  return `${file}?v=${encodeURIComponent(ASSET_VERSION)}`;
+}
 
-    spreadImg.addEventListener('error', () => {
-      spreadImg.style.display = 'none';
-      spreadFallback.style.display = 'flex';
-    });
+// Preload exact repo URLs in the background
+MONTHS.forEach((m) => {
+  const img = new Image();
+  img.src = monthUrl(m.file);
+});
 
-    function renderFlipbook(direction = '') {
-      if (bookPageIdx === -1) {
-        bookCover.style.display = 'flex';
-        bookSpread.classList.remove('open', 'flip-next', 'flip-prev');
-        flipbookStatus.textContent = 'Cover';
-        bookPrevBtn.disabled = true;
-        bookNextBtn.disabled = false;
-        return;
-      }
+function loadSpreadPhoto(idx, token) {
+  const m = MONTHS[idx];
+  const url = monthUrl(m.file);
+  fbMonthText.textContent = m.name;
+  fbFileText.textContent = m.file;
 
-      bookCover.style.display = 'none';
-      bookSpread.classList.add('open');
-      if (direction) {
-        bookSpread.classList.remove('flip-next', 'flip-prev');
-        void bookSpread.offsetWidth;
-        bookSpread.classList.add(direction === 'next' ? 'flip-next' : 'flip-prev');
-      }
+  const probe = new Image();
+  probe.onload = () => {
+    if (token !== renderToken || bookPageIdx !== idx) return;
+    spreadImg.alt = m.name;
+    spreadImg.src = url;
+    spreadImg.style.display = 'block';
+    spreadFallback.style.display = 'none';
+  };
+  probe.onerror = () => {
+    if (token !== renderToken || bookPageIdx !== idx) return;
+    spreadImg.style.display = 'none';
+    spreadFallback.style.display = 'flex';
+  };
+  probe.src = url;
+}
 
-      const m = MONTHS[bookPageIdx];
-      visitedMonths.add(bookPageIdx);
-      const numStr = String(bookPageIdx + 1).padStart(2, '0');
+function renderFlipbook(direction = '') {
+  const token = ++renderToken;
 
-      spreadStamp.textContent = `${numStr} · 2026`;
-      spreadMonthTitle.textContent = m.name;
-      spreadHumour.textContent = m.note;
-      spreadCounter.textContent = `${numStr} / 12`;
-      spreadCaption.textContent = m.name;
-      fbMonthText.textContent = m.name;
-      fbFileText.textContent = m.file;
+  if (bookPageIdx === -1) {
+    bookCover.style.display = 'flex';
+    bookSpread.classList.remove('open', 'flip-next', 'flip-prev');
+    flipbookStatus.textContent = 'Cover';
+    bookPrevBtn.disabled = true;
+    bookNextBtn.disabled = false;
+    return;
+  }
 
-      spreadImg.alt = m.name;
-      if (spreadImg.getAttribute('src') !== m.file) {
-        spreadImg.src = m.file;
-      } else if (spreadImg.complete && spreadImg.naturalWidth > 0) {
-        spreadImg.style.display = 'block';
-        spreadFallback.style.display = 'none';
-      }
+  bookCover.style.display = 'none';
+  bookSpread.classList.add('open');
+  if (direction) {
+    bookSpread.classList.remove('flip-next', 'flip-prev');
+    void bookSpread.offsetWidth;
+    bookSpread.classList.add(direction === 'next' ? 'flip-next' : 'flip-prev');
+  }
 
-      flipbookStatus.textContent = `${m.name} · ${numStr}/12`;
-      bookPrevBtn.disabled = false;
-      bookNextBtn.disabled = bookPageIdx >= 11;
+  const m = MONTHS[bookPageIdx];
+  visitedMonths.add(bookPageIdx);
+  const numStr = String(bookPageIdx + 1).padStart(2, '0');
 
-      if (visitedMonths.size === 12 || bookPageIdx === 11) {
-        toPuzzleBtn.classList.add('unlocked');
-      }
-    }
+  spreadStamp.textContent = `${numStr} · 2026`;
+  spreadMonthTitle.textContent = m.name;
+  spreadHumour.textContent = m.note;
+  spreadCounter.textContent = `${numStr} / 12`;
+  spreadCaption.textContent = m.name;
 
-    function openBookNext() {
-      if (bookPageIdx < 11) {
-        bookPageIdx++;
-        renderFlipbook('next');
-      }
-    }
+  // Hide stale photo until the current month's probe finishes
+  spreadImg.style.display = 'none';
+  spreadFallback.style.display = 'flex';
+  loadSpreadPhoto(bookPageIdx, token);
 
-    function openBookPrev() {
-      if (bookPageIdx > -1) {
-        bookPageIdx--;
-        renderFlipbook('prev');
-      }
-    }
+  flipbookStatus.textContent = `${m.name} · ${numStr}/12`;
+  bookPrevBtn.disabled = false;
+  bookNextBtn.disabled = bookPageIdx >= 11;
 
-    bookCover.addEventListener('click', openBookNext);
-    bookCover.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openBookNext();
-      }
-    });
-    bookNextBtn.addEventListener('click', openBookNext);
-    bookPrevBtn.addEventListener('click', openBookPrev);
+  if (visitedMonths.size === 12 || bookPageIdx === 11) {
+    toPuzzleBtn.classList.add('unlocked');
+  }
+}
 
-    // Touch swipe support on flipbook
-    let fbTouchStartX = 0;
-    bookViewport.addEventListener('touchstart', (e) => {
-      fbTouchStartX = e.touches[0].clientX;
-    }, { passive: true });
+function openBookNext() {
+  if (bookPageIdx < 11) {
+    bookPageIdx++;
+    renderFlipbook('next');
+  }
+}
 
-    bookViewport.addEventListener('touchend', (e) => {
-      const dx = e.changedTouches[0].clientX - fbTouchStartX;
-      if (Math.abs(dx) > 40) {
-        if (dx < 0) openBookNext();
-        else openBookPrev();
-      }
-    }, { passive: true });
+function openBookPrev() {
+  if (bookPageIdx > -1) {
+    bookPageIdx--;
+    renderFlipbook('prev');
+  }
+}
 
-    document.getElementById('moments-back-cake').addEventListener('click', () => {
-      showScene(sceneCake);
-      resizeCake();
-    });
+bookCover.addEventListener('click', openBookNext);
+bookCover.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    openBookNext();
+  }
+});
+bookNextBtn.addEventListener('click', openBookNext);
+bookPrevBtn.addEventListener('click', openBookPrev);
 
-    toPuzzleBtn.addEventListener('click', () => {
-      showScene(scenePuzzle);
-    });
+let fbTouchStartX = 0;
+bookViewport.addEventListener('touchstart', (e) => {
+  fbTouchStartX = e.touches[0].clientX;
+}, { passive: true });
+
+bookViewport.addEventListener('touchend', (e) => {
+  const dx = e.changedTouches[0].clientX - fbTouchStartX;
+  if (Math.abs(dx) > 40) {
+    if (dx < 0) openBookNext();
+    else openBookPrev();
+  }
+}, { passive: true });
+
+document.getElementById('moments-back-cake').addEventListener('click', () => {
+  showScene(sceneCake);
+  resizeCake();
+});
+
+toPuzzleBtn.addEventListener('click', () => {
+  showScene(scenePuzzle);
+});
+
 
     // 7. Scene 4: 3x3 Sliding Puzzle (puzzel.png)
     const puzzleBoard = document.getElementById('puzzle-board');
