@@ -2,41 +2,41 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Counting Down to You</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Counting Down to You · Dec 27</title>
+  <meta property="og:title" content="Counting Down to You · Dec 27" />
+  <meta property="og:description" content="A little birthday surprise made just for you — unlocking December 27 at 12:00 AM IST." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #0b0718;
-      --bg-mid: #1a1033;
-      --bg-glow: #2e1b52;
-      --gold-1: #fff1b8;
-      --gold-2: #e8c26b;
-      --gold-3: #b88934;
-      --cream: #fdf6e9;
-      --muted: rgba(253, 246, 233, 0.72);
+      --bg-top: #140f2d;
+      --bg-mid: #1d1542;
+      --bg-bot: #0b081c;
+      --gold: #f5d27a;
+      --gold-deep: #c9973b;
+      --cream: #fff8ec;
+      --crimson: #8f1d32;
+      --text-soft: rgba(255, 248, 236, 0.78);
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
-      user-select: none;
     }
 
     html, body {
-      margin: 0;
-      padding: 0;
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 30%, var(--bg-glow) 0%, var(--bg-mid) 42%, var(--bg-deep) 100%);
+      background: radial-gradient(ellipse at 50% 25%, #2b1d5a 0%, var(--bg-mid) 38%, var(--bg-top) 68%, var(--bg-bot) 100%);
       color: var(--cream);
       font-family: 'Montserrat', sans-serif;
     }
 
-    /* Background Magical Sky */
     #sky-canvas {
       position: fixed;
       inset: 0;
@@ -46,293 +46,321 @@
       pointer-events: none;
     }
 
-    /* Shared Scene Wrapper */
+    .nebula {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(168, 120, 255, 0.14), transparent 45%),
+        radial-gradient(circle at 78% 68%, rgba(245, 210, 122, 0.11), transparent 42%),
+        radial-gradient(circle at 50% 50%, rgba(120, 80, 190, 0.08), transparent 60%);
+    }
+
+    /* Music Toggle */
+    .music-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 50;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 210, 122, 0.45);
+      background: rgba(20, 15, 45, 0.55);
+      backdrop-filter: blur(8px);
+      color: var(--gold);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(245, 210, 122, 0.18);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .music-btn:active { transform: scale(0.92); }
+    .music-btn.playing {
+      background: rgba(245, 210, 122, 0.18);
+      box-shadow: 0 0 22px rgba(245, 210, 122, 0.38);
+    }
+
+    /* Scenes */
     .scene {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      z-index: 10;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      z-index: 1;
+      padding: 24px 20px;
       opacity: 0;
-      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.8s ease, visibility 0.8s ease;
+      transition: opacity 0.7s ease;
     }
-
     .scene.active {
       opacity: 1;
-      visibility: visible;
       pointer-events: auto;
     }
 
-    /* FIX 1: Instant hide for outgoing scenes so no text ghosts over the cake */
-    .scene:not(.active) {
-      opacity: 0 !important;
-      visibility: hidden !important;
-      pointer-events: none !important;
-      transition: none !important;
-    }
-
-    /* =========================
-       SCENE 0: COUNTDOWN LOCK
-       ========================= */
-    #scene-countdown {
-      padding: 28px 20px;
+    /* Eyebrow & Titles */
+    .eyebrow {
+      font-size: 10.5px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: rgba(245, 210, 122, 0.88);
+      margin-bottom: 10px;
       text-align: center;
     }
 
-    .eyebrow-small {
-      font-size: 11px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--gold-2);
-      margin-bottom: 14px;
-      opacity: 0.9;
-    }
-
-    .countdown-title {
+    .title-gold {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2rem, 7vw, 3rem);
+      font-size: clamp(32px, 8vw, 46px);
       font-weight: 600;
-      margin: 0 0 28px;
-      background: linear-gradient(135deg, var(--gold-1) 0%, var(--gold-2) 55%, var(--gold-3) 100%);
+      line-height: 1.2;
+      padding-bottom: 0.12em;
+      text-align: center;
+      background: linear-gradient(135deg, #fff5d6 0%, #f5d27a 52%, #d49d42 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 24px rgba(232, 194, 107, 0.25);
+      filter: drop-shadow(0 2px 12px rgba(245, 210, 122, 0.22));
     }
 
-    .timer-grid {
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-soft);
+      text-align: center;
+      margin-top: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    /* Countdown Grid */
+    .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
+      gap: 10px;
+      margin: 30px 0 26px;
       width: 100%;
       max-width: 360px;
-      margin-bottom: 34px;
     }
-
-    .timer-box {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(232, 194, 107, 0.28);
+    .time-box {
+      background: rgba(255, 248, 236, 0.06);
+      border: 1px solid rgba(245, 210, 122, 0.28);
       border-radius: 16px;
-      padding: 16px 8px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+      padding: 14px 6px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
-
-    .timer-value {
+    .time-num {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.9rem, 6vw, 2.5rem);
-      font-weight: 700;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--cream);
       line-height: 1;
-      color: var(--gold-1);
     }
-
-    .timer-label {
-      margin-top: 6px;
+    .time-label {
       font-size: 9px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .btn-ghost {
-      background: rgba(232, 194, 107, 0.12);
-      color: var(--gold-1);
-      border: 1px solid rgba(232, 194, 107, 0.45);
-      border-radius: 999px;
-      padding: 12px 26px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      font-weight: 500;
       letter-spacing: 0.18em;
       text-transform: uppercase;
+      color: rgba(245, 210, 122, 0.8);
+      margin-top: 6px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      margin-top: 10px;
+      padding: 14px 34px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #fce29f 0%, #e5b85c 55%, #c9973b 100%);
+      color: #1a1026;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 26px rgba(245, 210, 122, 0.3);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-primary:active { transform: scale(0.96); }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
     }
 
-    .btn-ghost:active {
-      transform: scale(0.96);
+    .text-link {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: none;
+      border: none;
+      color: rgba(255, 248, 236, 0.42);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: lowercase;
+      cursor: pointer;
+      z-index: 20;
+    }
+    .text-link:hover { color: var(--gold); }
+
+    /* Scene 1: Video Reveal Wrapper */
+    .env-header {
+      margin-top: 32px;
+      margin-bottom: 18px;
+      text-align: center;
+      z-index: 15;
     }
 
-    .btn-ghost:hover {
-      background: rgba(232, 194, 107, 0.22);
-      box-shadow: 0 0 22px rgba(232, 194, 107, 0.28);
-    }
-
-    /* =========================
-       SCENE 1: MAGIC REVEAL VIDEO (FIX 1: CENTERED CARD FRAME)
-       ========================= */
-    #scene-envelope {
-      background: transparent;
-      padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
-    }
-
-    .envelope-card {
+    .video-stage {
       position: relative;
-      width: 100%;
-      max-width: 360px;
+      width: min(86vw, 310px);
       aspect-ratio: 9 / 16;
-      max-height: 76dvh;
-      border-radius: 24px;
+      max-height: 62vh;
+      border-radius: 22px;
       overflow: hidden;
-      background: #07040f;
-      border: 1px solid rgba(232, 194, 107, 0.42);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(232, 194, 107, 0.16);
+      border: 1.5px solid rgba(245, 210, 122, 0.42);
+      background: #100b22;
+      box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.55),
+        0 0 36px rgba(245, 210, 122, 0.14);
     }
 
-    .envelope-card #magic-video,
-    .envelope-card .video-shield,
-    .envelope-card .video-overlay,
-    .envelope-card .note-overlay {
-      position: absolute;
-      inset: 0;
+    #magic-video {
       width: 100%;
       height: 100%;
-      border-radius: inherit;
-    }
-
-    .envelope-card #magic-video {
       object-fit: cover;
-      z-index: 1;
+      display: block;
       pointer-events: none;
     }
 
-    /* Strip native mobile video controls */
     #magic-video::-webkit-media-controls,
-    #magic-video::-webkit-media-controls-panel,
-    #magic-video::-webkit-media-controls-play-button,
-    #magic-video::-webkit-media-controls-start-playback-button,
-    #magic-video::-webkit-media-controls-overlay-play-button {
+    #magic-video::-webkit-media-controls-enclosure,
+    #magic-video::-webkit-media-controls-panel {
       display: none !important;
       -webkit-appearance: none;
-      opacity: 0 !important;
     }
 
-    /* Transparent shield to prevent touch/pause/controls pop-up */
     .video-shield {
-      z-index: 2;
+      position: absolute;
+      inset: 0;
+      z-index: 4;
       background: transparent;
-      touch-action: none;
+      cursor: pointer;
     }
 
+    /* Pre-play Tap Overlay */
     .video-overlay {
-      z-index: 3;
+      position: absolute;
+      inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at 50% 45%, rgba(46, 27, 82, 0.65), rgba(7, 4, 15, 0.92));
-      transition: opacity 0.6s ease, visibility 0.6s ease;
+      padding: 20px;
+      background: radial-gradient(circle at center, rgba(20, 15, 45, 0.35), rgba(11, 8, 28, 0.72));
+      transition: opacity 0.45s ease;
+      cursor: pointer;
+      z-index: 5;
     }
-
     .video-overlay.hidden {
       opacity: 0;
-      visibility: hidden;
       pointer-events: none;
     }
 
-    .envelope-prompt-btn {
-      background: linear-gradient(135deg, rgba(255, 241, 184, 0.18), rgba(184, 137, 52, 0.18));
-      border: 1px solid rgba(232, 194, 107, 0.6);
-      color: var(--gold-1);
-      padding: 15px 30px;
-      border-radius: 999px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      box-shadow: 0 0 32px rgba(232, 194, 107, 0.25);
-      transition: transform 0.2s ease;
-    }
-
-    .envelope-prompt-btn:active {
-      transform: scale(0.96);
-    }
-
-    .note-overlay {
-      z-index: 4;
+    .tap-orb {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fce29f 0%, #d49d42 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      background: rgba(9, 5, 20, 0.58);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
+      font-size: 28px;
+      color: #5b1020;
+      box-shadow: 0 0 30px rgba(245, 210, 122, 0.55);
+      animation: pulseOrb 2.2s ease-in-out infinite;
+    }
+    @keyframes pulseOrb {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 24px rgba(245, 210, 122, 0.45); }
+      50% { transform: scale(1.07); box-shadow: 0 0 42px rgba(245, 210, 122, 0.75); }
+    }
+    .tap-label {
+      margin-top: 14px;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
     }
 
+    /* Post-video Note Card */
+    .note-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(12, 8, 28, 0.62);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+      z-index: 6;
+    }
     .note-overlay.visible {
       opacity: 1;
-      visibility: visible;
       pointer-events: auto;
     }
 
     .note-card {
       width: 100%;
-      max-width: 300px;
-      background: linear-gradient(160deg, rgba(35, 21, 61, 0.94), rgba(16, 9, 32, 0.96));
-      border: 1px solid rgba(232, 194, 107, 0.48);
-      border-radius: 22px;
-      padding: 30px 24px;
+      background: linear-gradient(160deg, #fffdf8 0%, #f8eedc 100%);
+      border: 1.5px solid rgba(201, 151, 59, 0.55);
+      border-radius: 16px;
+      padding: 24px 18px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 40px rgba(232, 194, 107, 0.14);
-      transform: translateY(14px) scale(0.97);
-      transition: transform 0.6s ease;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
     }
-
-    .note-overlay.visible .note-card {
-      transform: translateY(0) scale(1);
-    }
-
     .note-date {
-      font-size: 10px;
-      letter-spacing: 0.26em;
-      color: var(--gold-2);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: #b58328;
       margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .note-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 31px;
+      line-height: 1.28;
+      background: linear-gradient(135deg, #8f1d32 0%, #b5452e 50%, #c9973b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding: 2px 4px;
     }
 
-    .note-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
-      margin: 0 0 12px;
-      color: var(--gold-1);
+    .env-actions {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 14px;
     }
-
-    .note-body {
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: var(--muted);
-      margin: 0 0 24px;
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-1) 0%, var(--gold-2) 55%, var(--gold-3) 100%);
-      color: #190e2e;
+    .env-actions .small-btn {
+      background: none;
       border: none;
-      border-radius: 999px;
-      padding: 13px 28px;
+      color: rgba(255, 248, 236, 0.58);
       font-family: 'Montserrat', sans-serif;
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
+      letter-spacing: 0.1em;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(232, 194, 107, 0.3);
-      transition: transform 0.2s ease;
     }
-
-    .btn-gold:active {
-      transform: scale(0.96);
-    }
+    .env-actions .small-btn:hover { color: var(--gold); }
 
     /* =========================
        SCENE 2: 30TH BIRTHDAY CAKE
@@ -345,7 +373,7 @@
 
     .cake-header {
       position: relative;
-      z-index: 5;
+      z-index: 15;
       text-align: center;
       padding: 0 18px;
       pointer-events: none;
@@ -358,22 +386,22 @@
       line-height: 1.28;
       letter-spacing: 0.03em;
       margin: 0 0 8px;
-      background: linear-gradient(135deg, var(--gold-1) 0%, var(--gold-2) 58%, var(--gold-3) 100%);
+      background: linear-gradient(135deg, #fff5d6 0%, #f5d27a 52%, #d49d42 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 14px rgba(232, 194, 107, 0.28));
+      filter: drop-shadow(0 0 14px rgba(245, 210, 122, 0.28));
     }
 
     .cake-title {
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(2.1rem, 8.2vw, 3.1rem);
-      font-weight: 700;
+      font-weight: 600;
       line-height: 1.05;
       margin: 0;
-      background: linear-gradient(135deg, var(--gold-1) 0%, var(--gold-2) 55%, var(--gold-3) 100%);
+      background: linear-gradient(135deg, #fff5d6 0%, #f5d27a 52%, #d49d42 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 22px rgba(232, 194, 107, 0.35));
+      filter: drop-shadow(0 0 22px rgba(245, 210, 122, 0.35));
     }
 
     .cake-hint-pill {
@@ -381,9 +409,9 @@
       margin-top: 12px;
       padding: 7px 16px;
       border-radius: 999px;
-      background: rgba(232, 194, 107, 0.14);
-      border: 1px solid rgba(232, 194, 107, 0.4);
-      color: var(--gold-1);
+      background: rgba(245, 210, 122, 0.14);
+      border: 1px solid rgba(245, 210, 122, 0.4);
+      color: var(--cream);
       font-size: 11px;
       letter-spacing: 0.1em;
       opacity: 0;
@@ -401,7 +429,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 3;
+      z-index: 12;
       touch-action: none;
     }
 
@@ -410,34 +438,35 @@
       bottom: max(22px, env(safe-area-inset-bottom));
       left: 0;
       right: 0;
-      z-index: 6;
+      z-index: 20;
       display: flex;
       justify-content: center;
+      gap: 18px;
       pointer-events: none;
     }
 
-    .reset-cake-btn {
+    .cake-footer-btn {
       pointer-events: auto;
       background: transparent;
       border: none;
-      color: rgba(253, 246, 233, 0.55);
+      color: rgba(255, 248, 236, 0.55);
       font-family: 'Montserrat', sans-serif;
       font-size: 11px;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: lowercase;
       cursor: pointer;
-      padding: 8px 14px;
+      padding: 8px 10px;
     }
 
-    .reset-cake-btn:hover {
-      color: var(--gold-1);
+    .cake-footer-btn:hover {
+      color: var(--gold);
     }
 
     /* Post-Cut Celebratory Modal */
     .cake-modal {
       position: fixed;
       inset: 0;
-      z-index: 10;
+      z-index: 30;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -461,11 +490,11 @@
       width: 100%;
       max-width: 340px;
       background: linear-gradient(160deg, rgba(35, 21, 61, 0.96), rgba(16, 9, 32, 0.97));
-      border: 1px solid rgba(232, 194, 107, 0.52);
+      border: 1px solid rgba(245, 210, 122, 0.52);
       border-radius: 24px;
       padding: 32px 24px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 42px rgba(232, 194, 107, 0.18);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 42px rgba(245, 210, 122, 0.18);
       transform: scale(0.94) translateY(14px);
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -478,7 +507,7 @@
       font-size: 10px;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--gold-2);
+      color: var(--gold);
       margin-bottom: 10px;
     }
 
@@ -486,77 +515,94 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: 2.15rem;
       margin: 0 0 12px;
-      color: var(--gold-1);
+      color: #fff5d6;
     }
 
     .cake-modal-text {
       font-size: 13.5px;
       line-height: 1.65;
-      color: var(--muted);
-      margin: 0 0 24px;
+      color: var(--text-soft);
+      margin: 0 0 22px;
     }
   </style>
 </head>
 <body>
-  <!-- Shared Magical Night Sky -->
+  <div class="nebula"></div>
   <canvas id="sky-canvas"></canvas>
 
+  <button class="music-btn" id="music-toggle" aria-label="Toggle music">♪</button>
+
   <!-- SCENE 0: COUNTDOWN LOCK -->
-  <section id="scene-countdown" class="scene active">
-    <div class="eyebrow-small">✦ Something Magical Awaits ✦</div>
-    <h1 class="countdown-title">Counting Down to You</h1>
-    <div class="timer-grid">
-      <div class="timer-box">
-        <div id="cd-days" class="timer-value">00</div>
-        <div class="timer-label">Days</div>
+  <section class="scene active" id="scene-countdown">
+    <div class="eyebrow">Locked Until December 27 · 12:00 AM IST</div>
+    <h1 class="title-gold">Counting Down<br />to You</h1>
+    <p class="subtitle">Something magical is waiting for you at midnight.</p>
+
+    <div class="countdown-grid">
+      <div class="time-box">
+        <div class="time-num" id="cd-days">00</div>
+        <div class="time-label">Days</div>
       </div>
-      <div class="timer-box">
-        <div id="cd-hours" class="timer-value">00</div>
-        <div class="timer-label">Hours</div>
+      <div class="time-box">
+        <div class="time-num" id="cd-hours">00</div>
+        <div class="time-label">Hours</div>
       </div>
-      <div class="timer-box">
-        <div id="cd-mins" class="timer-value">00</div>
-        <div class="timer-label">Mins</div>
+      <div class="time-box">
+        <div class="time-num" id="cd-mins">00</div>
+        <div class="time-label">Mins</div>
       </div>
-      <div class="timer-box">
-        <div id="cd-secs" class="timer-value">00</div>
-        <div class="timer-label">Secs</div>
+      <div class="time-box">
+        <div class="time-num" id="cd-secs">00</div>
+        <div class="time-label">Secs</div>
       </div>
     </div>
-    <button id="btn-preview-envelope" class="btn-ghost" type="button">preview envelope</button>
+
+    <button class="btn-primary" id="begin-btn" disabled>Locked until Midnight ✨</button>
+    <button class="text-link" id="preview-env-btn">preview envelope</button>
   </section>
 
-  <!-- SCENE 1: ENVELOPE / MAGIC REVEAL VIDEO (FIX 2: WRAPPED & RESTORED COPY) -->
-  <section id="scene-envelope" class="scene">
-    <div class="envelope-card">
+  <!-- SCENE 1: MAGIC VIDEO REVEAL -->
+  <section class="scene" id="scene-envelope">
+    <div class="env-header">
+      <div class="eyebrow">Sealed With All My Heart</div>
+      <h2 class="title-gold" style="font-size: clamp(28px, 7vw, 38px);">A little note to begin</h2>
+    </div>
+
+    <div class="video-stage" id="video-stage">
       <video
         id="magic-video"
         src="magic-reveal.mp4"
         playsinline
         webkit-playsinline
+        disablepictureinpicture
+        controlslist="nodownload nofullscreen noremoteplayback"
         preload="auto"
-        disablePictureInPicture
-        controlsList="nodownload noplaybackrate noremoteplayback nofullscreen"
       ></video>
-      <div class="video-shield"></div>
+      <div class="video-shield" id="video-shield" aria-hidden="true"></div>
 
-      <div id="video-overlay" class="video-overlay">
-        <button id="btn-open-envelope" class="envelope-prompt-btn" type="button">✦ Tap to Open Your Surprise ✦</button>
+      <div class="video-overlay" id="video-overlay">
+        <div class="tap-orb">♥</div>
+        <div class="tap-label">Tap to open ✨</div>
       </div>
 
-      <div id="note-overlay" class="note-overlay">
+      <div class="note-overlay" id="note-overlay">
         <div class="note-card">
           <div class="note-date">✦ DEC 27 ✦</div>
-          <h2 class="note-title">Tonight is all about you</h2>
-          <p class="note-body">Tonight is all about you. Ready for your cake?</p>
-          <button id="btn-go-cake" class="btn-gold" type="button">Go to your cake ✨</button>
+          <div class="note-script">Tonight is all about you.<br />Ready for your cake? ♥</div>
+          <button class="btn-primary" id="to-cake-btn" style="margin-top: 18px; width: 100%;">Go to your cake ✨</button>
         </div>
       </div>
+    </div>
+
+    <div class="env-actions">
+      <button class="small-btn" id="replay-btn">replay reveal</button>
+      <span style="color: rgba(255,248,236,0.28);">·</span>
+      <button class="small-btn" id="back-cd-btn">back to countdown</button>
     </div>
   </section>
 
   <!-- SCENE 2: INTERACTIVE 30TH BIRTHDAY CAKE -->
-  <section id="scene-cake" class="scene">
+  <section class="scene" id="scene-cake">
     <header class="cake-header">
       <p class="cake-eyebrow">✦ Close your eyes, take a deep<br />breath &amp; blow the candles ✦</p>
       <h1 class="cake-title">Cheers to 30</h1>
@@ -566,7 +612,9 @@
     <canvas id="cake-canvas"></canvas>
 
     <div class="cake-footer">
-      <button id="btn-reset-cake" class="reset-cake-btn" type="button">reset cake</button>
+      <button id="btn-reset-cake" class="cake-footer-btn" type="button">reset cake</button>
+      <span style="color: rgba(255,248,236,0.28); align-self: center;">·</span>
+      <button id="btn-back-env" class="cake-footer-btn" type="button">back to note</button>
     </div>
 
     <div id="cake-modal" class="cake-modal">
@@ -576,185 +624,171 @@
         <p class="cake-modal-text">
           Here’s to thirty wonderful years of you — may this new chapter bring endless laughter, adventures, and every dream your heart holds.
         </p>
-        <button id="btn-cut-again" class="btn-gold" type="button">Celebrate Again</button>
+        <button id="btn-cut-again" class="btn-primary" type="button" style="width: 100%;">Celebrate Again</button>
       </div>
     </div>
   </section>
 
   <script>
-    /* =========================================
-       SCENE NAVIGATION
-       ========================================= */
-    const sceneCountdown = document.getElementById('scene-countdown');
-    const sceneEnvelope  = document.getElementById('scene-envelope');
-    const sceneCake      = document.getElementById('scene-cake');
-
-    function showScene(target) {
-      [sceneCountdown, sceneEnvelope, sceneCake].forEach(s => s.classList.remove('active'));
-      target.classList.add('active');
-    }
-
-    /* =========================================
-       MAGICAL SKY (STARS + SHOOTING STARS + STARDUST)
-       ========================================= */
-    const skyCanvas = document.getElementById('sky-canvas');
-    const skyCtx = skyCanvas.getContext('2d');
-    let skyW = 0, skyH = 0;
+    // 1. Starfield & Shooting Stars
+    const canvas = document.getElementById('sky-canvas');
+    const ctx = canvas.getContext('2d');
     let stars = [];
-    let motes = [];
-    let shootingStars = [];
+    let meteors = [];
 
     function resizeSky() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      skyW = window.innerWidth;
-      skyH = window.innerHeight;
-      skyCanvas.width = skyW * dpr;
-      skyCanvas.height = skyH * dpr;
-      skyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      stars = Array.from({ length: 130 }, () => ({
-        x: Math.random() * skyW,
-        y: Math.random() * skyH,
-        r: Math.random() * 1.45 + 0.35,
-        a: Math.random() * 0.7 + 0.25,
-        speed: Math.random() * 0.018 + 0.006,
-        phase: Math.random() * Math.PI * 2
-      }));
-
-      motes = Array.from({ length: 28 }, () => ({
-        x: Math.random() * skyW,
-        y: Math.random() * skyH,
-        r: Math.random() * 2.2 + 0.8,
-        vy: -(Math.random() * 0.28 + 0.08),
-        vx: (Math.random() - 0.5) * 0.16,
-        alpha: Math.random() * 0.42 + 0.15
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.6 + 0.3,
+        a: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.015 + 0.005
       }));
     }
+    resizeSky();
+    window.addEventListener('resize', resizeSky);
 
-    function spawnShootingStar() {
-      const startX = Math.random() * skyW * 0.9;
-      const startY = Math.random() * skyH * 0.42;
-      const speed = Math.random() * 6.5 + 7.5;
-      const angle = Math.PI * (0.16 + Math.random() * 0.1);
-      shootingStars.push({
-        x: startX,
-        y: startY,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        len: Math.random() * 95 + 65,
-        life: 1,
-        decay: Math.random() * 0.018 + 0.014
-      });
-    }
-
-    function drawSky(t) {
-      skyCtx.clearRect(0, 0, skyW, skyH);
-
-      // Twinkling stars
-      for (const s of stars) {
-        const tw = 0.55 + 0.45 * Math.sin(t * s.speed * 60 + s.phase);
-        skyCtx.beginPath();
-        skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        skyCtx.fillStyle = `rgba(255, 244, 214, ${s.a * tw})`;
-        skyCtx.fill();
+    function spawnMeteor() {
+      if (Math.random() < 0.04 && meteors.length < 6) {
+        meteors.push({
+          x: Math.random() * canvas.width * 0.8,
+          y: Math.random() * canvas.height * 0.35,
+          len: Math.random() * 80 + 50,
+          vx: 6 + Math.random() * 4,
+          vy: 2.5 + Math.random() * 2,
+          life: 1
+        });
       }
+    }
 
-      // Drifting golden stardust motes
-      for (const m of motes) {
+    function drawSky() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of stars) {
+        s.a += s.speed;
+        const alpha = 0.25 + 0.65 * Math.abs(Math.sin(s.a));
+        ctx.fillStyle = `rgba(255, 248, 230, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      spawnMeteor();
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i];
+        const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.len, m.y - m.len * 0.4);
+        grad.addColorStop(0, `rgba(255, 240, 200, ${m.life})`);
+        grad.addColorStop(1, 'rgba(255, 240, 200, 0)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(m.x - m.len, m.y - m.len * 0.4);
+        ctx.stroke();
         m.x += m.vx;
         m.y += m.vy;
-        if (m.y < -10) { m.y = skyH + 10; m.x = Math.random() * skyW; }
-        if (m.x < -10) m.x = skyW + 10;
-        if (m.x > skyW + 10) m.x = -10;
-
-        const g = skyCtx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 3.5);
-        g.addColorStop(0, `rgba(255, 232, 165, ${m.alpha})`);
-        g.addColorStop(1, 'rgba(255, 232, 165, 0)');
-        skyCtx.fillStyle = g;
-        skyCtx.beginPath();
-        skyCtx.arc(m.x, m.y, m.r * 3.5, 0, Math.PI * 2);
-        skyCtx.fill();
+        m.life -= 0.018;
+        if (m.life <= 0) meteors.splice(i, 1);
       }
+      requestAnimationFrame(drawSky);
+    }
+    drawSky();
 
-      // More shooting stars (max 6 active, higher spawn rate)
-      if (shootingStars.length < 6 && Math.random() < 0.04) {
-        spawnShootingStar();
-      }
+    // 2. Ambient Web Audio Music Box
+    let audioCtx = null;
+    let musicInterval = null;
+    let isPlaying = false;
+    const musicBtn = document.getElementById('music-toggle');
 
-      for (let i = shootingStars.length - 1; i >= 0; i--) {
-        const ss = shootingStars[i];
-        const mag = Math.hypot(ss.vx, ss.vy) || 1;
-        const tailX = ss.x - (ss.vx / mag) * ss.len;
-        const tailY = ss.y - (ss.vy / mag) * ss.len;
-
-        const grad = skyCtx.createLinearGradient(ss.x, ss.y, tailX, tailY);
-        grad.addColorStop(0, `rgba(255, 245, 200, ${ss.life})`);
-        grad.addColorStop(0.35, `rgba(232, 194, 107, ${ss.life * 0.6})`);
-        grad.addColorStop(1, 'rgba(232, 194, 107, 0)');
-
-        skyCtx.strokeStyle = grad;
-        skyCtx.lineWidth = 2;
-        skyCtx.lineCap = 'round';
-        skyCtx.beginPath();
-        skyCtx.moveTo(ss.x, ss.y);
-        skyCtx.lineTo(tailX, tailY);
-        skyCtx.stroke();
-
-        skyCtx.fillStyle = `rgba(255, 252, 230, ${ss.life})`;
-        skyCtx.beginPath();
-        skyCtx.arc(ss.x, ss.y, 1.9, 0, Math.PI * 2);
-        skyCtx.fill();
-
-        ss.x += ss.vx;
-        ss.y += ss.vy;
-        ss.life -= ss.decay;
-        if (ss.life <= 0 || ss.x > skyW + 120 || ss.y > skyH + 120) {
-          shootingStars.splice(i, 1);
-        }
-      }
+    function playNote(freq, duration = 1.6) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
     }
 
-    /* =========================================
-       SCENE 0: COUNTDOWN LOCK
-       ========================================= */
-    const TARGET_DATE = new Date('2026-12-27T00:00:00+05:30').getTime();
-    const cdDays  = document.getElementById('cd-days');
+    function toggleMusic() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (isPlaying) {
+        clearInterval(musicInterval);
+        isPlaying = false;
+        musicBtn.classList.remove('playing');
+      } else {
+        const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 523.25, 392.0];
+        let step = 0;
+        playNote(melody[step % melody.length]);
+        musicInterval = setInterval(() => {
+          step++;
+          playNote(melody[step % melody.length]);
+        }, 720);
+        isPlaying = true;
+        musicBtn.classList.add('playing');
+      }
+    }
+    musicBtn.addEventListener('click', toggleMusic);
+
+    // 3. Countdown Lock (Dec 27, 2026 00:00:00 IST)
+    const targetTime = new Date('2026-12-27T00:00:00+05:30').getTime();
+    const cdDays = document.getElementById('cd-days');
     const cdHours = document.getElementById('cd-hours');
-    const cdMins  = document.getElementById('cd-mins');
-    const cdSecs  = document.getElementById('cd-secs');
+    const cdMins = document.getElementById('cd-mins');
+    const cdSecs = document.getElementById('cd-secs');
+    const beginBtn = document.getElementById('begin-btn');
 
     function updateCountdown() {
-      const now = Date.now();
-      const diff = Math.max(0, TARGET_DATE - now);
+      const diff = targetTime - Date.now();
+      if (diff <= 0) {
+        cdDays.textContent = '00';
+        cdHours.textContent = '00';
+        cdMins.textContent = '00';
+        cdSecs.textContent = '00';
+        beginBtn.disabled = false;
+        beginBtn.textContent = 'Begin Your Surprise ✨';
+        return;
+      }
       const d = Math.floor(diff / 86400000);
       const h = Math.floor((diff % 86400000) / 3600000);
       const m = Math.floor((diff % 3600000) / 60000);
       const s = Math.floor((diff % 60000) / 1000);
-
-      cdDays.textContent  = String(d).padStart(2, '0');
+      cdDays.textContent = String(d).padStart(2, '0');
       cdHours.textContent = String(h).padStart(2, '0');
-      cdMins.textContent  = String(m).padStart(2, '0');
-      cdSecs.textContent  = String(s).padStart(2, '0');
+      cdMins.textContent = String(m).padStart(2, '0');
+      cdSecs.textContent = String(s).padStart(2, '0');
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    /* =========================================
-       SCENE 1: MAGIC REVEAL VIDEO (FROZEN - 200ms)
-       ========================================= */
-    const btnPreviewEnvelope = document.getElementById('btn-preview-envelope');
-    const btnOpenEnvelope    = document.getElementById('btn-open-envelope');
-    const btnGoCake          = document.getElementById('btn-go-cake');
-    const video              = document.getElementById('magic-video');
-    const videoOverlay       = document.getElementById('video-overlay');
-    const noteOverlay        = document.getElementById('note-overlay');
-    let noteRevealTimer      = null;
+    // 4. Scene Switching & Video Reveal Logic
+    const sceneCountdown = document.getElementById('scene-countdown');
+    const sceneEnvelope = document.getElementById('scene-envelope');
+    const sceneCake = document.getElementById('scene-cake');
+    const video = document.getElementById('magic-video');
+    const videoOverlay = document.getElementById('video-overlay');
+    const videoShield = document.getElementById('video-shield');
+    const noteOverlay = document.getElementById('note-overlay');
+    let noteRevealTimer = null;
 
     function clearNoteRevealTimer() {
       if (noteRevealTimer) {
         clearTimeout(noteRevealTimer);
         noteRevealTimer = null;
       }
+    }
+
+    function showScene(scene) {
+      document.querySelectorAll('.scene').forEach(el => el.classList.remove('active'));
+      scene.classList.add('active');
     }
 
     function resetVideoScene() {
@@ -773,11 +807,31 @@
       const playPromise = video.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {
+          // Fallback if browser blocks unmuted autoplay
           video.muted = true;
           video.play().catch(() => {});
         });
       }
     }
+
+    beginBtn.addEventListener('click', () => {
+      if (beginBtn.disabled) return;
+      resetVideoScene();
+      showScene(sceneEnvelope);
+    });
+
+    document.getElementById('preview-env-btn').addEventListener('click', () => {
+      resetVideoScene();
+      showScene(sceneEnvelope);
+    });
+
+    videoOverlay.addEventListener('click', startRevealVideo);
+
+    videoShield.addEventListener('click', () => {
+      if (video.paused && !noteOverlay.classList.contains('visible')) {
+        startRevealVideo();
+      }
+    });
 
     video.addEventListener('ended', () => {
       clearNoteRevealTimer();
@@ -786,35 +840,30 @@
       }, 200);
     });
 
-    btnPreviewEnvelope.addEventListener('click', () => {
-      resetVideoScene();
-      showScene(sceneEnvelope);
-    });
+    document.getElementById('replay-btn').addEventListener('click', startRevealVideo);
 
-    btnOpenEnvelope.addEventListener('click', () => {
-      startRevealVideo();
-    });
-
-    /* FIX 3: Clear Scene 1 overlay cleanly before showing Scene 2 */
-    btnGoCake.addEventListener('click', () => {
+    document.getElementById('back-cd-btn').addEventListener('click', () => {
       clearNoteRevealTimer();
       video.pause();
-      video.currentTime = 0;
+      showScene(sceneCountdown);
+    });
+
+    document.getElementById('to-cake-btn').addEventListener('click', () => {
+      clearNoteRevealTimer();
+      video.pause();
       noteOverlay.classList.remove('visible');
-      videoOverlay.classList.remove('hidden');
       resetCake();
       showScene(sceneCake);
       resizeCake();
     });
 
-    /* =========================================
-       SCENE 2: INTERACTIVE 30TH BIRTHDAY CAKE
-       ========================================= */
+    // 5. Scene 2: Interactive 30th Birthday Cake
     const cakeCanvas = document.getElementById('cake-canvas');
-    const ctx = cakeCanvas.getContext('2d');
+    const cctx = cakeCanvas.getContext('2d');
     const hintPill = document.getElementById('cake-hint-pill');
     const cakeModal = document.getElementById('cake-modal');
     const btnResetCake = document.getElementById('btn-reset-cake');
+    const btnBackEnv = document.getElementById('btn-back-env');
     const btnCutAgain = document.getElementById('btn-cut-again');
 
     let cw = 0, ch = 0, scale = 1;
@@ -838,7 +887,7 @@
       ch = window.innerHeight;
       cakeCanvas.width = cw * dpr;
       cakeCanvas.height = ch * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       scale = Math.min(cw / 390, ch / 760, 1.18);
       cx = cw / 2;
@@ -901,319 +950,316 @@
       hintPill.classList.add('visible');
     }
 
-    function drawCakeScene(t) {
-      if (!sceneCake.classList.contains('active')) return;
-      ctx.clearRect(0, 0, cw, ch);
+    function drawCakeScene(ms) {
+      if (sceneCake.classList.contains('active')) {
+        const t = ms * 0.001;
+        cctx.clearRect(0, 0, cw, ch);
 
-      const cakeW = 216 * scale;
-      const cakeH = 92 * scale;
-      const topRx = cakeW / 2;
-      const topRy = 32 * scale;
-      const topY = cy - cakeH * 0.5;
-      const botY = cy + cakeH * 0.5;
+        const cakeW = 216 * scale;
+        const cakeH = 92 * scale;
+        const topRx = cakeW / 2;
+        const topRy = 32 * scale;
+        const topY = cy - cakeH * 0.5;
+        const botY = cy + cakeH * 0.5;
 
-      // Ambient floor glow
-      const floorGlow = ctx.createRadialGradient(cx, botY + 28 * scale, 10, cx, botY + 28 * scale, 170 * scale);
-      floorGlow.addColorStop(0, 'rgba(232, 194, 107, 0.16)');
-      floorGlow.addColorStop(1, 'rgba(232, 194, 107, 0)');
-      ctx.fillStyle = floorGlow;
-      ctx.beginPath();
-      ctx.ellipse(cx, botY + 28 * scale, 175 * scale, 48 * scale, 0, 0, Math.PI * 2);
-      ctx.fill();
+        // Ambient floor glow
+        const floorGlow = cctx.createRadialGradient(cx, botY + 28 * scale, 10, cx, botY + 28 * scale, 170 * scale);
+        floorGlow.addColorStop(0, 'rgba(245, 210, 122, 0.16)');
+        floorGlow.addColorStop(1, 'rgba(245, 210, 122, 0)');
+        cctx.fillStyle = floorGlow;
+        cctx.beginPath();
+        cctx.ellipse(cx, botY + 28 * scale, 175 * scale, 48 * scale, 0, 0, Math.PI * 2);
+        cctx.fill();
 
-      // Pedestal stand
-      ctx.fillStyle = '#d9ccb2';
-      ctx.beginPath();
-      ctx.moveTo(cx - 26 * scale, botY + 18 * scale);
-      ctx.lineTo(cx + 26 * scale, botY + 18 * scale);
-      ctx.lineTo(cx + 42 * scale, botY + 48 * scale);
-      ctx.lineTo(cx - 42 * scale, botY + 48 * scale);
-      ctx.closePath();
-      ctx.fill();
+        // Pedestal stand
+        cctx.fillStyle = '#d9ccb2';
+        cctx.beginPath();
+        cctx.moveTo(cx - 26 * scale, botY + 18 * scale);
+        cctx.lineTo(cx + 26 * scale, botY + 18 * scale);
+        cctx.lineTo(cx + 42 * scale, botY + 48 * scale);
+        cctx.lineTo(cx - 42 * scale, botY + 48 * scale);
+        cctx.closePath();
+        cctx.fill();
 
-      ctx.fillStyle = '#efe5d1';
-      ctx.beginPath();
-      ctx.ellipse(cx, botY + 48 * scale, 44 * scale, 10 * scale, 0, 0, Math.PI * 2);
-      ctx.fill();
+        cctx.fillStyle = '#efe5d1';
+        cctx.beginPath();
+        cctx.ellipse(cx, botY + 48 * scale, 44 * scale, 10 * scale, 0, 0, Math.PI * 2);
+        cctx.fill();
 
-      // Plate
-      const plateGrad = ctx.createLinearGradient(cx - 140 * scale, botY, cx + 140 * scale, botY + 34 * scale);
-      plateGrad.addColorStop(0, '#cfc2a6');
-      plateGrad.addColorStop(0.5, '#fdf7eb');
-      plateGrad.addColorStop(1, '#c3b290');
-      ctx.fillStyle = plateGrad;
-      ctx.beginPath();
-      ctx.ellipse(cx, botY + 14 * scale, 142 * scale, 39 * scale, 0, 0, Math.PI * 2);
-      ctx.fill();
+        // Plate
+        const plateGrad = cctx.createLinearGradient(cx - 140 * scale, botY, cx + 140 * scale, botY + 34 * scale);
+        plateGrad.addColorStop(0, '#cfc2a6');
+        plateGrad.addColorStop(0.5, '#fdf7eb');
+        plateGrad.addColorStop(1, '#c3b290');
+        cctx.fillStyle = plateGrad;
+        cctx.beginPath();
+        cctx.ellipse(cx, botY + 14 * scale, 142 * scale, 39 * scale, 0, 0, Math.PI * 2);
+        cctx.fill();
 
-      ctx.strokeStyle = '#d8b460';
-      ctx.lineWidth = 2.4 * scale;
-      ctx.beginPath();
-      ctx.ellipse(cx, botY + 12 * scale, 138 * scale, 36 * scale, 0, 0, Math.PI * 2);
-      ctx.stroke();
+        cctx.strokeStyle = '#d8b460';
+        cctx.lineWidth = 2.4 * scale;
+        cctx.beginPath();
+        cctx.ellipse(cx, botY + 12 * scale, 138 * scale, 36 * scale, 0, 0, Math.PI * 2);
+        cctx.stroke();
 
-      // Smooth slice separation
-      sliceOffset += (sliceTarget - sliceOffset) * 0.08;
+        // Smooth slice separation
+        sliceOffset += (sliceTarget - sliceOffset) * 0.08;
 
-      // Helper to draw full cake body (clipped optionally for cut animation)
-      function drawCakeBody(offsetX, offsetY, isSlice) {
-        ctx.save();
-        ctx.translate(offsetX, offsetY);
+        function drawCakeBody(offsetX, offsetY, isSlice) {
+          cctx.save();
+          cctx.translate(offsetX, offsetY);
 
-        if (isSlice) {
-          ctx.beginPath();
-          ctx.moveTo(cx, topY);
-          ctx.lineTo(cx + topRx + 10 * scale, topY + 10 * scale);
-          ctx.lineTo(cx + topRx + 10 * scale, botY + 40 * scale);
-          ctx.lineTo(cx, botY + 40 * scale);
-          ctx.closePath();
-          ctx.clip();
-        } else if (cakeCut) {
-          ctx.beginPath();
-          ctx.rect(cx - topRx - 30 * scale, topY - 120 * scale, topRx + 30 * scale, cakeH + 220 * scale);
-          ctx.clip();
+          if (isSlice) {
+            cctx.beginPath();
+            cctx.moveTo(cx, topY);
+            cctx.lineTo(cx + topRx + 10 * scale, topY + 10 * scale);
+            cctx.lineTo(cx + topRx + 10 * scale, botY + 40 * scale);
+            cctx.lineTo(cx, botY + 40 * scale);
+            cctx.closePath();
+            cctx.clip();
+          } else if (cakeCut) {
+            cctx.beginPath();
+            cctx.rect(cx - topRx - 30 * scale, topY - 120 * scale, topRx + 30 * scale, cakeH + 220 * scale);
+            cctx.clip();
+          }
+
+          // Cake side cylinder (crimson velvet)
+          const sideGrad = cctx.createLinearGradient(cx - topRx, topY, cx + topRx, topY);
+          sideGrad.addColorStop(0, '#5a0f25');
+          sideGrad.addColorStop(0.28, '#911d3a');
+          sideGrad.addColorStop(0.55, '#b02849');
+          sideGrad.addColorStop(0.82, '#7d1631');
+          sideGrad.addColorStop(1, '#4a0b1d');
+          cctx.fillStyle = sideGrad;
+          cctx.beginPath();
+          cctx.moveTo(cx - topRx, topY);
+          cctx.lineTo(cx - topRx, botY);
+          cctx.ellipse(cx, botY, topRx, topRy, 0, Math.PI, 0, true);
+          cctx.lineTo(cx + topRx, topY);
+          cctx.closePath();
+          cctx.fill();
+
+          // Bottom pearl border
+          const pearlCount = 22;
+          for (let i = 0; i <= pearlCount; i++) {
+            const ang = Math.PI - (i / pearlCount) * Math.PI;
+            const px = cx + Math.cos(ang) * (topRx - 2 * scale);
+            const py = botY + Math.sin(ang) * (topRy - 1 * scale);
+            const pg = cctx.createRadialGradient(px - 1.5, py - 1.5, 0.5, px, py, 5.2 * scale);
+            pg.addColorStop(0, '#ffffff');
+            pg.addColorStop(0.7, '#f0e2c9');
+            pg.addColorStop(1, '#b8a382');
+            cctx.fillStyle = pg;
+            cctx.beginPath();
+            cctx.arc(px, py, 4.6 * scale, 0, Math.PI * 2);
+            cctx.fill();
+          }
+
+          // Frosting top ellipse
+          const topGrad = cctx.createRadialGradient(cx - 24 * scale, topY - 8 * scale, 10, cx, topY, topRx);
+          topGrad.addColorStop(0, '#fffdf7');
+          topGrad.addColorStop(0.72, '#f5ead6');
+          topGrad.addColorStop(1, '#e1cfa9');
+          cctx.fillStyle = topGrad;
+          cctx.beginPath();
+          cctx.ellipse(cx, topY, topRx, topRy, 0, 0, Math.PI * 2);
+          cctx.fill();
+
+          // Cream frosting drips
+          cctx.fillStyle = '#f6ecd9';
+          const drips = [
+            { x: -0.82, h: 30 },
+            { x: -0.58, h: 20 },
+            { x: -0.34, h: 36 },
+            { x: -0.08, h: 22 },
+            { x: 0.18, h: 38 },
+            { x: 0.44, h: 24 },
+            { x: 0.68, h: 32 },
+            { x: 0.86, h: 18 }
+          ];
+          cctx.beginPath();
+          cctx.moveTo(cx - topRx, topY);
+          for (const d of drips) {
+            const dx = cx + d.x * topRx;
+            const dyBase = topY + Math.sqrt(Math.max(0, 1 - d.x * d.x)) * topRy;
+            cctx.lineTo(dx - 11 * scale, dyBase - 2 * scale);
+            cctx.quadraticCurveTo(dx, dyBase + d.h * scale, dx + 11 * scale, dyBase - 2 * scale);
+          }
+          cctx.lineTo(cx + topRx, topY);
+          cctx.closePath();
+          cctx.fill();
+
+          cctx.restore();
         }
 
-        // Cake side cylinder (crimson velvet)
-        const sideGrad = ctx.createLinearGradient(cx - topRx, topY, cx + topRx, topY);
-        sideGrad.addColorStop(0, '#5a0f25');
-        sideGrad.addColorStop(0.28, '#911d3a');
-        sideGrad.addColorStop(0.55, '#b02849');
-        sideGrad.addColorStop(0.82, '#7d1631');
-        sideGrad.addColorStop(1, '#4a0b1d');
-        ctx.fillStyle = sideGrad;
-        ctx.beginPath();
-        ctx.moveTo(cx - topRx, topY);
-        ctx.lineTo(cx - topRx, botY);
-        ctx.ellipse(cx, botY, topRx, topRy, 0, Math.PI, 0, true);
-        ctx.lineTo(cx + topRx, topY);
-        ctx.closePath();
-        ctx.fill();
+        // Exposed inner cake layers when sliced
+        if (sliceOffset > 1) {
+          cctx.save();
+          cctx.beginPath();
+          cctx.moveTo(cx, topY);
+          cctx.lineTo(cx + 12 * scale, topY + 26 * scale);
+          cctx.lineTo(cx + 12 * scale, botY + 26 * scale);
+          cctx.lineTo(cx, botY);
+          cctx.closePath();
+          cctx.fillStyle = '#75182f';
+          cctx.fill();
 
-        // Bottom pearl border
-        const pearlCount = 22;
-        for (let i = 0; i <= pearlCount; i++) {
-          const ang = Math.PI - (i / pearlCount) * Math.PI;
-          const px = cx + Math.cos(ang) * (topRx - 2 * scale);
-          const py = botY + Math.sin(ang) * (topRy - 1 * scale);
-          const pg = ctx.createRadialGradient(px - 1.5, py - 1.5, 0.5, px, py, 5.2 * scale);
-          pg.addColorStop(0, '#ffffff');
-          pg.addColorStop(0.7, '#f0e2c9');
-          pg.addColorStop(1, '#b8a382');
-          ctx.fillStyle = pg;
-          ctx.beginPath();
-          ctx.arc(px, py, 4.6 * scale, 0, Math.PI * 2);
-          ctx.fill();
+          cctx.fillStyle = '#f7ebd5';
+          cctx.fillRect(cx, topY + 34 * scale, 10 * scale, 8 * scale);
+          cctx.fillRect(cx, topY + 64 * scale, 10 * scale, 8 * scale);
+          cctx.restore();
         }
 
-        // Frosting top ellipse
-        const topGrad = ctx.createRadialGradient(cx - 24 * scale, topY - 8 * scale, 10, cx, topY, topRx);
-        topGrad.addColorStop(0, '#fffdf7');
-        topGrad.addColorStop(0.72, '#f5ead6');
-        topGrad.addColorStop(1, '#e1cfa9');
-        ctx.fillStyle = topGrad;
-        ctx.beginPath();
-        ctx.ellipse(cx, topY, topRx, topRy, 0, 0, Math.PI * 2);
-        ctx.fill();
+        drawCakeBody(0, 0, false);
+        if (cakeCut) {
+          drawCakeBody(sliceOffset * 1.35, sliceOffset * 0.45, true);
+        }
 
-        // Cream frosting drips
-        ctx.fillStyle = '#f6ecd9';
-        const drips = [
-          { x: -0.82, h: 30 },
-          { x: -0.58, h: 20 },
-          { x: -0.34, h: 36 },
-          { x: -0.08, h: 22 },
-          { x: 0.18, h: 38 },
-          { x: 0.44, h: 24 },
-          { x: 0.68, h: 32 },
-          { x: 0.86, h: 18 }
+        // "3" and "0" Number Candles (Montserrat, aligned flat baseline)
+        const baseLineY = topY - 12 * scale;
+        const fontSize = Math.round(62 * scale);
+        cctx.font = `700 ${fontSize}px 'Montserrat', sans-serif`;
+        cctx.textAlign = 'center';
+        cctx.textBaseline = 'alphabetic';
+
+        const digits = [
+          { char: '3', x: cx - 22 * scale },
+          { char: '0', x: cx + 22 * scale }
         ];
-        ctx.beginPath();
-        ctx.moveTo(cx - topRx, topY);
-        for (const d of drips) {
-          const dx = cx + d.x * topRx;
-          const dyBase = topY + Math.sqrt(Math.max(0, 1 - d.x * d.x)) * topRy;
-          ctx.lineTo(dx - 11 * scale, dyBase - 2 * scale);
-          ctx.quadraticCurveTo(dx, dyBase + d.h * scale, dx + 11 * scale, dyBase - 2 * scale);
-        }
-        ctx.lineTo(cx + topRx, topY);
-        ctx.closePath();
-        ctx.fill();
 
-        ctx.restore();
-      }
+        candleHitBoxes = [];
 
-      // Draw inner exposed cake sponge layers when sliced
-      if (sliceOffset > 1) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(cx, topY);
-        ctx.lineTo(cx + 12 * scale, topY + 26 * scale);
-        ctx.lineTo(cx + 12 * scale, botY + 26 * scale);
-        ctx.lineTo(cx, botY);
-        ctx.closePath();
-        ctx.fillStyle = '#75182f';
-        ctx.fill();
+        digits.forEach((d, idx) => {
+          const metrics = cctx.measureText(d.char);
+          const ascent = metrics.actualBoundingBoxAscent || fontSize * 0.72;
+          const digitTopY = baseLineY - ascent;
 
-        // Cream filling stripes inside slice
-        ctx.fillStyle = '#f7ebd5';
-        ctx.fillRect(cx, topY + 34 * scale, 10 * scale, 8 * scale);
-        ctx.fillRect(cx, topY + 64 * scale, 10 * scale, 8 * scale);
-        ctx.restore();
-      }
+          // Gold stick attached cleanly underneath each digit
+          const stickTopY = baseLineY + 1.5 * scale;
+          const stickBotY = topY + 4 * scale;
+          const stickGrad = cctx.createLinearGradient(d.x - 3 * scale, stickTopY, d.x + 3 * scale, stickTopY);
+          stickGrad.addColorStop(0, '#9f7529');
+          stickGrad.addColorStop(0.5, '#f6dc93');
+          stickGrad.addColorStop(1, '#8c641f');
+          cctx.fillStyle = stickGrad;
+          cctx.fillRect(d.x - 2.4 * scale, stickTopY, 4.8 * scale, Math.max(8 * scale, stickBotY - stickTopY));
 
-      drawCakeBody(0, 0, false);
-      /* FIX 4: Pull cut slice cleanly outward/downward */
-      if (cakeCut) {
-        drawCakeBody(sliceOffset * 1.35, sliceOffset * 0.45, true);
-      }
+          // 3D gold-rimmed ivory digit
+          const numGrad = cctx.createLinearGradient(d.x, digitTopY, d.x, baseLineY);
+          numGrad.addColorStop(0, '#fff7e0');
+          numGrad.addColorStop(0.5, '#f2cf7c');
+          numGrad.addColorStop(1, '#c79535');
 
-      // Draw "3" and "0" Number Candles (Montserrat, aligned flat baseline)
-      const baseLineY = topY - 12 * scale;
-      const fontSize = Math.round(62 * scale);
-      ctx.font = `700 ${fontSize}px 'Montserrat', sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'alphabetic';
+          cctx.lineWidth = 4 * scale;
+          cctx.strokeStyle = '#9d7226';
+          cctx.strokeText(d.char, d.x, baseLineY);
 
-      const digits = [
-        { char: '3', x: cx - 22 * scale },
-        { char: '0', x: cx + 22 * scale }
-      ];
+          cctx.fillStyle = numGrad;
+          cctx.fillText(d.char, d.x, baseLineY);
 
-      candleHitBoxes = [];
+          // Wick seated directly on top of digit
+          const wickX = d.x;
+          const wickTopY = digitTopY - 10 * scale;
+          cctx.strokeStyle = '#2d1c16';
+          cctx.lineWidth = 2.2 * scale;
+          cctx.beginPath();
+          cctx.moveTo(wickX, digitTopY + 1.5 * scale);
+          cctx.lineTo(wickX, wickTopY);
+          cctx.stroke();
 
-      digits.forEach((d, idx) => {
-        const metrics = ctx.measureText(d.char);
-        const ascent = metrics.actualBoundingBoxAscent || fontSize * 0.72;
-        const digitTopY = baseLineY - ascent;
+          // Candle-only tap hit box
+          candleHitBoxes.push({
+            x1: d.x - 24 * scale,
+            x2: d.x + 24 * scale,
+            y1: wickTopY - 40 * scale,
+            y2: stickBotY + 8 * scale,
+            wickX,
+            wickY: wickTopY
+          });
 
-        // Gold stick attached cleanly underneath each digit
-        const stickTopY = baseLineY + 1.5 * scale;
-        const stickBotY = topY + 4 * scale;
-        const stickGrad = ctx.createLinearGradient(d.x - 3 * scale, stickTopY, d.x + 3 * scale, stickTopY);
-        stickGrad.addColorStop(0, '#9f7529');
-        stickGrad.addColorStop(0.5, '#f6dc93');
-        stickGrad.addColorStop(1, '#8c641f');
-        ctx.fillStyle = stickGrad;
-        ctx.fillRect(d.x - 2.4 * scale, stickTopY, 4.8 * scale, Math.max(8 * scale, stickBotY - stickTopY));
+          // Flickering flame
+          if (candlesLit) {
+            const flick = Math.sin(t * 14 + idx * 2.1) * 2.2 * scale;
+            const flickY = Math.cos(t * 11 + idx * 1.4) * 1.4 * scale;
 
-        // 3D gold-rimmed ivory digit
-        const numGrad = ctx.createLinearGradient(d.x, digitTopY, d.x, baseLineY);
-        numGrad.addColorStop(0, '#fff7e0');
-        numGrad.addColorStop(0.5, '#f2cf7c');
-        numGrad.addColorStop(1, '#c79535');
+            const glow = cctx.createRadialGradient(wickX, wickTopY - 14 * scale, 2, wickX, wickTopY - 14 * scale, 48 * scale);
+            glow.addColorStop(0, 'rgba(255, 224, 130, 0.55)');
+            glow.addColorStop(0.5, 'rgba(255, 165, 65, 0.16)');
+            glow.addColorStop(1, 'rgba(255, 165, 65, 0)');
+            cctx.fillStyle = glow;
+            cctx.beginPath();
+            cctx.arc(wickX, wickTopY - 14 * scale, 48 * scale, 0, Math.PI * 2);
+            cctx.fill();
 
-        ctx.lineWidth = 4 * scale;
-        ctx.strokeStyle = '#9d7226';
-        ctx.strokeText(d.char, d.x, baseLineY);
+            cctx.fillStyle = '#ff981a';
+            cctx.beginPath();
+            cctx.moveTo(wickX, wickTopY + 1 * scale);
+            cctx.quadraticCurveTo(wickX - 9 * scale, wickTopY - 10 * scale, wickX + flick, wickTopY - 29 * scale + flickY);
+            cctx.quadraticCurveTo(wickX + 9 * scale, wickTopY - 10 * scale, wickX, wickTopY + 1 * scale);
+            cctx.fill();
 
-        ctx.fillStyle = numGrad;
-        ctx.fillText(d.char, d.x, baseLineY);
-
-        // Wick seated directly on top of digit
-        const wickX = d.x;
-        const wickTopY = digitTopY - 10 * scale;
-        ctx.strokeStyle = '#2d1c16';
-        ctx.lineWidth = 2.2 * scale;
-        ctx.beginPath();
-        ctx.moveTo(wickX, digitTopY + 1.5 * scale);
-        ctx.lineTo(wickX, wickTopY);
-        ctx.stroke();
-
-        // Hit box for candle-only tap detection
-        candleHitBoxes.push({
-          x1: d.x - 24 * scale,
-          x2: d.x + 24 * scale,
-          y1: wickTopY - 40 * scale,
-          y2: stickBotY + 8 * scale,
-          wickX,
-          wickY: wickTopY
+            cctx.fillStyle = '#fff3b0';
+            cctx.beginPath();
+            cctx.moveTo(wickX, wickTopY - 1 * scale);
+            cctx.quadraticCurveTo(wickX - 4.5 * scale, wickTopY - 9 * scale, wickX + flick * 0.6, wickTopY - 20 * scale + flickY * 0.7);
+            cctx.quadraticCurveTo(wickX + 4.5 * scale, wickTopY - 9 * scale, wickX, wickTopY - 1 * scale);
+            cctx.fill();
+          }
         });
 
-        // Flickering flame
-        if (candlesLit) {
-          const flick = Math.sin(t * 14 + idx * 2.1) * 2.2 * scale;
-          const flickY = Math.cos(t * 11 + idx * 1.4) * 1.4 * scale;
-
-          // Warm ambient glow
-          const glow = ctx.createRadialGradient(wickX, wickTopY - 14 * scale, 2, wickX, wickTopY - 14 * scale, 48 * scale);
-          glow.addColorStop(0, 'rgba(255, 224, 130, 0.55)');
-          glow.addColorStop(0.5, 'rgba(255, 165, 65, 0.16)');
-          glow.addColorStop(1, 'rgba(255, 165, 65, 0)');
-          ctx.fillStyle = glow;
-          ctx.beginPath();
-          ctx.arc(wickX, wickTopY - 14 * scale, 48 * scale, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Outer flame
-          ctx.fillStyle = '#ff981a';
-          ctx.beginPath();
-          ctx.moveTo(wickX, wickTopY + 1 * scale);
-          ctx.quadraticCurveTo(wickX - 9 * scale, wickTopY - 10 * scale, wickX + flick, wickTopY - 29 * scale + flickY);
-          ctx.quadraticCurveTo(wickX + 9 * scale, wickTopY - 10 * scale, wickX, wickTopY + 1 * scale);
-          ctx.fill();
-
-          // Inner flame
-          ctx.fillStyle = '#fff3b0';
-          ctx.beginPath();
-          ctx.moveTo(wickX, wickTopY - 1 * scale);
-          ctx.quadraticCurveTo(wickX - 4.5 * scale, wickTopY - 9 * scale, wickX + flick * 0.6, wickTopY - 20 * scale + flickY * 0.7);
-          ctx.quadraticCurveTo(wickX + 4.5 * scale, wickTopY - 9 * scale, wickX, wickTopY - 1 * scale);
-          ctx.fill();
+        // Curling smoke wisps
+        for (let i = smokeParticles.length - 1; i >= 0; i--) {
+          const p = smokeParticles[i];
+          p.x += p.vx + Math.sin(t * 3 + p.phase) * 0.35;
+          p.y += p.vy;
+          p.r += 0.18;
+          p.life -= 0.011;
+          if (p.life <= 0) {
+            smokeParticles.splice(i, 1);
+            continue;
+          }
+          cctx.fillStyle = `rgba(225, 220, 238, ${p.alpha * p.life})`;
+          cctx.beginPath();
+          cctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          cctx.fill();
         }
-      });
 
-      // Curling smoke wisps after blow-out
-      for (let i = smokeParticles.length - 1; i >= 0; i--) {
-        const p = smokeParticles[i];
-        p.x += p.vx + Math.sin(t * 3 + p.phase) * 0.35;
-        p.y += p.vy;
-        p.r += 0.18;
-        p.life -= 0.011;
-        if (p.life <= 0) {
-          smokeParticles.splice(i, 1);
-          continue;
+        // Cake crumbs on cut
+        for (let i = crumbs.length - 1; i >= 0; i--) {
+          const c = crumbs[i];
+          c.x += c.vx;
+          c.y += c.vy;
+          c.vy += 0.14;
+          c.life -= 0.018;
+          if (c.life <= 0) {
+            crumbs.splice(i, 1);
+            continue;
+          }
+          cctx.fillStyle = c.color;
+          cctx.globalAlpha = c.life;
+          cctx.beginPath();
+          cctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+          cctx.fill();
+          cctx.globalAlpha = 1;
         }
-        ctx.fillStyle = `rgba(225, 220, 238, ${p.alpha * p.life})`;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
+
+        // Golden sparkle swipe trail
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const sp = sparkles[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.life -= 0.032;
+          if (sp.life <= 0) {
+            sparkles.splice(i, 1);
+            continue;
+          }
+          cctx.fillStyle = `rgba(255, 235, 165, ${sp.life})`;
+          cctx.beginPath();
+          cctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          cctx.fill();
+        }
       }
-
-      // Cake crumbs on cut
-      for (let i = crumbs.length - 1; i >= 0; i--) {
-        const c = crumbs[i];
-        c.x += c.vx;
-        c.y += c.vy;
-        c.vy += 0.14;
-        c.life -= 0.018;
-        if (c.life <= 0) {
-          crumbs.splice(i, 1);
-          continue;
-        }
-        ctx.fillStyle = c.color;
-        ctx.globalAlpha = c.life;
-        ctx.beginPath();
-        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = 1;
-      }
-
-      // Golden sparkle swipe trail
-      for (let i = sparkles.length - 1; i >= 0; i--) {
-        const sp = sparkles[i];
-        sp.x += sp.vx;
-        sp.y += sp.vy;
-        sp.life -= 0.032;
-        if (sp.life <= 0) {
-          sparkles.splice(i, 1);
-          continue;
-        }
-        ctx.fillStyle = `rgba(255, 235, 165, ${sp.life})`;
-        ctx.beginPath();
-        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      requestAnimationFrame(drawCakeScene);
     }
 
     function getPointerPos(e) {
@@ -1231,7 +1277,7 @@
       );
     }
 
-    function handleDown(e) {
+    cakeCanvas.addEventListener('pointerdown', (e) => {
       if (!sceneCake.classList.contains('active') || cakeModal.classList.contains('visible')) return;
       const pos = getPointerPos(e);
       if (candlesLit) {
@@ -1244,9 +1290,9 @@
         isSwiping = true;
         swipePoints = [pos];
       }
-    }
+    });
 
-    function handleMove(e) {
+    cakeCanvas.addEventListener('pointermove', (e) => {
       if (!isSwiping || cakeCut || !sceneCake.classList.contains('active')) return;
       const pos = getPointerPos(e);
       swipePoints.push(pos);
@@ -1268,7 +1314,6 @@
         if (dist > 70 * scale) {
           cakeCut = true;
           isSwiping = false;
-          /* FIX 4: Deeper wedge separation and longer delay before modal */
           sliceTarget = 68 * scale;
           hintPill.classList.remove('visible');
           spawnCrumbs(cx + 8 * scale, cy);
@@ -1277,37 +1322,23 @@
           }, 1500);
         }
       }
-    }
+    });
 
-    function handleUp() {
+    window.addEventListener('pointerup', () => {
       isSwiping = false;
       swipePoints = [];
-    }
-
-    cakeCanvas.addEventListener('pointerdown', handleDown);
-    cakeCanvas.addEventListener('pointermove', handleMove);
-    window.addEventListener('pointerup', handleUp);
+    });
 
     btnResetCake.addEventListener('click', resetCake);
     btnCutAgain.addEventListener('click', resetCake);
+    btnBackEnv.addEventListener('click', () => {
+      resetVideoScene();
+      showScene(sceneEnvelope);
+    });
 
-    /* =========================================
-       INIT & MAIN ANIMATION LOOP
-       ========================================= */
-    function handleResize() {
-      resizeSky();
-      resizeCake();
-    }
-    window.addEventListener('resize', handleResize);
-    handleResize();
-
-    function animate(ms) {
-      const t = ms * 0.001;
-      drawSky(t);
-      drawCakeScene(t);
-      requestAnimationFrame(animate);
-    }
-    requestAnimationFrame(animate);
+    window.addEventListener('resize', resizeCake);
+    resizeCake();
+    requestAnimationFrame(drawCakeScene);
   </script>
 </body>
 </html>
