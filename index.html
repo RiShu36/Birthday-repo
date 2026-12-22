@@ -521,6 +521,172 @@
       color: var(--text-soft);
       margin: 0 0 22px;
     }
+
+    /* Scene 3: Moments 3D Cube */
+    #scene-moments {
+      padding-top: max(30px, env(safe-area-inset-top));
+      padding-bottom: max(22px, env(safe-area-inset-bottom));
+    }
+
+    .cube-stage {
+      width: 240px;
+      height: 240px;
+      margin: 22px auto 16px;
+      perspective: 950px;
+      touch-action: none;
+    }
+
+    .cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cube-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid rgba(245, 210, 122, 0.55);
+      background: rgba(16, 11, 34, 0.92);
+      backface-visibility: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 22px rgba(245, 210, 122, 0.14);
+    }
+
+    .cube-face img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cube-face.front  { transform: translateZ(120px); }
+    .cube-face.back   { transform: rotateY(180deg) translateZ(120px); }
+    .cube-face.right  { transform: rotateY(90deg) translateZ(120px); }
+    .cube-face.left   { transform: rotateY(-90deg) translateZ(120px); }
+    .cube-face.top    { transform: rotateX(90deg) translateZ(120px); }
+    .cube-face.bottom { transform: rotateX(-90deg) translateZ(120px); }
+
+    .month-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      max-width: 340px;
+      margin-bottom: 10px;
+    }
+
+    .month-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 210, 122, 0.3);
+      background: rgba(255, 248, 236, 0.05);
+      color: var(--text-soft);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .month-pill.active {
+      background: rgba(245, 210, 122, 0.22);
+      border-color: var(--gold);
+      color: var(--cream);
+    }
+
+    /* Scene 4: Sliding Puzzle */
+    #scene-puzzle {
+      padding-top: max(30px, env(safe-area-inset-top));
+      padding-bottom: max(22px, env(safe-area-inset-bottom));
+    }
+
+    .puzzle-board {
+      position: relative;
+      width: min(82vw, 300px);
+      height: min(82vw, 300px);
+      margin: 20px auto 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 4px;
+      padding: 6px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(245, 210, 122, 0.45);
+      background: rgba(16, 11, 34, 0.72);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5), 0 0 28px rgba(245, 210, 122, 0.14);
+    }
+
+    .puzzle-tile {
+      border-radius: 10px;
+      border: 1px solid rgba(245, 210, 122, 0.3);
+      background-color: #1a1236;
+      background-image: url('puzzel.png');
+      background-size: 300% 300%;
+      background-repeat: no-repeat;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .puzzle-tile:active { transform: scale(0.96); }
+    .puzzle-tile.empty {
+      background: rgba(255, 248, 236, 0.04);
+      border-style: dashed;
+      border-color: rgba(245, 210, 122, 0.2);
+      cursor: default;
+    }
+
+    .puzzle-status {
+      font-size: 12px;
+      color: var(--gold);
+      min-height: 18px;
+      margin-bottom: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Scene 5: Final Letter */
+    #scene-letter {
+      padding-top: max(28px, env(safe-area-inset-top));
+      padding-bottom: max(22px, env(safe-area-inset-bottom));
+    }
+
+    .letter-card {
+      width: min(90vw, 370px);
+      max-height: 62vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, #fffdf8 0%, #f6ebd4 100%);
+      border: 1.5px solid rgba(201, 151, 59, 0.6);
+      border-radius: 18px;
+      padding: 26px 22px;
+      color: #2b1d2e;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52), 0 0 32px rgba(245, 210, 122, 0.18);
+      margin-top: 14px;
+    }
+
+    .letter-salutation {
+      font-family: 'Great Vibes', cursive;
+      font-size: 32px;
+      color: #8f1d32;
+      margin-bottom: 12px;
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      line-height: 1.62;
+      color: #352336;
+    }
+    .letter-body p + p {
+      margin-top: 12px;
+    }
+
+    .letter-sign {
+      margin-top: 18px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: #b5452e;
+      text-align: right;
+    }
   </style>
 </head>
 <body>
@@ -621,8 +787,80 @@
         <p class="cake-modal-text">
           Here’s to thirty wonderful years of you — may this new chapter bring endless laughter, adventures, and every dream your heart holds.
         </p>
-        <button id="btn-cut-again" class="btn-primary" type="button" style="width: 100%;">Celebrate Again</button>
+        <button id="btn-cut-again" class="btn-primary" type="button" style="width: 100%;">See Your Year in Moments ✨</button>
       </div>
+    </div>
+  </section>
+
+  <!-- SCENE 3: MOMENTS 3D CUBE -->
+  <section class="scene" id="scene-moments">
+    <div class="eyebrow">A Year of Us · 2026</div>
+    <h2 class="title-gold" style="font-size: clamp(28px, 7vw, 38px);">Our Monthly Moments</h2>
+    <p class="subtitle" id="moment-label">January</p>
+
+    <div class="cube-stage" id="cube-stage">
+      <div class="cube" id="moments-cube">
+        <div class="cube-face front"><img id="cube-img-front" src="jan.jpg" alt="January" /></div>
+        <div class="cube-face back"><img id="cube-img-back" src="july.jpg" alt="July" /></div>
+        <div class="cube-face right"><img id="cube-img-right" src="april.jpg" alt="April" /></div>
+        <div class="cube-face left"><img id="cube-img-left" src="october.jpg" alt="October" /></div>
+        <div class="cube-face top"><img id="cube-img-top" src="feb.jpg" alt="February" /></div>
+        <div class="cube-face bottom"><img id="cube-img-bottom" src="december.jpg" alt="December" /></div>
+      </div>
+    </div>
+
+    <div class="month-pills" id="month-pills"></div>
+
+    <button class="btn-primary" id="to-puzzle-btn" style="margin-top: 8px;">Continue to Puzzle ✨</button>
+
+    <div class="env-actions">
+      <button class="small-btn" id="moments-prev-btn">prev month</button>
+      <span style="color: rgba(255,248,236,0.28);">·</span>
+      <button class="small-btn" id="moments-next-btn">next month</button>
+      <span style="color: rgba(255,248,236,0.28);">·</span>
+      <button class="small-btn" id="moments-back-cake">back to cake</button>
+    </div>
+  </section>
+
+  <!-- SCENE 4: SLIDING PUZZLE -->
+  <section class="scene" id="scene-puzzle">
+    <div class="eyebrow">One Last Little Challenge</div>
+    <h2 class="title-gold" style="font-size: clamp(28px, 7vw, 38px);">Put Us Together</h2>
+    <p class="subtitle">Tap a tile next to the empty space to slide it.</p>
+
+    <div class="puzzle-board" id="puzzle-board"></div>
+    <div class="puzzle-status" id="puzzle-status"></div>
+
+    <button class="btn-primary" id="to-letter-btn" style="display: none;">Read Your Letter ✨</button>
+
+    <div class="env-actions">
+      <button class="small-btn" id="puzzle-shuffle-btn">shuffle</button>
+      <span style="color: rgba(255,248,236,0.28);">·</span>
+      <button class="small-btn" id="puzzle-skip-btn">unlock letter</button>
+      <span style="color: rgba(255,248,236,0.28);">·</span>
+      <button class="small-btn" id="puzzle-back-moments">back to moments</button>
+    </div>
+  </section>
+
+  <!-- SCENE 5: FINAL LETTER -->
+  <section class="scene" id="scene-letter">
+    <div class="eyebrow">✦ For You · Dec 27 ✦</div>
+    <h2 class="title-gold" style="font-size: clamp(28px, 7vw, 38px);">My Letter to You</h2>
+
+    <div class="letter-card">
+      <div class="letter-salutation">Happy 30th Birthday,</div>
+      <div class="letter-body">
+        <p>From every quiet morning to every adventure we have shared, you make every ordinary day feel unforgettable.</p>
+        <p>Looking back at these twelve months — and every chapter before them — I am endlessly grateful to walk beside you into your thirties.</p>
+        <p>May this year bring you calm mornings, big laughs, and everything your heart has been wishing for.</p>
+      </div>
+      <div class="letter-sign">Always yours ♥</div>
+    </div>
+
+    <div class="env-actions" style="margin-top: 18px;">
+      <button class="small-btn" id="letter-back-puzzle">back to puzzle</button>
+      <span style="color: rgba(255,248,236,0.28);">·</span>
+      <button class="small-btn" id="letter-back-moments">back to moments</button>
     </div>
   </section>
 
@@ -770,6 +1008,9 @@
     const sceneCountdown = document.getElementById('scene-countdown');
     const sceneEnvelope = document.getElementById('scene-envelope');
     const sceneCake = document.getElementById('scene-cake');
+    const sceneMoments = document.getElementById('scene-moments');
+    const scenePuzzle = document.getElementById('scene-puzzle');
+    const sceneLetter = document.getElementById('scene-letter');
     const video = document.getElementById('magic-video');
     const videoOverlay = document.getElementById('video-overlay');
     const videoShield = document.getElementById('video-shield');
@@ -1362,7 +1603,11 @@
     });
 
     btnResetCake.addEventListener('click', resetCake);
-    btnCutAgain.addEventListener('click', resetCake);
+    btnCutAgain.addEventListener('click', () => {
+      cakeModal.classList.remove('visible');
+      showScene(sceneMoments);
+      syncMomentsCube();
+    });
     btnBackEnv.addEventListener('click', () => {
       resetVideoScene();
       showScene(sceneEnvelope);
@@ -1371,6 +1616,164 @@
     window.addEventListener('resize', resizeCake);
     resizeCake();
     requestAnimationFrame(drawCakeScene);
+
+    // 6. Scene 3: Moments 3D Cube
+    const MONTHS = [
+      { name: 'January', file: 'jan.jpg' },
+      { name: 'February', file: 'feb.jpg' },
+      { name: 'March', file: 'march.jpg' },
+      { name: 'April', file: 'april.jpg' },
+      { name: 'May', file: 'may.jpg' },
+      { name: 'June', file: 'june.jpg' },
+      { name: 'July', file: 'july.jpg' },
+      { name: 'August', file: 'august.jpg' },
+      { name: 'September', file: 'september.jpg' },
+      { name: 'October', file: 'october.jpg' },
+      { name: 'November', file: 'november.jpg' },
+      { name: 'December', file: 'december.jpg' }
+    ];
+
+    const momentsCube = document.getElementById('moments-cube');
+    const momentLabel = document.getElementById('moment-label');
+    const pillsWrap = document.getElementById('month-pills');
+    let currentMonthIdx = 0;
+    let cubeAngleY = 0;
+
+    function syncMomentsCube() {
+      const m = MONTHS[currentMonthIdx];
+      document.getElementById('cube-img-front').src = m.file;
+      document.getElementById('cube-img-right').src = MONTHS[(currentMonthIdx + 1) % 12].file;
+      document.getElementById('cube-img-back').src = MONTHS[(currentMonthIdx + 2) % 12].file;
+      document.getElementById('cube-img-left').src = MONTHS[(currentMonthIdx + 11) % 12].file;
+      momentLabel.textContent = m.name;
+      momentsCube.style.transform = `rotateY(${cubeAngleY}deg)`;
+      [...pillsWrap.children].forEach((btn, i) => {
+        btn.classList.toggle('active', i === currentMonthIdx);
+      });
+    }
+
+    MONTHS.forEach((m, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'month-pill' + (i === 0 ? ' active' : '');
+      btn.textContent = m.name.slice(0, 3);
+      btn.addEventListener('click', () => {
+        const delta = i - currentMonthIdx;
+        currentMonthIdx = i;
+        cubeAngleY += delta * 90;
+        syncMomentsCube();
+      });
+      pillsWrap.appendChild(btn);
+    });
+
+    document.getElementById('moments-prev-btn').addEventListener('click', () => {
+      currentMonthIdx = (currentMonthIdx + 11) % 12;
+      cubeAngleY -= 90;
+      syncMomentsCube();
+    });
+
+    document.getElementById('moments-next-btn').addEventListener('click', () => {
+      currentMonthIdx = (currentMonthIdx + 1) % 12;
+      cubeAngleY += 90;
+      syncMomentsCube();
+    });
+
+    document.getElementById('moments-back-cake').addEventListener('click', () => {
+      showScene(sceneCake);
+      resizeCake();
+    });
+
+    document.getElementById('to-puzzle-btn').addEventListener('click', () => {
+      showScene(scenePuzzle);
+    });
+
+    // 7. Scene 4: 3x3 Sliding Puzzle (puzzel.png)
+    const puzzleBoard = document.getElementById('puzzle-board');
+    const puzzleStatus = document.getElementById('puzzle-status');
+    const toLetterBtn = document.getElementById('to-letter-btn');
+    let tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8]; // 8 is empty
+
+    function isSolved() {
+      return tiles.every((val, idx) => val === idx);
+    }
+
+    function renderPuzzle() {
+      puzzleBoard.innerHTML = '';
+      tiles.forEach((val, idx) => {
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'puzzle-tile' + (val === 8 ? ' empty' : '');
+        if (val !== 8) {
+          const col = val % 3;
+          const row = Math.floor(val / 3);
+          tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+          tile.addEventListener('click', () => moveTile(idx));
+        }
+        puzzleBoard.appendChild(tile);
+      });
+    }
+
+    function moveTile(idx) {
+      const emptyIdx = tiles.indexOf(8);
+      const r1 = Math.floor(idx / 3), c1 = idx % 3;
+      const r2 = Math.floor(emptyIdx / 3), c2 = emptyIdx % 3;
+      if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) return;
+      [tiles[idx], tiles[emptyIdx]] = [tiles[emptyIdx], tiles[idx]];
+      renderPuzzle();
+      if (isSolved()) {
+        puzzleStatus.textContent = 'You solved it! ✨';
+        toLetterBtn.style.display = 'inline-block';
+      }
+    }
+
+    function shufflePuzzle() {
+      tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      let emptyIdx = 8;
+      let prevIdx = -1;
+      for (let i = 0; i < 40; i++) {
+        const r = Math.floor(emptyIdx / 3), c = emptyIdx % 3;
+        const neighbors = [];
+        if (r > 0) neighbors.push(emptyIdx - 3);
+        if (r < 2) neighbors.push(emptyIdx + 3);
+        if (c > 0) neighbors.push(emptyIdx - 1);
+        if (c < 2) neighbors.push(emptyIdx + 1);
+        const filtered = neighbors.filter(n => n !== prevIdx);
+        const pick = filtered[Math.floor(Math.random() * filtered.length)];
+        [tiles[emptyIdx], tiles[pick]] = [tiles[pick], tiles[emptyIdx]];
+        prevIdx = emptyIdx;
+        emptyIdx = pick;
+      }
+      if (isSolved()) shufflePuzzle();
+      puzzleStatus.textContent = '';
+      toLetterBtn.style.display = 'none';
+      renderPuzzle();
+    }
+
+    document.getElementById('puzzle-shuffle-btn').addEventListener('click', shufflePuzzle);
+    document.getElementById('puzzle-skip-btn').addEventListener('click', () => {
+      tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      renderPuzzle();
+      puzzleStatus.textContent = 'Letter unlocked ✨';
+      toLetterBtn.style.display = 'inline-block';
+    });
+    document.getElementById('puzzle-back-moments').addEventListener('click', () => {
+      showScene(sceneMoments);
+      syncMomentsCube();
+    });
+    toLetterBtn.addEventListener('click', () => {
+      showScene(sceneLetter);
+    });
+
+    // 8. Scene 5: Final Letter
+    document.getElementById('letter-back-puzzle').addEventListener('click', () => {
+      showScene(scenePuzzle);
+    });
+    document.getElementById('letter-back-moments').addEventListener('click', () => {
+      showScene(sceneMoments);
+      syncMomentsCube();
+    });
+
+    shufflePuzzle();
   </script>
 </body>
 </html>
