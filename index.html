@@ -95,12 +95,20 @@
       justify-content: center;
       padding: 24px 20px;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.7s ease;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
     }
     .scene.active {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
+    }
+    .scene:not(.active) {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transition: none !important;
     }
 
     /* Eyebrow & Titles */
@@ -350,6 +358,7 @@
       align-items: center;
       justify-content: center;
       margin-top: 14px;
+      z-index: 15;
     }
     .env-actions .small-btn {
       background: none;
@@ -362,9 +371,7 @@
     }
     .env-actions .small-btn:hover { color: var(--gold); }
 
-    /* =========================
-       SCENE 2: 30TH BIRTHDAY CAKE
-       ========================= */
+    /* Scene 2: 30th Birthday Cake */
     #scene-cake {
       justify-content: flex-start;
       padding-top: max(38px, env(safe-area-inset-top));
@@ -418,7 +425,6 @@
       transform: translateY(6px);
       transition: opacity 0.45s ease, transform 0.45s ease;
     }
-
     .cake-hint-pill.visible {
       opacity: 1;
       transform: translateY(0);
@@ -457,12 +463,8 @@
       cursor: pointer;
       padding: 8px 10px;
     }
+    .cake-footer-btn:hover { color: var(--gold); }
 
-    .cake-footer-btn:hover {
-      color: var(--gold);
-    }
-
-    /* Post-Cut Celebratory Modal */
     .cake-modal {
       position: fixed;
       inset: 0;
@@ -473,13 +475,11 @@
       padding: 24px;
       background: rgba(9, 5, 20, 0.62);
       backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       transition: opacity 0.6s ease, visibility 0.6s ease;
     }
-
     .cake-modal.visible {
       opacity: 1;
       visibility: visible;
@@ -498,7 +498,6 @@
       transform: scale(0.94) translateY(14px);
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
     .cake-modal.visible .cake-modal-card {
       transform: scale(1) translateY(0);
     }
@@ -510,14 +509,12 @@
       color: var(--gold);
       margin-bottom: 10px;
     }
-
     .cake-modal-title {
       font-family: 'Cormorant Garamond', serif;
       font-size: 2.15rem;
       margin: 0 0 12px;
       color: #fff5d6;
     }
-
     .cake-modal-text {
       font-size: 13.5px;
       line-height: 1.65;
@@ -807,7 +804,6 @@
       const playPromise = video.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {
-          // Fallback if browser blocks unmuted autoplay
           video.muted = true;
           video.play().catch(() => {});
         });
@@ -962,7 +958,6 @@
         const topY = cy - cakeH * 0.5;
         const botY = cy + cakeH * 0.5;
 
-        // Ambient floor glow
         const floorGlow = cctx.createRadialGradient(cx, botY + 28 * scale, 10, cx, botY + 28 * scale, 170 * scale);
         floorGlow.addColorStop(0, 'rgba(245, 210, 122, 0.16)');
         floorGlow.addColorStop(1, 'rgba(245, 210, 122, 0)');
@@ -971,7 +966,6 @@
         cctx.ellipse(cx, botY + 28 * scale, 175 * scale, 48 * scale, 0, 0, Math.PI * 2);
         cctx.fill();
 
-        // Pedestal stand
         cctx.fillStyle = '#d9ccb2';
         cctx.beginPath();
         cctx.moveTo(cx - 26 * scale, botY + 18 * scale);
@@ -986,7 +980,6 @@
         cctx.ellipse(cx, botY + 48 * scale, 44 * scale, 10 * scale, 0, 0, Math.PI * 2);
         cctx.fill();
 
-        // Plate
         const plateGrad = cctx.createLinearGradient(cx - 140 * scale, botY, cx + 140 * scale, botY + 34 * scale);
         plateGrad.addColorStop(0, '#cfc2a6');
         plateGrad.addColorStop(0.5, '#fdf7eb');
@@ -1002,7 +995,6 @@
         cctx.ellipse(cx, botY + 12 * scale, 138 * scale, 36 * scale, 0, 0, Math.PI * 2);
         cctx.stroke();
 
-        // Smooth slice separation
         sliceOffset += (sliceTarget - sliceOffset) * 0.08;
 
         function drawCakeBody(offsetX, offsetY, isSlice) {
@@ -1023,7 +1015,6 @@
             cctx.clip();
           }
 
-          // Cake side cylinder (crimson velvet)
           const sideGrad = cctx.createLinearGradient(cx - topRx, topY, cx + topRx, topY);
           sideGrad.addColorStop(0, '#5a0f25');
           sideGrad.addColorStop(0.28, '#911d3a');
@@ -1039,7 +1030,6 @@
           cctx.closePath();
           cctx.fill();
 
-          // Bottom pearl border
           const pearlCount = 22;
           for (let i = 0; i <= pearlCount; i++) {
             const ang = Math.PI - (i / pearlCount) * Math.PI;
@@ -1055,7 +1045,6 @@
             cctx.fill();
           }
 
-          // Frosting top ellipse
           const topGrad = cctx.createRadialGradient(cx - 24 * scale, topY - 8 * scale, 10, cx, topY, topRx);
           topGrad.addColorStop(0, '#fffdf7');
           topGrad.addColorStop(0.72, '#f5ead6');
@@ -1065,7 +1054,6 @@
           cctx.ellipse(cx, topY, topRx, topRy, 0, 0, Math.PI * 2);
           cctx.fill();
 
-          // Cream frosting drips
           cctx.fillStyle = '#f6ecd9';
           const drips = [
             { x: -0.82, h: 30 },
@@ -1092,7 +1080,6 @@
           cctx.restore();
         }
 
-        // Exposed inner cake layers when sliced
         if (sliceOffset > 1) {
           cctx.save();
           cctx.beginPath();
@@ -1115,7 +1102,6 @@
           drawCakeBody(sliceOffset * 1.35, sliceOffset * 0.45, true);
         }
 
-        // "3" and "0" Number Candles (Montserrat, aligned flat baseline)
         const baseLineY = topY - 12 * scale;
         const fontSize = Math.round(62 * scale);
         cctx.font = `700 ${fontSize}px 'Montserrat', sans-serif`;
@@ -1134,7 +1120,6 @@
           const ascent = metrics.actualBoundingBoxAscent || fontSize * 0.72;
           const digitTopY = baseLineY - ascent;
 
-          // Gold stick attached cleanly underneath each digit
           const stickTopY = baseLineY + 1.5 * scale;
           const stickBotY = topY + 4 * scale;
           const stickGrad = cctx.createLinearGradient(d.x - 3 * scale, stickTopY, d.x + 3 * scale, stickTopY);
@@ -1144,7 +1129,6 @@
           cctx.fillStyle = stickGrad;
           cctx.fillRect(d.x - 2.4 * scale, stickTopY, 4.8 * scale, Math.max(8 * scale, stickBotY - stickTopY));
 
-          // 3D gold-rimmed ivory digit
           const numGrad = cctx.createLinearGradient(d.x, digitTopY, d.x, baseLineY);
           numGrad.addColorStop(0, '#fff7e0');
           numGrad.addColorStop(0.5, '#f2cf7c');
@@ -1157,7 +1141,6 @@
           cctx.fillStyle = numGrad;
           cctx.fillText(d.char, d.x, baseLineY);
 
-          // Wick seated directly on top of digit
           const wickX = d.x;
           const wickTopY = digitTopY - 10 * scale;
           cctx.strokeStyle = '#2d1c16';
@@ -1167,7 +1150,6 @@
           cctx.lineTo(wickX, wickTopY);
           cctx.stroke();
 
-          // Candle-only tap hit box
           candleHitBoxes.push({
             x1: d.x - 24 * scale,
             x2: d.x + 24 * scale,
@@ -1177,7 +1159,6 @@
             wickY: wickTopY
           });
 
-          // Flickering flame
           if (candlesLit) {
             const flick = Math.sin(t * 14 + idx * 2.1) * 2.2 * scale;
             const flickY = Math.cos(t * 11 + idx * 1.4) * 1.4 * scale;
@@ -1207,7 +1188,6 @@
           }
         });
 
-        // Curling smoke wisps
         for (let i = smokeParticles.length - 1; i >= 0; i--) {
           const p = smokeParticles[i];
           p.x += p.vx + Math.sin(t * 3 + p.phase) * 0.35;
@@ -1224,7 +1204,6 @@
           cctx.fill();
         }
 
-        // Cake crumbs on cut
         for (let i = crumbs.length - 1; i >= 0; i--) {
           const c = crumbs[i];
           c.x += c.vx;
@@ -1243,7 +1222,6 @@
           cctx.globalAlpha = 1;
         }
 
-        // Golden sparkle swipe trail
         for (let i = sparkles.length - 1; i >= 0; i--) {
           const sp = sparkles[i];
           sp.x += sp.vx;
