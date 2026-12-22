@@ -522,78 +522,346 @@
       margin: 0 0 22px;
     }
 
-    /* Scene 3: Moments 3D Cube */
+    /* Scene 3: Responsive 2-Page Scrapbook Flipbook */
     #scene-moments {
-      padding-top: max(30px, env(safe-area-inset-top));
-      padding-bottom: max(22px, env(safe-area-inset-bottom));
+      padding: max(20px, env(safe-area-inset-top)) 12px max(18px, env(safe-area-inset-bottom));
+      justify-content: center;
     }
 
-    .cube-stage {
-      width: 240px;
-      height: 240px;
-      margin: 22px auto 16px;
-      perspective: 950px;
-      touch-action: none;
+    .flipbook-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
     }
 
-    .cube {
+    .book-viewport {
+      width: min(94vw, 660px);
+      aspect-ratio: 1.48 / 1;
+      max-height: 54vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1400px;
+      touch-action: pan-y;
+    }
+
+    /* Closed Cover View */
+    .book-cover {
+      width: min(74vw, 270px);
+      height: 100%;
+      max-height: 52vh;
+      border-radius: 6px 18px 18px 6px;
+      background: linear-gradient(145deg, #6d1629 0%, #4b0d1b 60%, #320711 100%);
+      border: 1.5px solid rgba(245, 210, 122, 0.55);
+      box-shadow:
+        -6px 0 0 #26050c,
+        0 20px 48px rgba(0, 0, 0, 0.58),
+        inset 0 0 30px rgba(245, 210, 122, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 20px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .book-cover::before {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border-radius: 4px 12px 12px 4px;
+      border: 1px solid rgba(245, 210, 122, 0.42);
+      pointer-events: none;
+    }
+    .book-cover::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 14px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.45), rgba(255,255,255,0.08), rgba(0,0,0,0.22));
+      border-radius: 6px 0 0 6px;
+      pointer-events: none;
+    }
+    .book-cover:active { transform: scale(0.98); }
+    .cover-eyebrow {
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(245, 210, 122, 0.85);
+      margin-bottom: 12px;
+    }
+    .cover-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(32px, 8vw, 44px);
+      line-height: 1.15;
+      background: linear-gradient(135deg, #fff5d6 0%, #f5d27a 52%, #d49d42 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.35));
+    }
+    .cover-year {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      letter-spacing: 0.3em;
+      color: rgba(245, 210, 122, 0.9);
+      margin-top: 8px;
+    }
+    .cover-tap {
+      margin-top: 22px;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 248, 236, 0.72);
+    }
+
+    /* Open 2-Page Spread */
+    .book-spread {
+      display: none;
       width: 100%;
       height: 100%;
       position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .cube-face {
-      position: absolute;
-      inset: 0;
-      border-radius: 18px;
+      border-radius: 10px;
       overflow: hidden;
-      border: 1.5px solid rgba(245, 210, 122, 0.55);
-      background: rgba(16, 11, 34, 0.92);
-      backface-visibility: hidden;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 22px rgba(245, 210, 122, 0.14);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.58), 0 0 32px rgba(245, 210, 122, 0.14);
+      border: 1.5px solid rgba(201, 151, 59, 0.45);
+      background: #f5ebd6;
+    }
+    .book-spread.open {
+      display: flex;
+      animation: spreadReveal 0.45s ease;
+    }
+    @keyframes spreadReveal {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .book-spread.flip-next {
+      animation: flipNextAnim 0.38s ease;
+    }
+    .book-spread.flip-prev {
+      animation: flipPrevAnim 0.38s ease;
+    }
+    @keyframes flipNextAnim {
+      0% { transform: rotateY(0deg) scale(1); }
+      50% { transform: rotateY(-12deg) scale(0.98); }
+      100% { transform: rotateY(0deg) scale(1); }
+    }
+    @keyframes flipPrevAnim {
+      0% { transform: rotateY(0deg) scale(1); }
+      50% { transform: rotateY(12deg) scale(0.98); }
+      100% { transform: rotateY(0deg) scale(1); }
     }
 
-    .cube-face img {
+    .spread-page {
+      width: 50%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(10px, 3vw, 22px);
+      overflow: hidden;
+    }
+    .spread-page.left-page {
+      background: linear-gradient(90deg, #f3e6cc 0%, #fbf5e8 84%, #e5d5b7 100%);
+      border-right: 1px solid rgba(110, 72, 42, 0.22);
+    }
+    .spread-page.right-page {
+      background: linear-gradient(90deg, #e5d5b7 0%, #fbf5e8 14%, #f4e8cf 100%);
+      align-items: center;
+    }
+    .spine-shadow {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 18px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(60,30,15,0) 0%, rgba(60,30,15,0.2) 50%, rgba(60,30,15,0) 100%);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Left Page: Humorous Note */
+    .note-stamp {
+      position: absolute;
+      top: clamp(8px, 2.2vw, 14px);
+      left: clamp(10px, 2.5vw, 16px);
+      font-size: clamp(8px, 2vw, 10px);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #a1742c;
+      font-weight: 600;
+    }
+    .note-month-heading {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(24px, 6.2vw, 38px);
+      color: #8f1d32;
+      line-height: 1.1;
+      margin-bottom: clamp(6px, 2vw, 12px);
+    }
+    .note-humour {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(12.5px, 3.2vw, 18.5px);
+      line-height: 1.45;
+      color: #3f2836;
+    }
+    .note-doodle {
+      margin-top: clamp(8px, 2.4vw, 14px);
+      font-size: clamp(9px, 2.1vw, 11px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9e6d36;
+    }
+
+    /* Right Page: Polaroid Photo */
+    .page-counter-badge {
+      position: absolute;
+      top: clamp(8px, 2.2vw, 12px);
+      right: clamp(8px, 2.2vw, 12px);
+      font-size: clamp(8px, 1.9vw, 9.5px);
+      letter-spacing: 0.1em;
+      color: #6b4c35;
+      border: 1px solid rgba(107, 76, 53, 0.35);
+      border-radius: 4px;
+      padding: 2px 5px;
+      background: rgba(255, 252, 245, 0.72);
+      z-index: 3;
+    }
+    .polaroid-frame {
+      width: 92%;
+      max-height: 82%;
+      background: #ffffff;
+      padding: clamp(5px, 1.4vw, 9px) clamp(5px, 1.4vw, 9px) clamp(14px, 3.2vw, 24px);
+      border-radius: 4px;
+      box-shadow: 0 8px 20px rgba(45, 24, 18, 0.2);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .polaroid-frame::before,
+    .polaroid-frame::after {
+      content: '';
+      position: absolute;
+      top: -6px;
+      width: 28px;
+      height: 11px;
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    .polaroid-frame::before {
+      left: -6px;
+      background: #f3d79b;
+      transform: rotate(-28deg);
+    }
+    .polaroid-frame::after {
+      right: -6px;
+      background: #dfabb6;
+      transform: rotate(28deg);
+    }
+    .polaroid-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 4.2;
+      overflow: hidden;
+      background: #e8d5c1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .polaroid-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-
-    .cube-face.front  { transform: translateZ(120px); }
-    .cube-face.back   { transform: rotateY(180deg) translateZ(120px); }
-    .cube-face.right  { transform: rotateY(90deg) translateZ(120px); }
-    .cube-face.left   { transform: rotateY(-90deg) translateZ(120px); }
-    .cube-face.top    { transform: rotateX(90deg) translateZ(120px); }
-    .cube-face.bottom { transform: rotateX(-90deg) translateZ(120px); }
-
-    .month-pills {
-      display: flex;
-      flex-wrap: wrap;
+    .polaroid-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      gap: 6px;
-      max-width: 340px;
-      margin-bottom: 10px;
+      padding: 8px;
+      text-align: center;
+      border: 1px dashed rgba(107, 76, 53, 0.35);
+      color: #6b1b2e;
+    }
+    .polaroid-fallback .fb-month {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(14px, 3.8vw, 22px);
+      font-weight: 600;
+    }
+    .polaroid-fallback .fb-file {
+      font-size: 9px;
+      color: #7c5b48;
+      margin-top: 2px;
+      font-style: italic;
+    }
+    .polaroid-caption {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(14px, 3.5vw, 20px);
+      color: #8f1d32;
+      margin-top: clamp(4px, 1.2vw, 7px);
+      line-height: 1;
     }
 
-    .month-pill {
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(245, 210, 122, 0.3);
-      background: rgba(255, 248, 236, 0.05);
-      color: var(--text-soft);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    /* Navigation Controls under Flipbook */
+    .flipbook-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 14px;
     }
-    .month-pill.active {
-      background: rgba(245, 210, 122, 0.22);
-      border-color: var(--gold);
-      color: var(--cream);
+    .nav-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 210, 122, 0.45);
+      background: rgba(20, 15, 45, 0.55);
+      color: var(--gold);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+    .nav-circle-btn:active { transform: scale(0.92); }
+    .nav-circle-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .flipbook-status {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      min-width: 96px;
+      text-align: center;
+    }
+
+    #to-puzzle-btn {
+      display: none;
+      margin-top: 12px;
+      animation: fadeUpUnlock 0.55s ease;
+    }
+    #to-puzzle-btn.unlocked {
+      display: inline-block;
+    }
+    @keyframes fadeUpUnlock {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Scene 4: Sliding Puzzle */
@@ -792,32 +1060,56 @@
     </div>
   </section>
 
-  <!-- SCENE 3: MOMENTS 3D CUBE -->
+  <!-- SCENE 3: MOMENTS 2-PAGE SCRAPBOOK FLIPBOOK -->
   <section class="scene" id="scene-moments">
     <div class="eyebrow">A Year of Us · 2026</div>
-    <h2 class="title-gold" style="font-size: clamp(28px, 7vw, 38px);">Our Monthly Moments</h2>
-    <p class="subtitle" id="moment-label">January</p>
+    <h2 class="title-gold" style="font-size: clamp(24px, 6.5vw, 36px);">Our Monthly Moments</h2>
 
-    <div class="cube-stage" id="cube-stage">
-      <div class="cube" id="moments-cube">
-        <div class="cube-face front"><img id="cube-img-front" src="jan.jpg" alt="January" /></div>
-        <div class="cube-face back"><img id="cube-img-back" src="july.jpg" alt="July" /></div>
-        <div class="cube-face right"><img id="cube-img-right" src="april.jpg" alt="April" /></div>
-        <div class="cube-face left"><img id="cube-img-left" src="october.jpg" alt="October" /></div>
-        <div class="cube-face top"><img id="cube-img-top" src="feb.jpg" alt="February" /></div>
-        <div class="cube-face bottom"><img id="cube-img-bottom" src="december.jpg" alt="December" /></div>
+    <div class="flipbook-wrap">
+      <div class="book-viewport" id="book-viewport">
+        <!-- Closed Hardcover -->
+        <div class="book-cover" id="book-cover" role="button" tabindex="0" aria-label="Open scrapbook">
+          <div class="cover-eyebrow">✦ Our Scrapbook ✦</div>
+          <div class="cover-title">The Story<br />of Us</div>
+          <div class="cover-year">2026</div>
+          <div class="cover-tap">Tap to open ›</div>
+        </div>
+
+        <!-- Open 2-Page Spread -->
+        <div class="book-spread" id="book-spread">
+          <div class="spread-page left-page">
+            <div class="note-stamp" id="spread-stamp">01 · 2026</div>
+            <div class="note-month-heading" id="spread-month-title">January</div>
+            <p class="note-humour" id="spread-humour"></p>
+            <div class="note-doodle" id="spread-doodle">✦ swipe or tap › ✦</div>
+          </div>
+          <div class="spine-shadow"></div>
+          <div class="spread-page right-page">
+            <div class="page-counter-badge" id="spread-counter">01 / 12</div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrap">
+                <img id="spread-img" src="jan.jpg" alt="January" />
+                <div class="polaroid-fallback" id="spread-fallback">
+                  <div class="fb-month" id="fb-month-text">January</div>
+                  <div class="fb-file" id="fb-file-text">jan.jpg</div>
+                </div>
+              </div>
+              <div class="polaroid-caption" id="spread-caption">January</div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <div class="flipbook-controls">
+        <button class="nav-circle-btn" id="book-prev-btn" type="button" aria-label="Previous page">‹</button>
+        <div class="flipbook-status" id="flipbook-status">Cover</div>
+        <button class="nav-circle-btn" id="book-next-btn" type="button" aria-label="Next page">›</button>
+      </div>
+
+      <button class="btn-primary" id="to-puzzle-btn" type="button">Survive One Last Brain Teaser 🧩</button>
     </div>
 
-    <div class="month-pills" id="month-pills"></div>
-
-    <button class="btn-primary" id="to-puzzle-btn" style="margin-top: 8px;">Continue to Puzzle ✨</button>
-
     <div class="env-actions">
-      <button class="small-btn" id="moments-prev-btn">prev month</button>
-      <span style="color: rgba(255,248,236,0.28);">·</span>
-      <button class="small-btn" id="moments-next-btn">next month</button>
-      <span style="color: rgba(255,248,236,0.28);">·</span>
       <button class="small-btn" id="moments-back-cake">back to cake</button>
     </div>
   </section>
@@ -1606,7 +1898,7 @@
     btnCutAgain.addEventListener('click', () => {
       cakeModal.classList.remove('visible');
       showScene(sceneMoments);
-      syncMomentsCube();
+      renderFlipbook();
     });
     btnBackEnv.addEventListener('click', () => {
       resetVideoScene();
@@ -1617,73 +1909,197 @@
     resizeCake();
     requestAnimationFrame(drawCakeScene);
 
-    // 6. Scene 3: Moments 3D Cube
+    // 6. Scene 3: Responsive 2-Page Scrapbook Flipbook
     const MONTHS = [
-      { name: 'January', file: 'jan.jpg' },
-      { name: 'February', file: 'feb.jpg' },
-      { name: 'March', file: 'march.jpg' },
-      { name: 'April', file: 'april.jpg' },
-      { name: 'May', file: 'may.jpg' },
-      { name: 'June', file: 'june.jpg' },
-      { name: 'July', file: 'july.jpg' },
-      { name: 'August', file: 'august.jpg' },
-      { name: 'September', file: 'september.jpg' },
-      { name: 'October', file: 'october.jpg' },
-      { name: 'November', file: 'november.jpg' },
-      { name: 'December', file: 'december.jpg' }
+      {
+        name: 'January',
+        file: 'jan.jpg',
+        note: "Official start of 'this year we'll be super organized.' Status: still looking for the charger."
+      },
+      {
+        name: 'February',
+        file: 'feb.jpg',
+        note: "Still pretending we remember what happened in the first two weeks of the year."
+      },
+      {
+        name: 'March',
+        file: 'march.jpg',
+        note: "Survived another month of 'let's just stay in' vs. 'okay, fine, let's go out.'"
+      },
+      {
+        name: 'April',
+        file: 'april.jpg',
+        note: "Peak confidence that we can plan things ahead of time. Spoiler: we winged it."
+      },
+      {
+        name: 'May',
+        file: 'may.jpg',
+        note: "Somehow made it nearly halfway through 2026 without losing our minds."
+      },
+      {
+        name: 'June',
+        file: 'june.jpg',
+        note: "Mid-year review: 10/10 vibes, 2/10 decision-making on what to eat."
+      },
+      {
+        name: 'July',
+        file: 'july.jpg',
+        note: "Weather said stay inside. We debated it for 45 minutes and still went out."
+      },
+      {
+        name: 'August',
+        file: 'august.jpg',
+        note: "Another month of saying 'we need to take more photos' and taking 47 blurry ones."
+      },
+      {
+        name: 'September',
+        file: 'september.jpg',
+        note: "Officially entering the 'how is it almost October already?' phase of the year."
+      },
+      {
+        name: 'October',
+        file: 'october.jpg',
+        note: "Good times, questionable sleep schedules, and zero regrets."
+      },
+      {
+        name: 'November',
+        file: 'november.jpg',
+        note: "Mentally already in December. Physically still catching up from September."
+      },
+      {
+        name: 'December',
+        file: 'december.jpg',
+        note: "Made it to the finish line! Also, happy 30th to my favorite human. 🎉"
+      }
     ];
 
-    const momentsCube = document.getElementById('moments-cube');
-    const momentLabel = document.getElementById('moment-label');
-    const pillsWrap = document.getElementById('month-pills');
-    let currentMonthIdx = 0;
-    let cubeAngleY = 0;
+    // Preload all 12 monthly images
+    MONTHS.forEach((m) => {
+      const preload = new Image();
+      preload.src = m.file;
+    });
 
-    function syncMomentsCube() {
-      const m = MONTHS[currentMonthIdx];
-      document.getElementById('cube-img-front').src = m.file;
-      document.getElementById('cube-img-right').src = MONTHS[(currentMonthIdx + 1) % 12].file;
-      document.getElementById('cube-img-back').src = MONTHS[(currentMonthIdx + 2) % 12].file;
-      document.getElementById('cube-img-left').src = MONTHS[(currentMonthIdx + 11) % 12].file;
-      momentLabel.textContent = m.name;
-      momentsCube.style.transform = `rotateY(${cubeAngleY}deg)`;
-      [...pillsWrap.children].forEach((btn, i) => {
-        btn.classList.toggle('active', i === currentMonthIdx);
-      });
+    const bookCover = document.getElementById('book-cover');
+    const bookSpread = document.getElementById('book-spread');
+    const bookViewport = document.getElementById('book-viewport');
+    const spreadStamp = document.getElementById('spread-stamp');
+    const spreadMonthTitle = document.getElementById('spread-month-title');
+    const spreadHumour = document.getElementById('spread-humour');
+    const spreadCounter = document.getElementById('spread-counter');
+    const spreadImg = document.getElementById('spread-img');
+    const spreadFallback = document.getElementById('spread-fallback');
+    const fbMonthText = document.getElementById('fb-month-text');
+    const fbFileText = document.getElementById('fb-file-text');
+    const spreadCaption = document.getElementById('spread-caption');
+    const bookPrevBtn = document.getElementById('book-prev-btn');
+    const bookNextBtn = document.getElementById('book-next-btn');
+    const flipbookStatus = document.getElementById('flipbook-status');
+    const toPuzzleBtn = document.getElementById('to-puzzle-btn');
+
+    let bookPageIdx = -1; // -1 = closed cover, 0..11 = months
+    const visitedMonths = new Set();
+
+    spreadImg.addEventListener('load', () => {
+      spreadImg.style.display = 'block';
+      spreadFallback.style.display = 'none';
+    });
+
+    spreadImg.addEventListener('error', () => {
+      spreadImg.style.display = 'none';
+      spreadFallback.style.display = 'flex';
+    });
+
+    function renderFlipbook(direction = '') {
+      if (bookPageIdx === -1) {
+        bookCover.style.display = 'flex';
+        bookSpread.classList.remove('open', 'flip-next', 'flip-prev');
+        flipbookStatus.textContent = 'Cover';
+        bookPrevBtn.disabled = true;
+        bookNextBtn.disabled = false;
+        return;
+      }
+
+      bookCover.style.display = 'none';
+      bookSpread.classList.add('open');
+      if (direction) {
+        bookSpread.classList.remove('flip-next', 'flip-prev');
+        void bookSpread.offsetWidth;
+        bookSpread.classList.add(direction === 'next' ? 'flip-next' : 'flip-prev');
+      }
+
+      const m = MONTHS[bookPageIdx];
+      visitedMonths.add(bookPageIdx);
+      const numStr = String(bookPageIdx + 1).padStart(2, '0');
+
+      spreadStamp.textContent = `${numStr} · 2026`;
+      spreadMonthTitle.textContent = m.name;
+      spreadHumour.textContent = m.note;
+      spreadCounter.textContent = `${numStr} / 12`;
+      spreadCaption.textContent = m.name;
+      fbMonthText.textContent = m.name;
+      fbFileText.textContent = m.file;
+
+      spreadImg.alt = m.name;
+      if (spreadImg.getAttribute('src') !== m.file) {
+        spreadImg.src = m.file;
+      } else if (spreadImg.complete && spreadImg.naturalWidth > 0) {
+        spreadImg.style.display = 'block';
+        spreadFallback.style.display = 'none';
+      }
+
+      flipbookStatus.textContent = `${m.name} · ${numStr}/12`;
+      bookPrevBtn.disabled = false;
+      bookNextBtn.disabled = bookPageIdx >= 11;
+
+      if (visitedMonths.size === 12 || bookPageIdx === 11) {
+        toPuzzleBtn.classList.add('unlocked');
+      }
     }
 
-    MONTHS.forEach((m, i) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'month-pill' + (i === 0 ? ' active' : '');
-      btn.textContent = m.name.slice(0, 3);
-      btn.addEventListener('click', () => {
-        const delta = i - currentMonthIdx;
-        currentMonthIdx = i;
-        cubeAngleY += delta * 90;
-        syncMomentsCube();
-      });
-      pillsWrap.appendChild(btn);
-    });
+    function openBookNext() {
+      if (bookPageIdx < 11) {
+        bookPageIdx++;
+        renderFlipbook('next');
+      }
+    }
 
-    document.getElementById('moments-prev-btn').addEventListener('click', () => {
-      currentMonthIdx = (currentMonthIdx + 11) % 12;
-      cubeAngleY -= 90;
-      syncMomentsCube();
-    });
+    function openBookPrev() {
+      if (bookPageIdx > -1) {
+        bookPageIdx--;
+        renderFlipbook('prev');
+      }
+    }
 
-    document.getElementById('moments-next-btn').addEventListener('click', () => {
-      currentMonthIdx = (currentMonthIdx + 1) % 12;
-      cubeAngleY += 90;
-      syncMomentsCube();
+    bookCover.addEventListener('click', openBookNext);
+    bookCover.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openBookNext();
+      }
     });
+    bookNextBtn.addEventListener('click', openBookNext);
+    bookPrevBtn.addEventListener('click', openBookPrev);
+
+    // Touch swipe support on flipbook
+    let fbTouchStartX = 0;
+    bookViewport.addEventListener('touchstart', (e) => {
+      fbTouchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    bookViewport.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - fbTouchStartX;
+      if (Math.abs(dx) > 40) {
+        if (dx < 0) openBookNext();
+        else openBookPrev();
+      }
+    }, { passive: true });
 
     document.getElementById('moments-back-cake').addEventListener('click', () => {
       showScene(sceneCake);
       resizeCake();
     });
 
-    document.getElementById('to-puzzle-btn').addEventListener('click', () => {
+    toPuzzleBtn.addEventListener('click', () => {
       showScene(scenePuzzle);
     });
 
@@ -1758,7 +2174,7 @@
     });
     document.getElementById('puzzle-back-moments').addEventListener('click', () => {
       showScene(sceneMoments);
-      syncMomentsCube();
+      renderFlipbook();
     });
     toLetterBtn.addEventListener('click', () => {
       showScene(sceneLetter);
@@ -1770,10 +2186,12 @@
     });
     document.getElementById('letter-back-moments').addEventListener('click', () => {
       showScene(sceneMoments);
-      syncMomentsCube();
+      renderFlipbook();
     });
 
+    renderFlipbook();
     shufflePuzzle();
   </script>
 </body>
 </html>
+```[cite: 15]
