@@ -229,7 +229,7 @@
         0 0 36px rgba(245, 210, 122, 0.14);
     }
 
-      #magic-video {
+    #magic-video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -251,7 +251,6 @@
       background: transparent;
       cursor: pointer;
     }
-
 
     /* Pre-play Tap Overlay */
     .video-overlay {
@@ -406,8 +405,17 @@
       <h2 class="title-gold" style="font-size: clamp(28px, 7vw, 38px);">A little note to begin</h2>
     </div>
 
-    <div class="video-stage">
-      <video id="magic-video" src="magic-reveal.mp4" playsinline webkit-playsinline preload="auto"></video>
+    <div class="video-stage" id="video-stage">
+      <video
+        id="magic-video"
+        src="magic-reveal.mp4"
+        playsinline
+        webkit-playsinline
+        disablepictureinpicture
+        controlslist="nodownload nofullscreen noremoteplayback"
+        preload="auto"
+      ></video>
+      <div class="video-shield" id="video-shield" aria-hidden="true"></div>
 
       <div class="video-overlay" id="video-overlay">
         <div class="tap-orb">♥</div>
@@ -575,7 +583,16 @@
     const sceneEnvelope = document.getElementById('scene-envelope');
     const video = document.getElementById('magic-video');
     const videoOverlay = document.getElementById('video-overlay');
+    const videoShield = document.getElementById('video-shield');
     const noteOverlay = document.getElementById('note-overlay');
+    let noteRevealTimer = null;
+
+    function clearNoteRevealTimer() {
+      if (noteRevealTimer) {
+        clearTimeout(noteRevealTimer);
+        noteRevealTimer = null;
+      }
+    }
 
     function showScene(scene) {
       document.querySelectorAll('.scene').forEach(el => el.classList.remove('active'));
@@ -583,6 +600,7 @@
     }
 
     function resetVideoScene() {
+      clearNoteRevealTimer();
       video.pause();
       video.currentTime = 0;
       noteOverlay.classList.remove('visible');
@@ -590,6 +608,7 @@
     }
 
     function startRevealVideo() {
+      clearNoteRevealTimer();
       noteOverlay.classList.remove('visible');
       videoOverlay.classList.add('hidden');
       video.currentTime = 0;
@@ -616,13 +635,23 @@
 
     videoOverlay.addEventListener('click', startRevealVideo);
 
+    videoShield.addEventListener('click', () => {
+      if (video.paused && !noteOverlay.classList.contains('visible')) {
+        startRevealVideo();
+      }
+    });
+
     video.addEventListener('ended', () => {
-      noteOverlay.classList.add('visible');
+      clearNoteRevealTimer();
+      noteRevealTimer = setTimeout(() => {
+        noteOverlay.classList.add('visible');
+      }, 2500);
     });
 
     document.getElementById('replay-btn').addEventListener('click', startRevealVideo);
 
     document.getElementById('back-cd-btn').addEventListener('click', () => {
+      clearNoteRevealTimer();
       video.pause();
       showScene(sceneCountdown);
     });
