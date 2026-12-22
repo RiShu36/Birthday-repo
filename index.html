@@ -69,6 +69,14 @@
       pointer-events: auto;
     }
 
+    /* FIX 1: Instant hide for outgoing scenes so no text ghosts over the cake */
+    .scene:not(.active) {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transition: none !important;
+    }
+
     /* =========================
        SCENE 0: COUNTDOWN LOCK
        ========================= */
@@ -158,17 +166,38 @@
     }
 
     /* =========================
-       SCENE 1: MAGIC REVEAL VIDEO
+       SCENE 1: MAGIC REVEAL VIDEO (FIX 1: CENTERED CARD FRAME)
        ========================= */
     #scene-envelope {
-      background: #07040f;
+      background: transparent;
+      padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
     }
 
-    #magic-video {
+    .envelope-card {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 9 / 16;
+      max-height: 76dvh;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #07040f;
+      border: 1px solid rgba(232, 194, 107, 0.42);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(232, 194, 107, 0.16);
+    }
+
+    .envelope-card #magic-video,
+    .envelope-card .video-shield,
+    .envelope-card .video-overlay,
+    .envelope-card .note-overlay {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
+      border-radius: inherit;
+    }
+
+    .envelope-card #magic-video {
       object-fit: cover;
       z-index: 1;
       pointer-events: none;
@@ -187,16 +216,12 @@
 
     /* Transparent shield to prevent touch/pause/controls pop-up */
     .video-shield {
-      position: absolute;
-      inset: 0;
       z-index: 2;
       background: transparent;
       touch-action: none;
     }
 
     .video-overlay {
-      position: absolute;
-      inset: 0;
       z-index: 3;
       display: flex;
       flex-direction: column;
@@ -231,8 +256,6 @@
     }
 
     .note-overlay {
-      position: absolute;
-      inset: 0;
       z-index: 4;
       display: flex;
       align-items: center;
@@ -255,7 +278,7 @@
 
     .note-card {
       width: 100%;
-      max-width: 340px;
+      max-width: 300px;
       background: linear-gradient(160deg, rgba(35, 21, 61, 0.94), rgba(16, 9, 32, 0.96));
       border: 1px solid rgba(232, 194, 107, 0.48);
       border-radius: 22px;
@@ -503,31 +526,31 @@
     <button id="btn-preview-envelope" class="btn-ghost" type="button">preview envelope</button>
   </section>
 
-  <!-- SCENE 1: ENVELOPE / MAGIC REVEAL VIDEO (FROZEN) -->
+  <!-- SCENE 1: ENVELOPE / MAGIC REVEAL VIDEO (FIX 2: WRAPPED & RESTORED COPY) -->
   <section id="scene-envelope" class="scene">
-    <video
-      id="magic-video"
-      src="magic-reveal.mp4"
-      playsinline
-      webkit-playsinline
-      preload="auto"
-      disablePictureInPicture
-      controlsList="nodownload noplaybackrate noremoteplayback nofullscreen"
-    ></video>
-    <div class="video-shield"></div>
+    <div class="envelope-card">
+      <video
+        id="magic-video"
+        src="magic-reveal.mp4"
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        disablePictureInPicture
+        controlsList="nodownload noplaybackrate noremoteplayback nofullscreen"
+      ></video>
+      <div class="video-shield"></div>
 
-    <div id="video-overlay" class="video-overlay">
-      <button id="btn-open-envelope" class="envelope-prompt-btn" type="button">✦ Tap to Open Your Surprise ✦</button>
-    </div>
+      <div id="video-overlay" class="video-overlay">
+        <button id="btn-open-envelope" class="envelope-prompt-btn" type="button">✦ Tap to Open Your Surprise ✦</button>
+      </div>
 
-    <div id="note-overlay" class="note-overlay">
-      <div class="note-card">
-        <div class="note-date">✦ DEC 27 ✦</div>
-        <h2 class="note-title">Happy Birthday, My Love</h2>
-        <p class="note-body">
-          A new decade begins today — brighter, bolder, and full of magic. Ready for your 30th birthday cake?
-        </p>
-        <button id="btn-go-cake" class="btn-gold" type="button">Proceed to Cake ✦</button>
+      <div id="note-overlay" class="note-overlay">
+        <div class="note-card">
+          <div class="note-date">✦ DEC 27 ✦</div>
+          <h2 class="note-title">Tonight is all about you</h2>
+          <p class="note-body">Tonight is all about you. Ready for your cake?</p>
+          <button id="btn-go-cake" class="btn-gold" type="button">Go to your cake ✨</button>
+        </div>
       </div>
     </div>
   </section>
@@ -772,9 +795,13 @@
       startRevealVideo();
     });
 
+    /* FIX 3: Clear Scene 1 overlay cleanly before showing Scene 2 */
     btnGoCake.addEventListener('click', () => {
       clearNoteRevealTimer();
       video.pause();
+      video.currentTime = 0;
+      noteOverlay.classList.remove('visible');
+      videoOverlay.classList.remove('hidden');
       resetCake();
       showScene(sceneCake);
       resizeCake();
@@ -1036,8 +1063,9 @@
       }
 
       drawCakeBody(0, 0, false);
+      /* FIX 4: Pull cut slice cleanly outward/downward */
       if (cakeCut) {
-        drawCakeBody(sliceOffset * 0.72, sliceOffset * 0.18, true);
+        drawCakeBody(sliceOffset * 1.35, sliceOffset * 0.45, true);
       }
 
       // Draw "3" and "0" Number Candles (Montserrat, aligned flat baseline)
@@ -1240,12 +1268,13 @@
         if (dist > 70 * scale) {
           cakeCut = true;
           isSwiping = false;
-          sliceTarget = 46 * scale;
+          /* FIX 4: Deeper wedge separation and longer delay before modal */
+          sliceTarget = 68 * scale;
           hintPill.classList.remove('visible');
           spawnCrumbs(cx + 8 * scale, cy);
           cutModalTimer = setTimeout(() => {
             cakeModal.classList.add('visible');
-          }, 950);
+          }, 1500);
         }
       }
     }
