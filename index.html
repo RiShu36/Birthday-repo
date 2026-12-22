@@ -549,6 +549,10 @@
 
     /* Closed Cover View */
     .book-cover {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) rotateY(0deg);
       width: min(74vw, 270px);
       height: 100%;
       max-height: 52vh;
@@ -566,15 +570,14 @@
       text-align: center;
       padding: 24px 20px;
       cursor: pointer;
-      position: relative;
       z-index: 3;
       transform-origin: left center;
       transform-style: preserve-3d;
       backface-visibility: hidden;
       will-change: transform, opacity;
       transition:
-        transform 0.72s cubic-bezier(0.2, 0.85, 0.25, 1),
-        opacity 0.2s ease 0.52s;
+        transform 0.78s cubic-bezier(0.22, 0.9, 0.3, 1),
+        opacity 0.28s ease 0.46s;
     }
     .book-cover::before {
       content: '';
@@ -595,9 +598,9 @@
       border-radius: 6px 0 0 6px;
       pointer-events: none;
     }
-    .book-cover:active { transform: scale(0.98); }
+    .book-cover:active { transform: translate(-50%, -50%) scale(0.98); }
     .book-cover.opening {
-      transform: rotateY(-155deg) translateZ(2px);
+      transform: translate(-50%, -50%) rotateY(-120deg);
       opacity: 0;
       pointer-events: none;
     }
@@ -654,17 +657,11 @@
     }
     .book-spread.opening-reveal {
       display: flex;
-      animation: spreadSettle 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: spreadFadeIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    @keyframes spreadSettle {
-      from {
-        opacity: 0;
-        transform: rotateY(22deg) scale(0.97);
-      }
-      to {
-        opacity: 1;
-        transform: rotateY(0deg) scale(1);
-      }
+    @keyframes spreadFadeIn {
+      from { opacity: 0.15; }
+      to   { opacity: 1; }
     }
 
     /* 3D turning leaf with front + back paper faces */
@@ -761,7 +758,7 @@
       z-index: 4;
     }
 
-    /* 1. CSS: Single-Clock Cross-Fade on Both Pages */
+    /* Single-Clock Cross-Fade on Both Pages */
     .spread-page .spread-sync {
       opacity: 1;
       transform: translateY(0);
@@ -1166,7 +1163,6 @@
         <div class="book-spread" id="book-spread">
           <div class="spread-page left-page">
             <div class="note-stamp" id="spread-stamp">01 · 2026</div>
-            <!-- 2. HTML: Wrap Swappable Left-Page Elements -->
             <div class="spread-sync">
               <div class="note-month-heading" id="spread-month-title">January</div>
               <p class="note-humour" id="spread-humour"></p>
@@ -1176,7 +1172,6 @@
           <div class="spine-shadow"></div>
           <div class="spread-page right-page">
             <div class="page-counter-badge" id="spread-counter">01 / 12</div>
-            <!-- 2. HTML: Wrap Swappable Right-Page Elements -->
             <div class="spread-sync" style="width: 100%; display: flex; justify-content: center;">
               <div class="polaroid-frame">
                 <div class="polaroid-img-wrap">
@@ -1998,8 +1993,8 @@
     resizeCake();
     requestAnimationFrame(drawCakeScene);
 
-    // 6. Scene 3: Responsive 2-Page Scrapbook Flipbook (Synced Cross-Fade + 3D Leaf Turn)
-    const ASSET_VERSION = 'sync-flip-1';
+    // 6. Scene 3: Responsive 2-Page Scrapbook Flipbook (Smooth Cover Hinge + Synced Cross-Fade)
+    const ASSET_VERSION = 'sync-flip-2';
 
     const MONTHS = [
       { name: 'January',   file: 'jan.jpg',       note: "Official start of 'this year we'll be super organized.' Status: still looking for the charger." },
@@ -2121,7 +2116,6 @@
       return leaf;
     }
 
-    // 3. JS: Atomic Swap on the Exact Same Frame
     function turnToPage(nextIdx, direction) {
       if (isTurning) return;
 
@@ -2129,21 +2123,22 @@
         clearTurnTimers();
         const id = ++turnId;
         isTurning = true;
-        bookSpread.classList.remove('open', 'opening-reveal');
-        bookSpread.querySelectorAll('.spread-page').forEach(p => p.classList.remove('is-fading'));
         bookCover.style.display = 'flex';
+        void bookCover.offsetWidth;
         requestAnimationFrame(() => {
           if (id !== turnId) return;
           bookCover.classList.remove('opening');
         });
         turnTimers.push(setTimeout(() => {
           if (id !== turnId) return;
+          bookSpread.classList.remove('open', 'opening-reveal');
+          bookSpread.querySelectorAll('.spread-page').forEach(p => p.classList.remove('is-fading'));
           bookPageIdx = -1;
           flipbookStatus.textContent = 'Cover';
           bookPrevBtn.disabled = true;
           bookNextBtn.disabled = false;
           isTurning = false;
-        }, 680));
+        }, 780));
         return;
       }
 
@@ -2155,16 +2150,17 @@
         paintSpreadContent(0);
 
         bookSpread.classList.add('open', 'opening-reveal');
-        bookCover.style.position = 'absolute';
-        bookCover.classList.add('opening');
+        requestAnimationFrame(() => {
+          if (id !== turnId) return;
+          bookCover.classList.add('opening');
+        });
 
         turnTimers.push(setTimeout(() => {
           if (id !== turnId) return;
           bookCover.style.display = 'none';
-          bookCover.style.position = '';
           bookSpread.classList.remove('opening-reveal');
           isTurning = false;
-        }, 740));
+        }, 800));
         return;
       }
 
