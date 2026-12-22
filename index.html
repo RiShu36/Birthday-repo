@@ -538,13 +538,14 @@
     }
 
     .book-viewport {
+      position: relative;
       width: min(94vw, 660px);
       aspect-ratio: 1.48 / 1;
       max-height: 54vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      perspective: 1400px;
+      perspective: 2200px;
       touch-action: pan-y;
     }
 
@@ -568,7 +569,13 @@
       padding: 24px 20px;
       cursor: pointer;
       position: relative;
-      transition: transform 0.35s ease, opacity 0.35s ease;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+      transition:
+        transform 0.82s cubic-bezier(0.2, 0.85, 0.25, 1),
+        opacity 0.28s ease 0.52s;
     }
     .book-cover::before {
       content: '';
@@ -590,6 +597,11 @@
       pointer-events: none;
     }
     .book-cover:active { transform: scale(0.98); }
+    .book-cover.opening {
+      transform: rotateY(-158deg) translateZ(2px);
+      opacity: 0;
+      pointer-events: none;
+    }
     .cover-eyebrow {
       font-size: 9px;
       letter-spacing: 0.28em;
@@ -632,30 +644,84 @@
       box-shadow: 0 22px 54px rgba(0, 0, 0, 0.58), 0 0 32px rgba(245, 210, 122, 0.14);
       border: 1.5px solid rgba(201, 151, 59, 0.45);
       background: #f5ebd6;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
     }
     .book-spread.open {
       display: flex;
-      animation: spreadReveal 0.45s ease;
+      animation: spreadSettle 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    @keyframes spreadReveal {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
+    @keyframes spreadSettle {
+      from {
+        opacity: 0;
+        transform: rotateY(22deg) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: rotateY(0deg) scale(1);
+      }
     }
-    .book-spread.flip-next {
-      animation: flipNextAnim 0.38s ease;
+
+    /* 3D turning leaf with front + back paper faces */
+    .page-turn-leaf {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      z-index: 8;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      will-change: transform;
     }
-    .book-spread.flip-prev {
-      animation: flipPrevAnim 0.38s ease;
+    .page-turn-leaf.next {
+      right: 0;
+      transform-origin: left center;
+      animation: leafTurnNext 0.66s cubic-bezier(0.25, 0.82, 0.25, 1) forwards;
     }
-    @keyframes flipNextAnim {
-      0% { transform: rotateY(0deg) scale(1); }
-      50% { transform: rotateY(-12deg) scale(0.98); }
-      100% { transform: rotateY(0deg) scale(1); }
+    .page-turn-leaf.prev {
+      left: 0;
+      transform-origin: right center;
+      animation: leafTurnPrev 0.66s cubic-bezier(0.25, 0.82, 0.25, 1) forwards;
     }
-    @keyframes flipPrevAnim {
-      0% { transform: rotateY(0deg) scale(1); }
-      50% { transform: rotateY(12deg) scale(0.98); }
-      100% { transform: rotateY(0deg) scale(1); }
+    .leaf-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      overflow: hidden;
+    }
+    .leaf-face.front {
+      background: linear-gradient(90deg, #e5d5b7 0%, #fbf5e8 22%, #f4e8cf 100%);
+      box-shadow: inset 8px 0 18px rgba(55, 28, 12, 0.16);
+    }
+    .leaf-face.back {
+      transform: rotateY(180deg);
+      background: linear-gradient(270deg, #e5d5b7 0%, #fbf5e8 22%, #f3e6cc 100%);
+      box-shadow: inset -8px 0 18px rgba(55, 28, 12, 0.16);
+    }
+    .leaf-crease {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(35, 18, 8, 0.35) 0%,
+        rgba(255, 250, 240, 0.18) 50%,
+        rgba(35, 18, 8, 0.35) 100%
+      );
+      animation: creasePulse 0.66s ease-in-out forwards;
+    }
+    @keyframes leafTurnNext {
+      0%   { transform: rotateY(0deg); }
+      100% { transform: rotateY(-180deg); }
+    }
+    @keyframes leafTurnPrev {
+      0%   { transform: rotateY(0deg); }
+      100% { transform: rotateY(180deg); }
+    }
+    @keyframes creasePulse {
+      0%, 100% { opacity: 0; }
+      50%      { opacity: 0.7; }
     }
 
     .spread-page {
@@ -832,6 +898,8 @@
       font-size: 20px;
       line-height: 1;
       cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1613,7 +1681,6 @@
           cctx.restore();
         }
 
-        // Exposed inner cake face on the main (left) cake body
         if (sliceOffset > 1) {
           cctx.save();
           const cutDepth = 20 * scale;
@@ -1628,7 +1695,6 @@
           cctx.fillStyle = '#6d132b';
           cctx.fill();
 
-          // Flat, horizontal cream filling layers matching the cut plane
           cctx.fillStyle = '#fdf4e3';
           [0.32, 0.64].forEach((pct) => {
             const ly = topY + cakeH * pct;
@@ -1649,7 +1715,6 @@
           const sx = sliceOffset * 0.95;
           const sy = sliceOffset * 0.22;
 
-          // Soft contact shadow on the plate under the pulled-out slice
           cctx.save();
           cctx.fillStyle = 'rgba(20, 10, 25, 0.28)';
           cctx.beginPath();
@@ -1657,7 +1722,6 @@
           cctx.fill();
           cctx.restore();
 
-          // Exposed inner sponge & cream layers on the pulled-out slice
           cctx.save();
           cctx.translate(sx, sy);
           const cutDepth = 18 * scale;
@@ -1909,167 +1973,228 @@
     resizeCake();
     requestAnimationFrame(drawCakeScene);
 
-   // 6. Scene 3: Responsive 2-Page Scrapbook Flipbook (exact repo filenames)
-const ASSET_VERSION = 'e3f96fb'; // bump on each commit to bypass mobile cache
+    // 6. Scene 3: Responsive 2-Page Scrapbook Flipbook (Smooth 3D Hinged Cover + Leaf Turn)
+    const ASSET_VERSION = 'smooth-flip-1';
 
-const MONTHS = [
-  { name: 'January',   file: 'jan.jpg',       note: "Official start of 'this year we'll be super organized.' Status: still looking for the charger." },
-  { name: 'February',  file: 'feb.jpg',       note: "Still pretending we remember what happened in the first two weeks of the year." },
-  { name: 'March',     file: 'march.jpg',     note: "Survived another month of 'let's just stay in' vs. 'okay, fine, let's go out.'" },
-  { name: 'April',     file: 'april.jpg',     note: "Peak confidence that we can plan things ahead of time. Spoiler: we winged it." },
-  { name: 'May',       file: 'may.jpg',       note: "Somehow made it nearly halfway through 2026 without losing our minds." },
-  { name: 'June',      file: 'june.jpg',      note: "Mid-year review: 10/10 vibes, 2/10 decision-making on what to eat." },
-  { name: 'July',      file: 'july.jpg',      note: "Weather said stay inside. We debated it for 45 minutes and still went out." },
-  { name: 'August',    file: 'august.jpg',    note: "Another month of saying 'we need to take more photos' and taking 47 blurry ones." },
-  { name: 'September', file: 'september.jpg', note: "Officially entering the 'how is it almost October already?' phase of the year." },
-  { name: 'October',   file: 'october.jpg',   note: "Good times, questionable sleep schedules, and zero regrets." },
-  { name: 'November',  file: 'november.jpg',  note: "Mentally already in December. Physically still catching up from September." },
-  { name: 'December',  file: 'december.jpg',  note: "Made it to the finish line! Also, happy 30th to my favorite human. 🎉" }
-];
+    const MONTHS = [
+      { name: 'January',   file: 'jan.jpg',       note: "Official start of 'this year we'll be super organized.' Status: still looking for the charger." },
+      { name: 'February',  file: 'feb.jpg',       note: "Still pretending we remember what happened in the first two weeks of the year." },
+      { name: 'March',     file: 'march.jpg',     note: "Survived another month of 'let's just stay in' vs. 'okay, fine, let's go out.'" },
+      { name: 'April',     file: 'april.jpg',     note: "Peak confidence that we can plan things ahead of time. Spoiler: we winged it." },
+      { name: 'May',       file: 'may.jpg',       note: "Somehow made it nearly halfway through 2026 without losing our minds." },
+      { name: 'June',      file: 'june.jpg',      note: "Mid-year review: 10/10 vibes, 2/10 decision-making on what to eat." },
+      { name: 'July',      file: 'july.jpg',      note: "Weather said stay inside. We debated it for 45 minutes and still went out." },
+      { name: 'August',    file: 'august.jpg',    note: "Another month of saying 'we need to take more photos' and taking 47 blurry ones." },
+      { name: 'September', file: 'september.jpg', note: "Officially entering the 'how is it almost October already?' phase of the year." },
+      { name: 'October',   file: 'october.jpg',   note: "Good times, questionable sleep schedules, and zero regrets." },
+      { name: 'November',  file: 'november.jpg',  note: "Mentally already in December. Physically still catching up from September." },
+      { name: 'December',  file: 'december.jpg',  note: "Made it to the finish line! Also, happy 30th to my favorite human. 🎉" }
+    ];
 
-const bookCover = document.getElementById('book-cover');
-const bookSpread = document.getElementById('book-spread');
-const bookViewport = document.getElementById('book-viewport');
-const spreadStamp = document.getElementById('spread-stamp');
-const spreadMonthTitle = document.getElementById('spread-month-title');
-const spreadHumour = document.getElementById('spread-humour');
-const spreadCounter = document.getElementById('spread-counter');
-const spreadImg = document.getElementById('spread-img');
-const spreadFallback = document.getElementById('spread-fallback');
-const fbMonthText = document.getElementById('fb-month-text');
-const fbFileText = document.getElementById('fb-file-text');
-const spreadCaption = document.getElementById('spread-caption');
-const bookPrevBtn = document.getElementById('book-prev-btn');
-const bookNextBtn = document.getElementById('book-next-btn');
-const flipbookStatus = document.getElementById('flipbook-status');
-const toPuzzleBtn = document.getElementById('to-puzzle-btn');
+    const bookCover = document.getElementById('book-cover');
+    const bookSpread = document.getElementById('book-spread');
+    const bookViewport = document.getElementById('book-viewport');
+    const spreadStamp = document.getElementById('spread-stamp');
+    const spreadMonthTitle = document.getElementById('spread-month-title');
+    const spreadHumour = document.getElementById('spread-humour');
+    const spreadCounter = document.getElementById('spread-counter');
+    const spreadImg = document.getElementById('spread-img');
+    const spreadFallback = document.getElementById('spread-fallback');
+    const fbMonthText = document.getElementById('fb-month-text');
+    const fbFileText = document.getElementById('fb-file-text');
+    const spreadCaption = document.getElementById('spread-caption');
+    const bookPrevBtn = document.getElementById('book-prev-btn');
+    const bookNextBtn = document.getElementById('book-next-btn');
+    const flipbookStatus = document.getElementById('flipbook-status');
+    const toPuzzleBtn = document.getElementById('to-puzzle-btn');
 
-let bookPageIdx = -1;
-let renderToken = 0;
-const visitedMonths = new Set();
+    let bookPageIdx = -1;
+    let isTurning = false;
+    let renderToken = 0;
+    const visitedMonths = new Set();
 
-function monthUrl(file) {
-  return `${file}?v=${encodeURIComponent(ASSET_VERSION)}`;
-}
+    function monthUrl(file) {
+      return `${file}?v=${encodeURIComponent(ASSET_VERSION)}`;
+    }
 
-// Preload exact repo URLs in the background
-MONTHS.forEach((m) => {
-  const img = new Image();
-  img.src = monthUrl(m.file);
-});
+    const preloadedImages = MONTHS.map((m) => {
+      const img = new Image();
+      img.src = monthUrl(m.file);
+      return img;
+    });
 
-function loadSpreadPhoto(idx, token) {
-  const m = MONTHS[idx];
-  const url = monthUrl(m.file);
-  fbMonthText.textContent = m.name;
-  fbFileText.textContent = m.file;
+    function paintSpreadContent(idx) {
+      const m = MONTHS[idx];
+      const token = ++renderToken;
+      const url = monthUrl(m.file);
+      const numStr = String(idx + 1).padStart(2, '0');
 
-  const probe = new Image();
-  probe.onload = () => {
-    if (token !== renderToken || bookPageIdx !== idx) return;
-    spreadImg.alt = m.name;
-    spreadImg.src = url;
-    spreadImg.style.display = 'block';
-    spreadFallback.style.display = 'none';
-  };
-  probe.onerror = () => {
-    if (token !== renderToken || bookPageIdx !== idx) return;
-    spreadImg.style.display = 'none';
-    spreadFallback.style.display = 'flex';
-  };
-  probe.src = url;
-}
+      visitedMonths.add(idx);
+      spreadStamp.textContent = `${numStr} · 2026`;
+      spreadMonthTitle.textContent = m.name;
+      spreadHumour.textContent = m.note;
+      spreadCounter.textContent = `${numStr} / 12`;
+      spreadCaption.textContent = m.name;
+      fbMonthText.textContent = m.name;
+      fbFileText.textContent = m.file;
 
-function renderFlipbook(direction = '') {
-  const token = ++renderToken;
+      const cached = preloadedImages[idx];
+      if (cached && cached.complete && cached.naturalWidth > 0) {
+        spreadImg.alt = m.name;
+        spreadImg.src = url;
+        spreadImg.style.display = 'block';
+        spreadFallback.style.display = 'none';
+      } else {
+        spreadImg.style.display = 'none';
+        spreadFallback.style.display = 'flex';
+        const probe = new Image();
+        probe.onload = () => {
+          if (token !== renderToken || bookPageIdx !== idx) return;
+          spreadImg.alt = m.name;
+          spreadImg.src = url;
+          spreadImg.style.display = 'block';
+          spreadFallback.style.display = 'none';
+        };
+        probe.onerror = () => {
+          if (token !== renderToken || bookPageIdx !== idx) return;
+          spreadImg.style.display = 'none';
+          spreadFallback.style.display = 'flex';
+        };
+        probe.src = url;
+      }
 
-  if (bookPageIdx === -1) {
-    bookCover.style.display = 'flex';
-    bookSpread.classList.remove('open', 'flip-next', 'flip-prev');
-    flipbookStatus.textContent = 'Cover';
-    bookPrevBtn.disabled = true;
-    bookNextBtn.disabled = false;
-    return;
-  }
+      flipbookStatus.textContent = `${m.name} · ${numStr}/12`;
+      bookPrevBtn.disabled = false;
+      bookNextBtn.disabled = idx >= 11;
 
-  bookCover.style.display = 'none';
-  bookSpread.classList.add('open');
-  if (direction) {
-    bookSpread.classList.remove('flip-next', 'flip-prev');
-    void bookSpread.offsetWidth;
-    bookSpread.classList.add(direction === 'next' ? 'flip-next' : 'flip-prev');
-  }
+      if (visitedMonths.size === 12 || idx === 11) {
+        toPuzzleBtn.classList.add('unlocked');
+      }
+    }
 
-  const m = MONTHS[bookPageIdx];
-  visitedMonths.add(bookPageIdx);
-  const numStr = String(bookPageIdx + 1).padStart(2, '0');
+    function createLeaf(direction) {
+      const leaf = document.createElement('div');
+      leaf.className = `page-turn-leaf ${direction}`;
 
-  spreadStamp.textContent = `${numStr} · 2026`;
-  spreadMonthTitle.textContent = m.name;
-  spreadHumour.textContent = m.note;
-  spreadCounter.textContent = `${numStr} / 12`;
-  spreadCaption.textContent = m.name;
+      const front = document.createElement('div');
+      front.className = 'leaf-face front';
 
-  // Hide stale photo until the current month's probe finishes
-  spreadImg.style.display = 'none';
-  spreadFallback.style.display = 'flex';
-  loadSpreadPhoto(bookPageIdx, token);
+      const back = document.createElement('div');
+      back.className = 'leaf-face back';
 
-  flipbookStatus.textContent = `${m.name} · ${numStr}/12`;
-  bookPrevBtn.disabled = false;
-  bookNextBtn.disabled = bookPageIdx >= 11;
+      const crease = document.createElement('div');
+      crease.className = 'leaf-crease';
 
-  if (visitedMonths.size === 12 || bookPageIdx === 11) {
-    toPuzzleBtn.classList.add('unlocked');
-  }
-}
+      leaf.append(front, back, crease);
+      return leaf;
+    }
 
-function openBookNext() {
-  if (bookPageIdx < 11) {
-    bookPageIdx++;
-    renderFlipbook('next');
-  }
-}
+    function turnToPage(nextIdx, direction) {
+      if (isTurning) return;
 
-function openBookPrev() {
-  if (bookPageIdx > -1) {
-    bookPageIdx--;
-    renderFlipbook('prev');
-  }
-}
+      if (nextIdx === -1) {
+        isTurning = true;
+        bookSpread.classList.remove('open');
+        bookCover.style.display = 'flex';
+        requestAnimationFrame(() => {
+          bookCover.classList.remove('opening');
+        });
+        setTimeout(() => {
+          bookPageIdx = -1;
+          flipbookStatus.textContent = 'Cover';
+          bookPrevBtn.disabled = true;
+          bookNextBtn.disabled = false;
+          isTurning = false;
+        }, 680);
+        return;
+      }
 
-bookCover.addEventListener('click', openBookNext);
-bookCover.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' || e.key === ' ') {
-    e.preventDefault();
-    openBookNext();
-  }
-});
-bookNextBtn.addEventListener('click', openBookNext);
-bookPrevBtn.addEventListener('click', openBookPrev);
+      if (bookPageIdx === -1 && nextIdx === 0) {
+        isTurning = true;
+        bookCover.classList.add('opening');
+        setTimeout(() => {
+          bookPageIdx = 0;
+          bookCover.style.display = 'none';
+          bookSpread.classList.add('open');
+          paintSpreadContent(0);
+          isTurning = false;
+        }, 560);
+        return;
+      }
 
-let fbTouchStartX = 0;
-bookViewport.addEventListener('touchstart', (e) => {
-  fbTouchStartX = e.touches[0].clientX;
-}, { passive: true });
+      isTurning = true;
+      const leaf = createLeaf(direction);
+      bookSpread.appendChild(leaf);
 
-bookViewport.addEventListener('touchend', (e) => {
-  const dx = e.changedTouches[0].clientX - fbTouchStartX;
-  if (Math.abs(dx) > 40) {
-    if (dx < 0) openBookNext();
-    else openBookPrev();
-  }
-}, { passive: true });
+      setTimeout(() => {
+        bookPageIdx = nextIdx;
+        paintSpreadContent(nextIdx);
+      }, 310);
 
-document.getElementById('moments-back-cake').addEventListener('click', () => {
-  showScene(sceneCake);
-  resizeCake();
-});
+      setTimeout(() => {
+        leaf.remove();
+        isTurning = false;
+      }, 670);
+    }
 
-toPuzzleBtn.addEventListener('click', () => {
-  showScene(scenePuzzle);
-});
+    function renderFlipbook() {
+      if (bookPageIdx === -1) {
+        bookCover.classList.remove('opening');
+        bookCover.style.display = 'flex';
+        bookSpread.classList.remove('open');
+        flipbookStatus.textContent = 'Cover';
+        bookPrevBtn.disabled = true;
+        bookNextBtn.disabled = false;
+        return;
+      }
+      bookCover.style.display = 'none';
+      bookSpread.classList.add('open');
+      paintSpreadContent(bookPageIdx);
+    }
 
+    function openBookNext() {
+      if (!isTurning && bookPageIdx < 11) {
+        turnToPage(bookPageIdx + 1, 'next');
+      }
+    }
+
+    function openBookPrev() {
+      if (!isTurning && bookPageIdx > -1) {
+        turnToPage(bookPageIdx - 1, 'prev');
+      }
+    }
+
+    bookCover.addEventListener('click', openBookNext);
+    bookCover.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openBookNext();
+      }
+    });
+    bookNextBtn.addEventListener('click', openBookNext);
+    bookPrevBtn.addEventListener('click', openBookPrev);
+
+    let fbTouchStartX = 0;
+    bookViewport.addEventListener('touchstart', (e) => {
+      fbTouchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    bookViewport.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - fbTouchStartX;
+      if (Math.abs(dx) > 40) {
+        if (dx < 0) openBookNext();
+        else openBookPrev();
+      }
+    }, { passive: true });
+
+    document.getElementById('moments-back-cake').addEventListener('click', () => {
+      showScene(sceneCake);
+      resizeCake();
+    });
+
+    toPuzzleBtn.addEventListener('click', () => {
+      showScene(scenePuzzle);
+    });
 
     // 7. Scene 4: 3x3 Sliding Puzzle (puzzel.png)
     const puzzleBoard = document.getElementById('puzzle-board');
@@ -2162,4 +2287,3 @@ toPuzzleBtn.addEventListener('click', () => {
   </script>
 </body>
 </html>
-```[cite: 15]
