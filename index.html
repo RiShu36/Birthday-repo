@@ -948,7 +948,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Scene 4: Sliding Puzzle */
+    /* Scene 4: Swap-Any-Tile Puzzle */
     #scene-puzzle {
       padding-top: max(30px, env(safe-area-inset-top));
       padding-bottom: max(22px, env(safe-area-inset-bottom));
@@ -978,14 +978,14 @@
       background-size: 300% 300%;
       background-repeat: no-repeat;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
     .puzzle-tile:active { transform: scale(0.96); }
-    .puzzle-tile.empty {
-      background: rgba(255, 248, 236, 0.04);
-      border-style: dashed;
-      border-color: rgba(245, 210, 122, 0.2);
-      cursor: default;
+    .puzzle-tile.selected {
+      transform: scale(0.95);
+      border: 2.5px solid #fce29f;
+      box-shadow: 0 0 18px rgba(245, 210, 122, 0.85), inset 0 0 0 1.5px rgba(255, 255, 255, 0.45);
+      z-index: 2;
     }
 
     .puzzle-status {
@@ -1348,11 +1348,11 @@
     </div>
   </section>
 
-  <!-- SCENE 4: SLIDING PUZZLE -->
+  <!-- SCENE 4: SWAP-ANY-TILE PUZZLE -->
   <section class="scene" id="scene-puzzle">
     <div class="eyebrow">One Last Little Challenge</div>
     <h2 class="title-gold" style="font-size: clamp(28px, 7vw, 38px);">Put Us Together</h2>
-    <p class="subtitle">Tap a tile next to the empty space to slide it.</p>
+    <p class="subtitle">Tap any two boxes to swap them into place.</p>
 
     <div class="puzzle-board" id="puzzle-board"></div>
     <div class="puzzle-status" id="puzzle-status"></div>
@@ -2504,11 +2504,13 @@
       showScene(scenePuzzle);
     });
 
-    // 7. Scene 4: 3x3 Sliding Puzzle (puzzel.png)
+    // 7. Scene 4: 3x3 Swap-Any-Tile Puzzle (puzzel.png)
     const puzzleBoard = document.getElementById('puzzle-board');
     const puzzleStatus = document.getElementById('puzzle-status');
     const toLetterBtn = document.getElementById('to-letter-btn');
     let tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    let selectedTileIdx = null;
+    let swapCount = 0;
 
     function isSolved() {
       return tiles.every((val, idx) => val === idx);
@@ -2519,48 +2521,55 @@
       tiles.forEach((val, idx) => {
         const tile = document.createElement('button');
         tile.type = 'button';
-        tile.className = 'puzzle-tile' + (val === 8 ? ' empty' : '');
-        if (val !== 8) {
-          const col = val % 3;
-          const row = Math.floor(val / 3);
-          tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
-          tile.addEventListener('click', () => moveTile(idx));
-        }
+        tile.className = 'puzzle-tile' + (idx === selectedTileIdx ? ' selected' : '');
+        const col = val % 3;
+        const row = Math.floor(val / 3);
+        tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+        tile.setAttribute('aria-label', `Puzzle piece ${val + 1} at position ${idx + 1}`);
+        tile.addEventListener('click', () => handleTileSelect(idx));
         puzzleBoard.appendChild(tile);
       });
     }
 
-    function moveTile(idx) {
-      const emptyIdx = tiles.indexOf(8);
-      const r1 = Math.floor(idx / 3), c1 = idx % 3;
-      const r2 = Math.floor(emptyIdx / 3), c2 = emptyIdx % 3;
-      if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) return;
-      [tiles[idx], tiles[emptyIdx]] = [tiles[emptyIdx], tiles[idx]];
+    function handleTileSelect(idx) {
+      if (selectedTileIdx === null) {
+        selectedTileIdx = idx;
+        puzzleStatus.textContent = 'Tap another box to swap';
+        renderPuzzle();
+        return;
+      }
+
+      if (selectedTileIdx === idx) {
+        selectedTileIdx = null;
+        puzzleStatus.textContent = '';
+        renderPuzzle();
+        return;
+      }
+
+      [tiles[selectedTileIdx], tiles[idx]] = [tiles[idx], tiles[selectedTileIdx]];
+      selectedTileIdx = null;
+      swapCount++;
       renderPuzzle();
+
       if (isSolved()) {
-        puzzleStatus.textContent = 'You solved it! ✨';
+        puzzleStatus.textContent = `You solved it in ${swapCount} swaps! ✨`;
         toLetterBtn.style.display = 'inline-block';
+      } else {
+        puzzleStatus.textContent = `Swaps: ${swapCount}`;
       }
     }
 
     function shufflePuzzle() {
       tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-      let emptyIdx = 8;
-      let prevIdx = -1;
-      for (let i = 0; i < 40; i++) {
-        const r = Math.floor(emptyIdx / 3), c = emptyIdx % 3;
-        const neighbors = [];
-        if (r > 0) neighbors.push(emptyIdx - 3);
-        if (r < 2) neighbors.push(emptyIdx + 3);
-        if (c > 0) neighbors.push(emptyIdx - 1);
-        if (c < 2) neighbors.push(emptyIdx + 1);
-        const filtered = neighbors.filter(n => n !== prevIdx);
-        const pick = filtered[Math.floor(Math.random() * filtered.length)];
-        [tiles[emptyIdx], tiles[pick]] = [tiles[pick], tiles[emptyIdx]];
-        prevIdx = emptyIdx;
-        emptyIdx = pick;
+      for (let i = tiles.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
       }
-      if (isSolved()) shufflePuzzle();
+      if (isSolved()) {
+        [tiles[0], tiles[1]] = [tiles[1], tiles[0]];
+      }
+      selectedTileIdx = null;
+      swapCount = 0;
       puzzleStatus.textContent = '';
       toLetterBtn.style.display = 'none';
       renderPuzzle();
@@ -2569,6 +2578,7 @@
     document.getElementById('puzzle-shuffle-btn').addEventListener('click', shufflePuzzle);
     document.getElementById('puzzle-skip-btn').addEventListener('click', () => {
       tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      selectedTileIdx = null;
       renderPuzzle();
       puzzleStatus.textContent = 'Letter unlocked ✨';
       toLetterBtn.style.display = 'inline-block';
