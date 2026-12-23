@@ -996,115 +996,108 @@
       letter-spacing: 0.06em;
     }
 
-    /* Scene 5: Final Animated Handwritten Letter & Paris Sketch */
+    /* Scene 5: White Card Handwritten Letter & Eiffel Watermark */
     #scene-letter {
       padding: max(18px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
       justify-content: center;
     }
 
-    .letter-parchment {
+    .letter-card-white {
       position: relative;
       width: min(92vw, 410px);
-      height: min(74vh, 590px);
-      background:
-        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.72), transparent 60%),
-        linear-gradient(160deg, #fffdf8 0%, #f7ebd4 55%, #eddcb9 100%);
-      border: 1.5px solid rgba(201, 151, 59, 0.65);
-      border-radius: 18px;
-      padding: 20px 20px 16px;
-      color: #2b1d2e;
-      box-shadow:
-        0 24px 58px rgba(0, 0, 0, 0.56),
-        0 0 34px rgba(245, 210, 122, 0.18),
-        inset 0 0 36px rgba(180, 134, 65, 0.16);
+      height: min(68vh, 560px);
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 26px 24px 28px;
+      color: #242126;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
       overflow-y: auto;
       scrollbar-width: none;
     }
-    .letter-parchment::-webkit-scrollbar { display: none; }
+    .letter-card-white::-webkit-scrollbar { display: none; }
 
-    .letter-sketch-wrap {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      margin-bottom: 4px;
-    }
-
-    #paris-svg {
-      width: 100%;
-      max-width: 340px;
-      height: 112px;
-      overflow: visible;
-    }
-
-    .sketch-path {
-      fill: none;
-      stroke: #4b2d26;
-      stroke-width: 1.45;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      opacity: 0.92;
-    }
-    .sketch-path.soft {
-      stroke: #7a5244;
-      stroke-width: 1.1;
-      opacity: 0.72;
+    .eiffel-watermark {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      width: 78%;
+      max-width: 280px;
+      height: auto;
+      opacity: 0.24;
+      pointer-events: none;
+      z-index: 1;
     }
 
     .letter-hand {
+      position: relative;
+      z-index: 2;
       font-family: 'Caveat', cursive;
-      font-size: clamp(20px, 5vw, 23px);
+      font-size: clamp(22px, 5.4vw, 25px);
       line-height: 1.42;
-      color: #2f1c24;
-      padding-bottom: 24px;
+      color: #262328;
+      padding-bottom: 18px;
     }
 
     .letter-hand .l-salutation {
-      font-size: clamp(26px, 6.4vw, 30px);
+      font-size: clamp(28px, 6.8vw, 32px);
       font-weight: 700;
-      color: #8f1d32;
-      margin-bottom: 8px;
+      color: #1f1c22;
+      margin-bottom: 2px;
+    }
+
+    .letter-hand .l-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: #7c7782;
+      margin-bottom: 16px;
     }
 
     .letter-hand p {
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
     .letter-hand .l-sign {
       text-align: right;
       font-size: clamp(25px, 6vw, 29px);
-      font-weight: 700;
-      color: #9e2a38;
-      margin-top: 10px;
+      font-weight: 600;
+      color: #4a454f;
+      margin-top: 14px;
       margin-bottom: 0;
     }
 
     .ink-char {
       opacity: 0;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.35s ease, color 0.5s ease;
     }
     .ink-char.shown {
       opacity: 1;
     }
+    .ink-char.soft-ink {
+      color: #8b8691;
+    }
 
-    /* Inkwell Bottle & Floating Quill */
+    /* Inkwell Bottle (bottom-left inside card area) */
     #ink-bottle {
       position: fixed;
-      right: 18px;
-      bottom: 58px;
-      width: 40px;
-      height: 44px;
+      left: 22px;
+      bottom: 84px;
+      width: 34px;
+      height: 38px;
       z-index: 32;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
-      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45));
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.28));
     }
     #scene-letter.active #ink-bottle {
       opacity: 1;
       visibility: visible;
     }
 
+    /* Floating Quill Pen */
     #quill-pen {
       position: fixed;
       left: 0;
@@ -1118,31 +1111,41 @@
       transform: translate(-120px, -120px);
       transform-origin: 6px 58px;
       will-change: transform, opacity;
-      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.38));
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.32));
     }
     #scene-letter.active #quill-pen.visible {
       opacity: 1;
       visibility: visible;
     }
 
+    /* Pill Action Buttons */
     .letter-actions {
       display: flex;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px 12px;
       align-items: center;
       justify-content: center;
-      margin-top: 12px;
+      margin-top: 16px;
       z-index: 20;
     }
-    .letter-actions .small-btn {
-      background: none;
-      border: none;
-      color: rgba(255, 248, 236, 0.62);
+    .letter-pill-btn {
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 210, 122, 0.42);
+      background: rgba(20, 15, 45, 0.55);
+      backdrop-filter: blur(6px);
+      color: rgba(255, 248, 236, 0.85);
       font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.1em;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
       cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, color 0.2s ease;
     }
-    .letter-actions .small-btn:hover { color: var(--gold); }
+    .letter-pill-btn:active { transform: scale(0.96); }
+    .letter-pill-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
   </style>
 </head>
 <body>
@@ -1326,68 +1329,57 @@
     </div>
   </section>
 
-  <!-- SCENE 5: ANIMATED HANDWRITTEN LETTER & PARIS SKETCH -->
+  <!-- SCENE 5: ANIMATED HANDWRITTEN LETTER -->
   <section class="scene" id="scene-letter">
     <div class="eyebrow">✦ For You · Dec 27 ✦</div>
-    <h2 class="title-gold" style="font-size: clamp(26px, 6.8vw, 34px); margin-bottom: 10px;">My Letter to You</h2>
+    <h2 class="title-gold" style="font-size: clamp(28px, 7vw, 38px); margin-bottom: 14px;">My Letter to You</h2>
 
-    <div class="letter-parchment" id="letter-parchment">
-      <!-- Eiffel Tower & Haussmann Skyline Sketch -->
-      <div class="letter-sketch-wrap">
-        <svg id="paris-svg" viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg" aria-label="Paris skyline sketch">
-          <!-- Distant Haussmann Rooftops (left) -->
-          <path class="sketch-path soft" d="M 10 112 L 10 74 L 30 74 L 30 62 L 62 62 L 62 72 L 88 72 L 88 58 L 118 58 L 118 112" />
-          <path class="sketch-path soft" d="M 18 82 L 24 82 M 18 92 L 24 92 M 38 72 L 44 72 M 50 72 L 56 72 M 38 84 L 44 84 M 50 84 L 56 84 M 96 68 L 102 68 M 106 68 L 112 68" />
-          <!-- Distant Haussmann Rooftops (right) -->
-          <path class="sketch-path soft" d="M 242 112 L 242 64 L 274 64 L 274 74 L 302 74 L 302 58 L 336 58 L 336 74 L 350 74 L 350 112" />
-          <path class="sketch-path soft" d="M 250 76 L 256 76 M 262 76 L 268 76 M 310 70 L 316 70 M 322 70 L 328 70 M 310 82 L 316 82 M 322 82 L 328 82" />
-          <!-- Ground Line -->
-          <path class="sketch-path" d="M 6 112 Q 180 109 354 112" />
-          <!-- Eiffel Tower Outer Frame -->
-          <path class="sketch-path" d="M 180 6 L 178 18 L 175 40 Q 170 72 146 112" />
-          <path class="sketch-path" d="M 180 6 L 182 18 L 185 40 Q 190 72 214 112" />
-          <!-- Base Arch -->
-          <path class="sketch-path" d="M 162 112 Q 180 82 198 112" />
-          <!-- Platforms -->
-          <path class="sketch-path" d="M 157 82 L 203 82 M 166 56 L 194 56 M 174 30 L 186 30" />
-          <!-- Cross Bracing -->
-          <path class="sketch-path soft" d="M 160 82 L 176 56 L 198 82 M 200 82 L 184 56 L 162 82 M 168 56 L 180 30 L 192 56 M 176 30 L 180 18 L 184 30" />
-        </svg>
-      </div>
-
+    <div class="letter-card-white" id="letter-parchment">
       <div class="letter-hand" id="letter-hand">
-        <p class="l-salutation" data-ink>Happy 30th Birthday, my love,</p>
-        <p data-ink>Welcome to the 30s club — where the dreams get bigger, the naps get more sacred, and our adventures officially go international.</p>
-        <p data-ink>One day very soon we’re going to stand right under that Eiffel Tower, laughing at how we survived every chaotic detour, our first car, and all those scooty rides that somehow got us here.</p>
-        <p data-ink>Thank you for being my favorite person to do literally nothing — and literally everything — with.</p>
-        <p data-ink>Here’s to 30 wonderful years of you, and a lifetime more together.</p>
-        <p class="l-sign" data-ink>Always yours, ♥</p>
+        <p class="l-salutation" data-ink>My favorite human,</p>
+        <div class="l-date">Dec 27, 2026</div>
+        <p data-ink>Happy 30th birthday. First of all, congratulations on surviving another year of my terrible jokes, my "five more minutes" promises, our nightly food-decision debates, and at least 47 blurry photos I swore were "totally candid and aesthetic."</p>
+        <p data-ink>People love to act like turning thirty is some serious milestone, when really it just means you now get to be wonderfully wise, slightly more selective about staying up past eleven, and somehow even more impossible to beat in an argument. I hope you never lose that spark — the quiet, ordinary magic you bring into every single day — the way you turn a regular evening into home, your endless patience, and the gentle way you love me even when I am being impossible.</p>
+        <p data-ink>Looking back at every memory we have built — and forward to every new road, new apartment, and new adventure waiting for us — I honestly cannot imagine walking through this next decade beside anyone else.</p>
+        <p data-ink>Here is to calm mornings, louder laughs, better photos (no promises), and every single dream your heart has been quietly wishing for.</p>
+        <p class="l-sign" data-ink>Always yours, Prince ♥</p>
       </div>
+
+      <!-- Subtle Eiffel Tower Watermark behind the lower half -->
+      <svg class="eiffel-watermark" viewBox="0 0 220 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="none" stroke="#6c6874" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 110 8 L 107 40 L 102 108 Q 92 200 32 328" />
+          <path d="M 110 8 L 113 40 L 118 108 Q 128 200 188 328" />
+          <path d="M 70 328 Q 110 232 150 328" />
+          <path d="M 52 246 L 168 246 M 74 176 L 146 176 M 95 102 L 125 102" />
+          <path d="M 60 246 L 110 176 L 160 246 M 160 246 L 110 212 L 60 246" stroke-width="1.2"/>
+          <path d="M 78 176 L 110 102 L 142 176 M 142 176 L 110 140 L 78 176" stroke-width="1.2"/>
+          <path d="M 20 328 L 200 328" stroke-width="1.8"/>
+        </g>
+      </svg>
     </div>
 
-    <!-- Inkwell Bottle (fixed corner) -->
+    <!-- Inkwell Bottle -->
     <svg id="ink-bottle" viewBox="0 0 48 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="17" y="4" width="14" height="6" rx="2" fill="#d8b460" stroke="#7a541a" stroke-width="1.2"/>
-      <path d="M 18 10 L 30 10 L 31 18 L 40 28 C 43 32 42 46 34 48 L 14 48 C 6 46 5 32 8 28 L 17 18 Z" fill="rgba(26,18,42,0.88)" stroke="#f5d27a" stroke-width="1.4"/>
-      <path d="M 10 34 Q 24 30 38 34 L 36 44 C 35 46 13 46 12 44 Z" fill="#1b1433"/>
-      <ellipse cx="17" cy="30" rx="3" ry="6" transform="rotate(-18 17 30)" fill="rgba(255,255,255,0.22)"/>
+      <rect x="17" y="4" width="14" height="6" rx="2" fill="#8b8894" stroke="#3c3942" stroke-width="1.2"/>
+      <path d="M 18 10 L 30 10 L 31 18 L 40 28 C 43 32 42 46 34 48 L 14 48 C 6 46 5 32 8 28 L 17 18 Z" fill="rgba(255,255,255,0.92)" stroke="#5b5763" stroke-width="1.5"/>
+      <path d="M 10 34 Q 24 30 38 34 L 36 44 C 35 46 13 46 12 44 Z" fill="#2e2b36"/>
+      <ellipse cx="17" cy="30" rx="2.5" ry="5.5" transform="rotate(-18 17 30)" fill="rgba(255,255,255,0.55)"/>
     </svg>
 
-    <!-- Floating Quill Pen (64x64) -->
+    <!-- Floating Quill Pen -->
     <svg id="quill-pen" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M 6 58 L 16 42 L 22 48 Z" fill="#e9c878" stroke="#6c4d19" stroke-width="1.1"/>
-      <path d="M 6 58 L 19 45" stroke="#2f1c24" stroke-width="1.1"/>
-      <path d="M 18 46 C 24 28, 38 12, 58 6 C 54 24, 42 38, 22 46 Z" fill="#fff6e6" stroke="#c9973b" stroke-width="1.2"/>
-      <path d="M 19 45 C 31 32, 43 19, 57 7" stroke="#c9973b" stroke-width="1.2" fill="none"/>
-      <path d="M 32 24 L 38 22 M 39 17 L 45 15 M 27 33 L 34 31" stroke="#d9b26a" stroke-width="0.9"/>
+      <path d="M 6 58 L 16 42 L 22 48 Z" fill="#e6e2dc" stroke="#423d46" stroke-width="1.1"/>
+      <path d="M 6 58 L 19 45" stroke="#1f1c22" stroke-width="1.2"/>
+      <path d="M 18 46 C 24 28, 38 12, 58 6 C 54 24, 42 38, 22 46 Z" fill="#faf7f2" stroke="#57515c" stroke-width="1.2"/>
+      <path d="M 19 45 C 31 32, 43 19, 57 7" stroke="#57515c" stroke-width="1.1" fill="none"/>
+      <path d="M 32 24 L 38 22 M 39 17 L 45 15 M 27 33 L 34 31" stroke="#8e8794" stroke-width="0.9"/>
     </svg>
 
     <div class="letter-actions">
-      <button class="small-btn" id="letter-replay-btn" type="button">replay ink</button>
-      <span style="color: rgba(255,248,236,0.28);">·</span>
-      <button class="small-btn" id="letter-back-puzzle" type="button">back to puzzle</button>
-      <span style="color: rgba(255,248,236,0.28);">·</span>
-      <button class="small-btn" id="letter-back-moments" type="button">back to moments</button>
+      <button class="letter-pill-btn" id="letter-replay-btn" type="button">replay reveal</button>
+      <button class="letter-pill-btn" id="letter-back-puzzle" type="button">back to puzzle</button>
+      <button class="letter-pill-btn" id="letter-back-moments" type="button">back to moments</button>
     </div>
   </section>
 
@@ -2136,6 +2128,471 @@
       cakeModal.classList.remove('visible');
       showScene(sceneMoments);
       renderFlipbook();
+    });
+    btnBackEnv.addEventListener('click', () => {
+      resetVideoScene();
+      showScene(sceneEnvelope);
+    });
+
+    window.addEventListener('resize', resizeCake);
+    resizeCake();
+    requestAnimationFrame(drawCakeScene);
+
+    // 6. Scene 3: Responsive 2-Page Scrapbook Flipbook (Smooth Cover Hinge + Synced Cross-Fade)
+    const ASSET_VERSION = 'sync-flip-2';
+
+    const MONTHS = [
+      { name: 'January',   file: 'jan.jpg',       note: "Official start of 'this year we'll be super organized.' Status: still looking for the charger." },
+      { name: 'February',  file: 'feb.jpg',       note: "Still pretending we remember what happened in the first two weeks of the year." },
+      { name: 'March',     file: 'march.jpg',     note: "Survived another month of 'let's just stay in' vs. 'okay, fine, let's go out.'" },
+      { name: 'April',     file: 'april.jpg',     note: "Peak confidence that we can plan things ahead of time. Spoiler: we winged it." },
+      { name: 'May',       file: 'may.jpg',       note: "Somehow made it nearly halfway through 2026 without losing our minds." },
+      { name: 'June',      file: 'june.jpg',      note: "Mid-year review: 10/10 vibes, 2/10 decision-making on what to eat." },
+      { name: 'July',      file: 'july.jpg',      note: "Weather said stay inside. We debated it for 45 minutes and still went out." },
+      { name: 'August',    file: 'august.jpg',    note: "Another month of saying 'we need to take more photos' and taking 47 blurry ones." },
+      { name: 'September', file: 'september.jpg', note: "Officially entering the 'how is it almost October already?' phase of the year." },
+      { name: 'October',   file: 'october.jpg',   note: "Good times, questionable sleep schedules, and zero regrets." },
+      { name: 'November',  file: 'november.jpg',  note: "Mentally already in December. Physically still catching up from September." },
+      { name: 'December',  file: 'december.jpg',  note: "Made it to the finish line! Also, happy 30th to my favorite human. 🎉" }
+    ];
+
+    const bookCover = document.getElementById('book-cover');
+    const bookSpread = document.getElementById('book-spread');
+    const bookViewport = document.getElementById('book-viewport');
+    const spreadStamp = document.getElementById('spread-stamp');
+    const spreadMonthTitle = document.getElementById('spread-month-title');
+    const spreadHumour = document.getElementById('spread-humour');
+    const spreadCounter = document.getElementById('spread-counter');
+    const spreadImg = document.getElementById('spread-img');
+    const spreadFallback = document.getElementById('spread-fallback');
+    const fbMonthText = document.getElementById('fb-month-text');
+    const fbFileText = document.getElementById('fb-file-text');
+    const spreadCaption = document.getElementById('spread-caption');
+    const bookPrevBtn = document.getElementById('book-prev-btn');
+    const bookNextBtn = document.getElementById('book-next-btn');
+    const flipbookStatus = document.getElementById('flipbook-status');
+    const toPuzzleBtn = document.getElementById('to-puzzle-btn');
+
+    let bookPageIdx = -1;
+    let isTurning = false;
+    let renderToken = 0;
+    let turnId = 0;
+    let turnTimers = [];
+    const visitedMonths = new Set();
+
+    function clearTurnTimers() {
+      turnTimers.forEach(id => clearTimeout(id));
+      turnTimers = [];
+    }
+
+    function monthUrl(file) {
+      return `${file}?v=${encodeURIComponent(ASSET_VERSION)}`;
+    }
+
+    const preloadedImages = MONTHS.map((m) => {
+      const img = new Image();
+      img.src = monthUrl(m.file);
+      return img;
+    });
+
+    function paintSpreadContent(idx) {
+      const m = MONTHS[idx];
+      const token = ++renderToken;
+      const url = monthUrl(m.file);
+      const numStr = String(idx + 1).padStart(2, '0');
+
+      visitedMonths.add(idx);
+      spreadStamp.textContent = `${numStr} · 2026`;
+      spreadMonthTitle.textContent = m.name;
+      spreadHumour.textContent = m.note;
+      spreadCounter.textContent = `${numStr} / 12`;
+      spreadCaption.textContent = m.name;
+      fbMonthText.textContent = m.name;
+      fbFileText.textContent = m.file;
+
+      const cached = preloadedImages[idx];
+      if (cached && cached.complete && cached.naturalWidth > 0) {
+        spreadImg.alt = m.name;
+        spreadImg.src = url;
+        spreadImg.style.display = 'block';
+        spreadFallback.style.display = 'none';
+      } else {
+        spreadImg.style.display = 'none';
+        spreadFallback.style.display = 'flex';
+        const probe = new Image();
+        probe.onload = () => {
+          if (token !== renderToken || bookPageIdx !== idx) return;
+          spreadImg.alt = m.name;
+          spreadImg.src = url;
+          spreadImg.style.display = 'block';
+          spreadFallback.style.display = 'none';
+        };
+        probe.onerror = () => {
+          if (token !== renderToken || bookPageIdx !== idx) return;
+          spreadImg.style.display = 'none';
+          spreadFallback.style.display = 'flex';
+        };
+        probe.src = url;
+      }
+
+      flipbookStatus.textContent = `${m.name} · ${numStr}/12`;
+      bookPrevBtn.disabled = false;
+      bookNextBtn.disabled = idx >= 11;
+
+      if (visitedMonths.size === 12 || idx === 11) {
+        toPuzzleBtn.classList.add('unlocked');
+      }
+    }
+
+    function createLeaf(direction) {
+      const leaf = document.createElement('div');
+      leaf.className = `page-turn-leaf ${direction}`;
+
+      const front = document.createElement('div');
+      front.className = 'leaf-face front';
+
+      const back = document.createElement('div');
+      back.className = 'leaf-face back';
+
+      const crease = document.createElement('div');
+      crease.className = 'leaf-crease';
+
+      leaf.append(front, back, crease);
+      return leaf;
+    }
+
+    function turnToPage(nextIdx, direction) {
+      if (isTurning) return;
+
+      if (nextIdx === -1) {
+        clearTurnTimers();
+        const id = ++turnId;
+        isTurning = true;
+        bookCover.style.display = 'flex';
+        void bookCover.offsetWidth;
+        requestAnimationFrame(() => {
+          if (id !== turnId) return;
+          bookCover.classList.remove('opening');
+        });
+        turnTimers.push(setTimeout(() => {
+          if (id !== turnId) return;
+          bookSpread.classList.remove('open', 'opening-reveal');
+          bookSpread.querySelectorAll('.spread-page').forEach(p => p.classList.remove('is-fading'));
+          bookPageIdx = -1;
+          flipbookStatus.textContent = 'Cover';
+          bookPrevBtn.disabled = true;
+          bookNextBtn.disabled = false;
+          isTurning = false;
+        }, 780));
+        return;
+      }
+
+      if (bookPageIdx === -1 && nextIdx === 0) {
+        clearTurnTimers();
+        const id = ++turnId;
+        isTurning = true;
+        bookPageIdx = 0;
+        paintSpreadContent(0);
+
+        bookSpread.classList.add('open', 'opening-reveal');
+        requestAnimationFrame(() => {
+          if (id !== turnId) return;
+          bookCover.classList.add('opening');
+        });
+
+        turnTimers.push(setTimeout(() => {
+          if (id !== turnId) return;
+          bookCover.style.display = 'none';
+          bookSpread.classList.remove('opening-reveal');
+          isTurning = false;
+        }, 800));
+        return;
+      }
+
+      clearTurnTimers();
+      const id = ++turnId;
+      isTurning = true;
+
+      const pages = Array.from(bookSpread.querySelectorAll('.spread-page'));
+      const leaf = createLeaf(direction);
+      bookSpread.appendChild(leaf);
+
+      pages.forEach(p => p.classList.add('is-fading'));
+
+      turnTimers.push(setTimeout(() => {
+        if (id !== turnId) return;
+        bookPageIdx = nextIdx;
+        paintSpreadContent(nextIdx);
+
+        void bookSpread.offsetWidth;
+        requestAnimationFrame(() => {
+          if (id !== turnId) return;
+          pages.forEach(p => p.classList.remove('is-fading'));
+        });
+      }, 165));
+
+      turnTimers.push(setTimeout(() => {
+        if (id !== turnId) return;
+        leaf.remove();
+        isTurning = false;
+      }, 570));
+    }
+
+    function renderFlipbook() {
+      if (bookPageIdx === -1) {
+        bookCover.classList.remove('opening');
+        bookCover.style.display = 'flex';
+        bookSpread.classList.remove('open', 'opening-reveal');
+        bookSpread.querySelectorAll('.spread-page').forEach(p => p.classList.remove('is-fading'));
+        flipbookStatus.textContent = 'Cover';
+        bookPrevBtn.disabled = true;
+        bookNextBtn.disabled = false;
+        return;
+      }
+      bookCover.style.display = 'none';
+      bookSpread.classList.add('open');
+      paintSpreadContent(bookPageIdx);
+    }
+
+    function openBookNext() {
+      if (!isTurning && bookPageIdx < 11) {
+        turnToPage(bookPageIdx + 1, 'next');
+      }
+    }
+
+    function openBookPrev() {
+      if (!isTurning && bookPageIdx > -1) {
+        turnToPage(bookPageIdx - 1, 'prev');
+      }
+    }
+
+    bookCover.addEventListener('click', openBookNext);
+    bookCover.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openBookNext();
+      }
+    });
+    bookNextBtn.addEventListener('click', openBookNext);
+    bookPrevBtn.addEventListener('click', openBookPrev);
+
+    let fbTouchStartX = 0;
+    bookViewport.addEventListener('touchstart', (e) => {
+      fbTouchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    bookViewport.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - fbTouchStartX;
+      if (Math.abs(dx) > 40) {
+        if (dx < 0) openBookNext();
+        else openBookPrev();
+      }
+    }, { passive: true });
+
+    document.getElementById('moments-back-cake').addEventListener('click', () => {
+      showScene(sceneCake);
+      resizeCake();
+    });
+
+    toPuzzleBtn.addEventListener('click', () => {
+      showScene(scenePuzzle);
+    });
+
+    // 7. Scene 4: 3x3 Sliding Puzzle (puzzel.png)
+    const puzzleBoard = document.getElementById('puzzle-board');
+    const puzzleStatus = document.getElementById('puzzle-status');
+    const toLetterBtn = document.getElementById('to-letter-btn');
+    let tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+
+    function isSolved() {
+      return tiles.every((val, idx) => val === idx);
+    }
+
+    function renderPuzzle() {
+      puzzleBoard.innerHTML = '';
+      tiles.forEach((val, idx) => {
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'puzzle-tile' + (val === 8 ? ' empty' : '');
+        if (val !== 8) {
+          const col = val % 3;
+          const row = Math.floor(val / 3);
+          tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+          tile.addEventListener('click', () => moveTile(idx));
+        }
+        puzzleBoard.appendChild(tile);
+      });
+    }
+
+    function moveTile(idx) {
+      const emptyIdx = tiles.indexOf(8);
+      const r1 = Math.floor(idx / 3), c1 = idx % 3;
+      const r2 = Math.floor(emptyIdx / 3), c2 = emptyIdx % 3;
+      if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) return;
+      [tiles[idx], tiles[emptyIdx]] = [tiles[emptyIdx], tiles[idx]];
+      renderPuzzle();
+      if (isSolved()) {
+        puzzleStatus.textContent = 'You solved it! ✨';
+        toLetterBtn.style.display = 'inline-block';
+      }
+    }
+
+    function shufflePuzzle() {
+      tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      let emptyIdx = 8;
+      let prevIdx = -1;
+      for (let i = 0; i < 40; i++) {
+        const r = Math.floor(emptyIdx / 3), c = emptyIdx % 3;
+        const neighbors = [];
+        if (r > 0) neighbors.push(emptyIdx - 3);
+        if (r < 2) neighbors.push(emptyIdx + 3);
+        if (c > 0) neighbors.push(emptyIdx - 1);
+        if (c < 2) neighbors.push(emptyIdx + 1);
+        const filtered = neighbors.filter(n => n !== prevIdx);
+        const pick = filtered[Math.floor(Math.random() * filtered.length)];
+        [tiles[emptyIdx], tiles[pick]] = [tiles[pick], tiles[emptyIdx]];
+        prevIdx = emptyIdx;
+        emptyIdx = pick;
+      }
+      if (isSolved()) shufflePuzzle();
+      puzzleStatus.textContent = '';
+      toLetterBtn.style.display = 'none';
+      renderPuzzle();
+    }
+
+    document.getElementById('puzzle-shuffle-btn').addEventListener('click', shufflePuzzle);
+    document.getElementById('puzzle-skip-btn').addEventListener('click', () => {
+      tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      renderPuzzle();
+      puzzleStatus.textContent = 'Letter unlocked ✨';
+      toLetterBtn.style.display = 'inline-block';
+    });
+    document.getElementById('puzzle-back-moments').addEventListener('click', () => {
+      showScene(sceneMoments);
+      renderFlipbook();
+    });
+    toLetterBtn.addEventListener('click', () => {
+      showScene(sceneLetter);
+    });
+
+    // 8. Scene 5: Animated Handwritten Letter (White Card + Ink-Fade + Double-Dip Quill)
+    const letterParchment = document.getElementById('letter-parchment');
+    const quillPen = document.getElementById('quill-pen');
+    const inkBottle = document.getElementById('ink-bottle');
+    const inkBlocks = Array.from(document.querySelectorAll('#letter-hand [data-ink]'));
+
+    const inkSpans = [];
+    inkBlocks.forEach((el) => {
+      const text = el.textContent;
+      el.textContent = '';
+      for (const ch of text) {
+        const sp = document.createElement('span');
+        sp.className = 'ink-char';
+        sp.textContent = ch;
+        el.appendChild(sp);
+        inkSpans.push(sp);
+      }
+    });
+
+    let s5Timers = [];
+    let s5RunId = 0;
+
+    function clearS5Timers() {
+      s5Timers.forEach(id => clearTimeout(id));
+      s5Timers = [];
+    }
+
+    function stopScene5() {
+      s5RunId++;
+      clearS5Timers();
+      quillPen.classList.remove('visible');
+    }
+
+    function moveQuillTo(x, y, tiltDeg = -8) {
+      quillPen.style.transform = `translate(${Math.round(x - 6)}px, ${Math.round(y - 58)}px) rotate(${tiltDeg}deg)`;
+    }
+
+    function dipQuillInBottle(runId, done) {
+      const rect = inkBottle.getBoundingClientRect();
+      const bx = rect.left + rect.width * 0.5;
+      const by = rect.top + 8;
+      quillPen.style.transition = 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)';
+      moveQuillTo(bx, by - 10, 12);
+      s5Timers.push(setTimeout(() => {
+        if (runId !== s5RunId) return;
+        moveQuillTo(bx, by + 6, 16);
+      }, 220));
+      s5Timers.push(setTimeout(() => {
+        if (runId !== s5RunId) return;
+        moveQuillTo(bx, by - 12, 4);
+      }, 420));
+      s5Timers.push(setTimeout(() => {
+        if (runId !== s5RunId) return;
+        quillPen.style.transition = 'transform 55ms linear';
+        done();
+      }, 600));
+    }
+
+    function startScene5() {
+      stopScene5();
+      const runId = s5RunId;
+      letterParchment.scrollTop = 0;
+
+      inkSpans.forEach(sp => {
+        sp.classList.remove('shown', 'soft-ink');
+      });
+
+      quillPen.classList.add('visible');
+
+      s5Timers.push(setTimeout(() => {
+        if (runId !== s5RunId) return;
+        dipQuillInBottle(runId, () => {
+          let i = 0;
+          let sinceDip = 0;
+
+          function step() {
+            if (runId !== s5RunId) return;
+            if (i >= inkSpans.length) {
+              quillPen.classList.remove('visible');
+              return;
+            }
+            const sp = inkSpans[i++];
+            sp.classList.add('shown');
+            sinceDip++;
+
+            const r = sp.getBoundingClientRect();
+            const pRect = letterParchment.getBoundingClientRect();
+            if (r.bottom > pRect.bottom - 56) {
+              letterParchment.scrollTop += (r.bottom - (pRect.bottom - 56));
+            }
+            const nr = sp.getBoundingClientRect();
+            if (nr.width > 0 && nr.height > 0) {
+              moveQuillTo(nr.right, nr.bottom - 4, -6 + Math.sin(i * 0.6) * 4);
+            }
+
+            if (sinceDip >= 140) {
+              sinceDip = 0;
+              dipQuillInBottle(runId, () => step());
+              return;
+            }
+            const delay = sp.textContent === ' ' ? 14 : 26;
+            s5Timers.push(setTimeout(step, delay));
+          }
+          step();
+        });
+      }, 280));
+    }
+
+    document.getElementById('letter-replay-btn').addEventListener('click', startScene5);
+    document.getElementById('letter-back-puzzle').addEventListener('click', () => {
+      showScene(scenePuzzle);
+    });
+    document.getElementById('letter-back-moments').addEventListener('click', () => {
+      showScene(sceneMoments);
+      renderFlipbook();
+    });
+
+    renderFlipbook();
     });
     btnBackEnv.addEventListener('click', () => {
       resetVideoScene();
