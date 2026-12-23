@@ -8,7 +8,7 @@
   <meta property="og:description" content="A little birthday surprise made just for you — unlocking December 27 at 12:00 AM IST." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-top: #140f2d;
@@ -998,320 +998,46 @@
 
     /* Scene 5: Final Letter */
     #scene-letter {
-      justify-content: flex-start;
-      padding: max(22px, env(safe-area-inset-top)) 14px max(28px, env(safe-area-inset-bottom));
+      padding-top: max(28px, env(safe-area-inset-top));
+      padding-bottom: max(22px, env(safe-area-inset-bottom));
+    }
+
+    .letter-card {
+      width: min(90vw, 370px);
+      max-height: 62vh;
       overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+      background: linear-gradient(160deg, #fffdf8 0%, #f6ebd4 100%);
+      border: 1.5px solid rgba(201, 151, 59, 0.6);
+      border-radius: 18px;
+      padding: 26px 22px;
+      color: #2b1d2e;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52), 0 0 32px rgba(245, 210, 122, 0.18);
+      margin-top: 14px;
     }
 
-    .scene5-container {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 420px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 0 auto;
-    }
-
-    .scene5-header {
-      text-align: center;
-      margin-bottom: 14px;
-      user-select: none;
-    }
-
-    .paper-card {
-      position: relative;
-      width: 100%;
-      background: #ffffff;
-      border-radius: 16px;
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.52);
-      overflow: hidden;
-      min-height: 540px;
-      padding: 28px 22px 62px 22px;
-      text-align: left;
-    }
-
-    .watermark-layer {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .watercolor-washes-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      pointer-events: none;
-      display: block;
-      opacity: 0;
-      will-change: opacity;
-    }
-
-    .watermark-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center bottom;
-      mix-blend-mode: multiply;
-      opacity: 0.4;
-      z-index: 2;
-      display: none;
-      clip-path: inset(0 0 100% 0);
-      -webkit-clip-path: inset(0 0 100% 0);
-      will-change: clip-path;
-    }
-
-    .watermark-img.loaded {
-      display: block;
-    }
-
-    .watermark-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0.56;
-      z-index: 2;
-      display: block;
-    }
-
-    .watermark-svg.hidden {
-      display: none;
-    }
-
-    .letter-content {
-      position: relative;
-      z-index: 3;
-      font-family: 'Caveat', cursive;
-      color: #222326;
-      width: 100%;
-    }
-
-    .salutation {
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1.15;
-      color: #8c1d40;
-      margin-bottom: 2px;
-    }
-
-    .letter-date {
-      font-size: 16px;
-      font-weight: 500;
-      color: #7b7d85;
-      margin-bottom: 18px;
-      line-height: 1.2;
+    .letter-salutation {
+      font-family: 'Great Vibes', cursive;
+      font-size: 32px;
+      color: #8f1d32;
+      margin-bottom: 12px;
     }
 
     .letter-body {
-      font-family: 'Caveat', cursive;
-      font-size: 21px;
-      font-weight: 500;
-      line-height: 1.48;
-      letter-spacing: 0.005em;
-      color: #222326;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      line-height: 1.62;
+      color: #352336;
+    }
+    .letter-body p + p {
+      margin-top: 12px;
     }
 
-    .letter-para {
-      margin-bottom: 15px;
-      min-height: 1.48em;
-      white-space: pre-wrap;
-      word-wrap: break-word;
-    }
-
-    .letter-char {
-      transition: opacity 0.2s ease;
-    }
-
-    #caret-probe {
-      display: inline-block;
-      width: 0;
-      height: 1em;
-      vertical-align: baseline;
-    }
-
-    .letter-signoff {
-      margin-top: 24px;
-      text-align: right;
-      font-size: 27px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: #8c1d40;
-      min-height: 1.3em;
-      position: relative;
-      z-index: 4;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.92), 0 0 8px rgba(255, 255, 255, 0.85);
-    }
-
-    .signoff-char {
-      opacity: 1 !important;
-      color: #8c1d40;
-      font-weight: 700;
-    }
-
-    .signoff-heart {
-      opacity: 1 !important;
-      color: #d62849;
-      font-weight: 700;
-      display: inline-block;
-      margin-left: 3px;
-      filter: drop-shadow(0 1px 4px rgba(214, 40, 73, 0.45));
-      animation: heartBeat 2.4s ease-in-out infinite;
-    }
-
-    @keyframes heartBeat {
-      0%, 100% { transform: scale(1); }
-      14% { transform: scale(1.16); }
-      28% { transform: scale(1); }
-      42% { transform: scale(1.1); }
-      70% { transform: scale(1); }
-    }
-
-    #ink-bottle-btn {
-      position: absolute;
-      left: 14px;
-      bottom: 12px;
-      z-index: 5;
-      background: transparent;
-      border: none;
-      padding: 0;
-      margin: 0;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 32px;
-      transition: transform 0.18s ease, filter 0.25s ease;
-    }
-
-    #ink-bottle-btn:hover { transform: scale(1.1); }
-    #ink-bottle-btn:active { transform: scale(0.94); }
-
-    #ink-bottle-btn.needs-dip {
-      animation: bottlePulse 1.3s ease-in-out infinite;
-    }
-
-    @keyframes bottlePulse {
-      0%, 100% {
-        transform: scale(1);
-        filter: drop-shadow(0 0 0 rgba(34, 35, 38, 0));
-      }
-      50% {
-        transform: scale(1.14);
-        filter: drop-shadow(0 0 7px rgba(34, 35, 38, 0.55));
-      }
-    }
-
-    .dip-hint {
-      position: absolute;
-      left: 46px;
-      bottom: 20px;
-      z-index: 5;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #222326;
-      opacity: 0.45;
-      pointer-events: none;
-      white-space: nowrap;
-      transition: opacity 0.25s ease;
-    }
-
-    .dip-hint.needs-dip {
-      opacity: 0.95;
-      color: #8c1d40;
-      animation: hintPulse 1.3s ease-in-out infinite;
-    }
-
-    @keyframes hintPulse {
-      0%, 100% { opacity: 0.55; }
-      50% { opacity: 1; }
-    }
-
-    #flying-quill {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 64px;
-      height: 64px;
-      z-index: 99999;
-      pointer-events: none;
-      opacity: 0;
-      display: none;
-      transform-origin: 8px 56px;
-      transform: translate3d(0, 0, 0) rotate(-6deg);
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.34));
-      will-change: transform;
-    }
-
-    #flying-quill.active-quill {
-      display: block;
-      opacity: 1;
-    }
-
-    #flying-quill.smooth-fly {
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #flying-quill.hovering {
-      animation: quillHover 1.6s ease-in-out infinite;
-    }
-
-    @keyframes quillHover {
-      0%, 100% { margin-top: 0; }
-      50% { margin-top: -5px; }
-    }
-
-    #flying-quill.writing-done {
-      opacity: 0 !important;
-      transition: opacity 0.55s ease;
-    }
-
-    .scene5-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
+    .letter-sign {
       margin-top: 18px;
-      width: 100%;
-    }
-
-    .scene5-pill-btn {
-      appearance: none;
-      background: rgba(18, 13, 38, 0.86);
-      color: #f7eed6;
-      border: 1px solid rgba(229, 198, 135, 0.52);
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: lowercase;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .scene5-pill-btn:hover {
-      background: rgba(229, 198, 135, 0.16);
-      border-color: #e5c687;
-    }
-
-    .scene5-pill-btn:active {
-      transform: scale(0.96);
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: #b5452e;
+      text-align: right;
     }
   </style>
 </head>
@@ -1498,263 +1224,25 @@
 
   <!-- SCENE 5: FINAL LETTER -->
   <section class="scene" id="scene-letter">
-    <main class="scene5-container">
-      <header class="scene5-header">
-        <div class="eyebrow">✦ For You · Dec 27 ✦</div>
-        <h2 class="title-gold" style="font-size: clamp(28px, 7vw, 38px);">My Letter to You</h2>
-      </header>
+    <div class="eyebrow">✦ For You · Dec 27 ✦</div>
+    <h2 class="title-gold" style="font-size: clamp(28px, 7vw, 38px);">My Letter to You</h2>
 
-      <article class="paper-card" id="paper-card">
-        <div class="watermark-layer" id="watermark-layer" aria-hidden="true">
-          <svg
-            id="watercolor-washes-svg"
-            class="watercolor-washes-svg"
-            viewBox="0 0 360 640"
-            preserveAspectRatio="xMidYMid slice"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <defs>
-              <filter id="wc-brush-filter" x="-20%" y="-20%" width="140%" height="140%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.022 0.036" numOctaves="4" seed="11" result="noise" />
-                <feDisplacementMap in="SourceGraphic" in2="noise" scale="26" xChannelSelector="R" yChannelSelector="G" result="displaced" />
-                <feGaussianBlur in="displaced" stdDeviation="11" result="blurred" />
-                <feComponentTransfer in="blurred"><feFuncA type="linear" slope="0.95" /></feComponentTransfer>
-              </filter>
-              <filter id="wc-soft-stroke" x="-15%" y="-15%" width="130%" height="130%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="3" seed="23" result="strokeNoise" />
-                <feDisplacementMap in="SourceGraphic" in2="strokeNoise" scale="16" xChannelSelector="R" yChannelSelector="G" result="strokeDisp" />
-                <feGaussianBlur in="strokeDisp" stdDeviation="6.5" />
-              </filter>
-              <linearGradient id="wash-slate" x1="0%" y1="0%" x2="100%" y2="25%">
-                <stop offset="0%" stop-color="#9bb5c9" stop-opacity="0" />
-                <stop offset="25%" stop-color="#9bb5c9" stop-opacity="0.38" />
-                <stop offset="72%" stop-color="#b2c6d6" stop-opacity="0.28" />
-                <stop offset="100%" stop-color="#9bb5c9" stop-opacity="0" />
-              </linearGradient>
-              <linearGradient id="wash-lavender" x1="100%" y1="0%" x2="0%" y2="35%">
-                <stop offset="0%" stop-color="#c7b4cf" stop-opacity="0" />
-                <stop offset="28%" stop-color="#c7b4cf" stop-opacity="0.36" />
-                <stop offset="75%" stop-color="#d5c6dc" stop-opacity="0.22" />
-                <stop offset="100%" stop-color="#c7b4cf" stop-opacity="0" />
-              </linearGradient>
-              <linearGradient id="wash-blush" x1="0%" y1="20%" x2="100%" y2="80%">
-                <stop offset="0%" stop-color="#e6c3c6" stop-opacity="0" />
-                <stop offset="30%" stop-color="#e6c3c6" stop-opacity="0.38" />
-                <stop offset="70%" stop-color="#edd1d3" stop-opacity="0.25" />
-                <stop offset="100%" stop-color="#e6c3c6" stop-opacity="0" />
-              </linearGradient>
-              <linearGradient id="wash-gold" x1="0%" y1="0%" x2="100%" y2="10%">
-                <stop offset="0%" stop-color="#e9d9b4" stop-opacity="0" />
-                <stop offset="26%" stop-color="#e9d9b4" stop-opacity="0.42" />
-                <stop offset="74%" stop-color="#f0e4c8" stop-opacity="0.28" />
-                <stop offset="100%" stop-color="#e9d9b4" stop-opacity="0" />
-              </linearGradient>
-              <linearGradient id="wash-sage" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#d5ddd8" stop-opacity="0" />
-                <stop offset="22%" stop-color="#d5ddd8" stop-opacity="0.44" />
-                <stop offset="78%" stop-color="#e0e6e2" stop-opacity="0.32" />
-                <stop offset="100%" stop-color="#d5ddd8" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <g filter="url(#wc-brush-filter)">
-              <path d="M-20 82 Q120 48 265 112 Q325 138 395 104 L395 208 Q255 240 120 184 Q30 156 -20 188 Z" fill="url(#wash-slate)" />
-              <path d="M-15 215 Q135 162 295 232 Q345 254 385 224 L385 330 Q265 368 125 305 Q40 270 -15 308 Z" fill="url(#wash-lavender)" />
-              <path d="M-20 342 Q125 292 260 356 Q335 388 390 345 L390 452 Q265 492 120 434 Q25 402 -20 438 Z" fill="url(#wash-blush)" />
-              <path d="M-20 450 Q145 412 310 472 Q355 488 390 462 L390 562 Q245 590 105 540 Q20 515 -20 546 Z" fill="url(#wash-gold)" />
-              <path d="M-25 552 Q115 524 265 568 Q340 584 395 558 L395 655 L-25 655 Z" fill="url(#wash-sage)" />
-            </g>
-            <g filter="url(#wc-soft-stroke)" opacity="0.65">
-              <path d="M55 128 Q180 96 310 142" stroke="#9bb5c9" stroke-width="26" stroke-linecap="round" fill="none" />
-              <path d="M40 268 Q190 230 330 278" stroke="#c7b4cf" stroke-width="22" stroke-linecap="round" fill="none" />
-              <path d="M30 398 Q185 368 335 416" stroke="#e6c3c6" stroke-width="24" stroke-linecap="round" fill="none" />
-              <path d="M20 520 Q175 495 340 532" stroke="#e9d9b4" stroke-width="28" stroke-linecap="round" fill="none" />
-            </g>
-          </svg>
+    <div class="letter-card">
+      <div class="letter-salutation">Happy 30th Birthday,</div>
+      <div class="letter-body">
+        <p>From every quiet morning to every adventure we have shared, you make every ordinary day feel unforgettable.</p>
+        <p>Looking back at these twelve months — and every chapter before them — I am endlessly grateful to walk beside you into your thirties.</p>
+        <p>May this year bring you calm mornings, big laughs, and everything your heart has been wishing for.</p>
+      </div>
+      <div class="letter-sign">Always yours ♥</div>
+    </div>
 
-          <img src="eiffel-sketch.jpg" alt="" class="watermark-img" id="watermark-img" />
-
-          <svg
-            id="watermark-svg"
-            class="watermark-svg"
-            viewBox="0 0 360 640"
-            preserveAspectRatio="xMidYMax slice"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <g fill="none" stroke="#2c2d30" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="180" y1="22" x2="180" y2="66" stroke-width="1.8" />
-              <path d="M174 66 L186 66 L184 82 L176 82 Z" stroke-width="1.3" />
-              <line x1="171" y1="82" x2="189" y2="82" stroke-width="1.8" />
-              <path d="M176 82 Q168 230 144 352 Q118 475 56 616" stroke-width="2.1" />
-              <path d="M184 82 Q192 230 216 352 Q242 475 304 616" stroke-width="2.1" />
-              <path d="M178 130 Q171 250 156 352 Q137 466 98 616" stroke-width="1.4" />
-              <path d="M182 130 Q189 250 204 352 Q223 466 262 616" stroke-width="1.4" />
-              <rect x="167" y="128" width="26" height="9" stroke-width="1.5" />
-              <line x1="163" y1="137" x2="197" y2="137" stroke-width="1.8" />
-              <rect x="136" y="346" width="88" height="11" stroke-width="1.8" />
-              <line x1="131" y1="357" x2="229" y2="357" stroke-width="2.1" />
-              <line x1="142" y1="341" x2="218" y2="341" stroke-width="1.1" />
-              <rect x="102" y="476" width="156" height="14" stroke-width="2" />
-              <line x1="94" y1="490" x2="266" y2="490" stroke-width="2.2" />
-              <line x1="108" y1="470" x2="252" y2="470" stroke-width="1.2" />
-              <path d="M108 616 A 72 86 0 0 1 252 616" stroke-width="1.8" />
-              <path d="M122 616 A 58 72 0 0 1 238 616" stroke-width="1.1" />
-              <path d="M114 616 A 66 79 0 0 1 246 616" stroke-width="0.8" stroke-dasharray="3 4" />
-              <g stroke-width="0.85" opacity="0.85">
-                <line x1="170" y1="168" x2="190" y2="168" />
-                <line x1="172" y1="137" x2="190" y2="168" />
-                <line x1="188" y1="137" x2="170" y2="168" />
-                <line x1="166" y1="205" x2="194" y2="205" />
-                <line x1="170" y1="168" x2="194" y2="205" />
-                <line x1="190" y1="168" x2="166" y2="205" />
-                <line x1="160" y1="248" x2="200" y2="248" />
-                <line x1="166" y1="205" x2="200" y2="248" />
-                <line x1="194" y1="205" x2="160" y2="248" />
-                <line x1="153" y1="295" x2="207" y2="295" />
-                <line x1="160" y1="248" x2="207" y2="295" />
-                <line x1="200" y1="248" x2="153" y2="295" />
-                <line x1="153" y1="295" x2="214" y2="341" />
-                <line x1="207" y1="295" x2="146" y2="341" />
-              </g>
-              <g stroke-width="0.95" opacity="0.85">
-                <line x1="133" y1="398" x2="227" y2="398" />
-                <line x1="142" y1="357" x2="227" y2="398" />
-                <line x1="218" y1="357" x2="133" y2="398" />
-                <line x1="120" y1="438" x2="240" y2="438" />
-                <line x1="133" y1="398" x2="240" y2="438" />
-                <line x1="227" y1="398" x2="120" y2="438" />
-                <line x1="120" y1="438" x2="248" y2="470" />
-                <line x1="240" y1="438" x2="112" y2="470" />
-              </g>
-              <g stroke-width="0.9" opacity="0.82">
-                <line x1="94" y1="530" x2="131" y2="530" />
-                <line x1="106" y1="490" x2="131" y2="530" />
-                <line x1="139" y1="490" x2="94" y2="530" />
-                <line x1="76" y1="572" x2="115" y2="572" />
-                <line x1="94" y1="530" x2="115" y2="572" />
-                <line x1="131" y1="530" x2="76" y2="572" />
-                <line x1="76" y1="572" x2="98" y2="616" />
-                <line x1="115" y1="572" x2="56" y2="616" />
-                <line x1="229" y1="530" x2="266" y2="530" />
-                <line x1="221" y1="490" x2="266" y2="530" />
-                <line x1="254" y1="490" x2="229" y2="530" />
-                <line x1="245" y1="572" x2="284" y2="572" />
-                <line x1="229" y1="530" x2="284" y2="572" />
-                <line x1="266" y1="530" x2="245" y2="572" />
-                <line x1="245" y1="572" x2="304" y2="616" />
-                <line x1="284" y1="572" x2="262" y2="616" />
-              </g>
-              <line x1="34" y1="616" x2="326" y2="616" stroke-width="1.6" />
-            </g>
-
-            <g id="paris-skyline-far" opacity="0.28">
-              <path d="M0 492 L22 492 L28 480 L58 480 L64 492 L92 492 L96 476 L124 476 L130 494 L148 494 L148 616 L0 616 Z" fill="#464b5c" />
-              <path d="M212 496 L232 496 L238 482 L268 482 L274 494 L302 494 L308 474 L338 474 L344 492 L360 492 L360 616 L212 616 Z" fill="#464b5c" />
-            </g>
-
-            <g id="paris-skyline-mid" opacity="0.46">
-              <path d="M0 536 L44 536 L52 518 L86 518 L92 536 L106 536 L106 616 L0 616 Z" fill="#2c303a" />
-              <path d="M360 526 L320 526 L312 510 L276 510 L268 526 L254 526 L254 616 L360 616 Z" fill="#2c303a" />
-              <g fill="#f5d27a" opacity="0.92">
-                <rect x="10" y="546" width="6" height="9" rx="1" />
-                <rect x="28" y="546" width="6" height="9" rx="1" />
-                <rect x="46" y="546" width="6" height="9" rx="1" />
-                <rect x="10" y="570" width="6" height="9" rx="1" />
-                <rect x="46" y="570" width="6" height="9" rx="1" />
-                <rect x="57" y="527" width="5" height="7" rx="1" />
-                <rect x="75" y="527" width="5" height="7" rx="1" />
-                <rect x="307" y="538" width="6" height="9" rx="1" />
-                <rect x="325" y="538" width="6" height="9" rx="1" />
-                <rect x="343" y="538" width="6" height="9" rx="1" />
-                <rect x="307" y="564" width="6" height="9" rx="1" />
-                <rect x="343" y="564" width="6" height="9" rx="1" />
-                <rect x="279" y="517" width="5" height="7" rx="1" />
-                <rect x="299" y="517" width="5" height="7" rx="1" />
-              </g>
-            </g>
-
-            <g fill="none" stroke="#1e2026" stroke-linecap="round" stroke-linejoin="round" opacity="0.62">
-              <path d="M0 536 L44 536 L52 518 L86 518 L92 536 L106 536 L106 616 L0 616" stroke-width="1.2" />
-              <line x1="0" y1="536" x2="106" y2="536" stroke-width="1.3" />
-              <path d="M18 536 L18 522 L26 522 L26 536" stroke-width="0.95" />
-              <line x1="20" y1="522" x2="20" y2="517" stroke-width="0.8" />
-              <line x1="24" y1="522" x2="24" y2="517" stroke-width="0.8" />
-              <path d="M62 518 L62 505 L72 505 L72 518" stroke-width="0.95" />
-              <line x1="65" y1="505" x2="65" y2="500" stroke-width="0.8" />
-              <line x1="69" y1="505" x2="69" y2="500" stroke-width="0.8" />
-              <path d="M56 534 L56 526 Q60 522 64 526 L64 534" stroke-width="0.85" />
-              <path d="M74 534 L74 526 Q78 522 82 526 L82 534" stroke-width="0.85" />
-              <line x1="0" y1="558" x2="104" y2="558" stroke-width="0.9" />
-              <line x1="0" y1="584" x2="96" y2="584" stroke-width="0.9" />
-              <path d="M10 556 L10 544 Q14 540 18 544 L18 556" stroke-width="0.8" />
-              <path d="M28 556 L28 544 Q32 540 36 544 L36 556" stroke-width="0.8" />
-              <path d="M46 556 L46 544 Q50 540 54 544 L54 556" stroke-width="0.8" />
-              <path d="M10 582 L10 568 Q14 564 18 568 L18 582" stroke-width="0.8" />
-              <path d="M28 582 L28 568 Q32 564 36 568 L36 582" stroke-width="0.8" />
-              <path d="M46 582 L46 568 Q50 564 54 568 L54 582" stroke-width="0.8" />
-              <path d="M2 616 Q8 594 24 596 Q36 582 52 594 Q64 592 70 616" stroke-width="1.05" />
-
-              <path d="M360 526 L320 526 L312 510 L276 510 L268 526 L254 526 L254 616 L360 616" stroke-width="1.2" />
-              <line x1="254" y1="526" x2="360" y2="526" stroke-width="1.3" />
-              <path d="M286 510 L286 497 L296 497 L296 510" stroke-width="0.95" />
-              <line x1="289" y1="497" x2="289" y2="492" stroke-width="0.8" />
-              <line x1="293" y1="497" x2="293" y2="492" stroke-width="0.8" />
-              <path d="M332 526 L332 514 L342 514 L342 526" stroke-width="0.95" />
-              <path d="M278 524 L278 516 Q282 512 286 516 L286 524" stroke-width="0.85" />
-              <path d="M298 524 L298 516 Q302 512 306 516 L306 524" stroke-width="0.85" />
-              <line x1="256" y1="550" x2="360" y2="550" stroke-width="0.9" />
-              <line x1="264" y1="578" x2="360" y2="578" stroke-width="0.9" />
-              <path d="M306 548 L306 536 Q310 532 314 536 L314 548" stroke-width="0.8" />
-              <path d="M324 548 L324 536 Q328 532 332 536 L332 548" stroke-width="0.8" />
-              <path d="M342 548 L342 536 Q346 532 350 536 L350 548" stroke-width="0.8" />
-              <path d="M306 576 L306 562 Q310 558 314 562 L314 576" stroke-width="0.8" />
-              <path d="M324 576 L324 562 Q328 558 332 562 L332 576" stroke-width="0.8" />
-              <path d="M342 576 L342 562 Q346 558 350 562 L350 576" stroke-width="0.8" />
-              <path d="M288 616 Q296 594 312 595 Q324 584 340 596 Q352 594 358 616" stroke-width="1.05" />
-            </g>
-          </svg>
-        </div>
-
-        <div class="letter-content">
-          <div class="salutation">My favorite human,</div>
-          <div class="letter-date">Dec 27, 2026</div>
-          <div class="letter-body" id="letter-body"></div>
-          <div class="letter-signoff" id="letter-signoff"></div>
-        </div>
-
-        <button type="button" id="ink-bottle-btn" aria-label="Dip quill in ink bottle" title="Tap to dip ink">
-          <svg viewBox="0 0 26 32" width="26" height="32" xmlns="http://www.w3.org/2000/svg">
-            <rect x="9" y="1.5" width="8" height="4.2" rx="1" fill="#222326" />
-            <path d="M9.5 5.7 L16.5 5.7 L17 10 L21.5 14 C22.3 14.8 22.6 15.6 22.6 16.8 L22.6 27 C22.6 28.8 21.2 30.2 19.4 30.2 L6.6 30.2 C4.8 30.2 3.4 28.8 3.4 27 L3.4 16.8 C3.4 15.6 3.7 14.8 4.5 14 L9 10 Z" fill="#f4f1ea" stroke="#222326" stroke-width="1.5" stroke-linejoin="round" />
-            <path id="ink-level-path" d="M5 18 L21 18 L21 26.6 C21 27.6 20.2 28.4 19.2 28.4 L6.8 28.4 C5.8 28.4 5 27.6 5 26.6 Z" fill="#222326" opacity="0.92" />
-            <line x1="7.2" y1="16.4" x2="7.2" y2="24.8" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.65" />
-          </svg>
-        </button>
-        <span id="dip-hint" class="dip-hint">dip ink</span>
-      </article>
-
-      <nav class="scene5-actions" aria-label="Letter actions">
-        <button type="button" id="letter-replay-btn" class="scene5-pill-btn">replay reveal</button>
-        <button type="button" id="letter-back-puzzle" class="scene5-pill-btn">back to puzzle</button>
-        <button type="button" id="letter-back-moments" class="scene5-pill-btn">back to moments</button>
-      </nav>
-    </main>
+    <div class="env-actions" style="margin-top: 18px;">
+      <button class="small-btn" id="letter-back-puzzle">back to puzzle</button>
+      <span style="color: rgba(255,248,236,0.28);">·</span>
+      <button class="small-btn" id="letter-back-moments">back to moments</button>
+    </div>
   </section>
-
-  <!-- Fixed 64x64 Animated Feather Quill SVG (Nib anchored at 8, 56) -->
-  <svg
-    id="flying-quill"
-    viewBox="0 0 64 64"
-    width="64"
-    height="64"
-    xmlns="http://www.w3.org/2000/svg"
-    aria-hidden="true"
-  >
-    <path d="M58 4 C42 7 26 19 16 35 L9 49 L24 42 C41 32 53 17 58 4 Z" fill="#fffaf0" stroke="#222326" stroke-width="2" stroke-linejoin="round" />
-    <path d="M51 11 C42 16 32 24 22 35" fill="none" stroke="#c7b285" stroke-width="1.5" stroke-linecap="round" />
-    <path d="M45 19 C38 23 32 28 27 34" fill="none" stroke="#d4c39d" stroke-width="1.2" stroke-linecap="round" />
-    <path d="M56 6 C39 22 23 39 8 56" fill="none" stroke="#222326" stroke-width="2.4" stroke-linecap="round" />
-    <path d="M8 56 L15 46 L18 49 Z" fill="#222326" />
-  </svg>
 
   <script>
     // 1. Starfield & Shooting Stars
@@ -2505,7 +1993,7 @@
     resizeCake();
     requestAnimationFrame(drawCakeScene);
 
-    // 6. Scene 3: Responsive 2-Page Scrapbook Flipbook
+    // 6. Scene 3: Responsive 2-Page Scrapbook Flipbook (Smooth Cover Hinge + Synced Cross-Fade)
     const ASSET_VERSION = 'sync-flip-2';
 
     const MONTHS = [
@@ -2840,356 +2328,16 @@
     });
     toLetterBtn.addEventListener('click', () => {
       showScene(sceneLetter);
-      if (typeof window.startLetterReveal === 'function') window.startLetterReveal();
     });
 
-    // 8. Scene 5: Final Letter (Quill + Ink Bottle + Live Eiffel Tower & Haussmann Skyline)
-    (function initScene5Letter() {
-      const PARAGRAPHS = [
-        'Happy 30th birthday. First of all, congratulations on surviving another year of my terrible jokes, my "five more minutes" promises, our nightly food-decision debates, and yes—the Eiffel Tower in the background is just a temporary Paris theme until the real tickets show up.',
-        'Also, huge milestone this year: we finally bought our first car, the Mahindra XUV 3XO—officially retiring the struggle of getting all dressed up only to sit on the scooty and fight the wind. Your outfits can finally arrive looking as effortless as you do.',
-        'People love to act like turning thirty is some serious milestone, when really it just means you now get to be wonderfully wise, slightly more selective about staying up past eleven, and somehow even more effortlessly gorgeous than before.',
-        'Beyond the laughs, I want you to know how deeply grateful I am for the quiet, ordinary magic you bring into every single day—the way you turn a regular evening into home, your endless patience, and the gentle way you love me even when I am being impossible.',
-        'Looking back at every memory we have built—and forward to every new road, new apartment, and new adventure waiting for us—I honestly cannot imagine walking through this next decade beside anyone else.',
-        'Here is to calm mornings, louder laughs, better photos (no promises), and every single dream your heart has been quietly wishing for.'
-      ];
-      const SIGNOFF = 'Always yours, Prince \u2665';
-
-      const paperCard = document.getElementById('paper-card');
-      const watercolorSvg = document.getElementById('watercolor-washes-svg');
-      const watermarkImg = document.getElementById('watermark-img');
-      const watermarkSvg = document.getElementById('watermark-svg');
-      const letterBody = document.getElementById('letter-body');
-      const letterSignoff = document.getElementById('letter-signoff');
-      const flyingQuill = document.getElementById('flying-quill');
-      const inkBottleBtn = document.getElementById('ink-bottle-btn');
-      const dipHint = document.getElementById('dip-hint');
-      const btnReplay = document.getElementById('letter-replay-btn');
-
-      if (watermarkImg) {
-        watermarkImg.addEventListener('load', () => {
-          if (watermarkImg.naturalWidth > 0) {
-            watermarkImg.classList.add('loaded');
-            if (watermarkSvg) watermarkSvg.classList.add('hidden');
-          }
-        });
-        watermarkImg.addEventListener('error', () => {
-          watermarkImg.classList.remove('loaded');
-          if (watermarkSvg) watermarkSvg.classList.remove('hidden');
-        });
-      }
-
-      let paraEls = [];
-      let queue = [];
-
-      function prepareDOM() {
-        letterBody.innerHTML = '';
-        letterSignoff.innerHTML = '';
-        paraEls = [];
-        queue = [];
-
-        PARAGRAPHS.forEach((text, pIdx) => {
-          const p = document.createElement('p');
-          p.className = 'letter-para';
-          letterBody.appendChild(p);
-          paraEls.push(p);
-
-          for (let i = 0; i < text.length; i++) {
-            queue.push({ ch: text[i], container: p, isSignoff: false });
-          }
-
-          if (pIdx < PARAGRAPHS.length - 1) {
-            queue.push({ ch: '', container: p, pause: 320, isSignoff: false });
-          }
-        });
-
-        queue.push({ ch: '', container: letterSignoff, pause: 380, isSignoff: true });
-        for (let i = 0; i < SIGNOFF.length; i++) {
-          queue.push({ ch: SIGNOFF[i], container: letterSignoff, isSignoff: true });
-        }
-      }
-
-      const TOWER_DURATION_MS = 22000;
-      let sketchProgress = 0;
-      let lastFrameTime = null;
-      let towerRafId = null;
-
-      const sketchShapes = watermarkSvg
-        ? Array.from(watermarkSvg.querySelectorAll('line, path, rect'))
-        : [];
-      const sketchMeta = sketchShapes.map((el) => {
-        let len = 100;
-        try {
-          if (typeof el.getTotalLength === 'function') {
-            len = el.getTotalLength();
-          }
-        } catch (e) {
-          len = 100;
-        }
-        el.style.strokeDasharray = `${len}`;
-        el.style.strokeDashoffset = `${len}`;
-        return { el, len };
-      });
-      const totalSketchLen = sketchMeta.reduce((acc, item) => acc + item.len, 0) || 1;
-
-      function applySketchMask() {
-        if (watercolorSvg) {
-          watercolorSvg.style.opacity = Math.min(1, sketchProgress * 1.15).toFixed(3);
-        }
-        if (watermarkImg && watermarkImg.classList.contains('loaded')) {
-          const hiddenBottom = (1 - sketchProgress) * 100;
-          const clipVal = `inset(0 0 ${hiddenBottom.toFixed(2)}% 0)`;
-          watermarkImg.style.clipPath = clipVal;
-          watermarkImg.style.webkitClipPath = clipVal;
-        }
-        let remaining = sketchProgress * totalSketchLen;
-        for (let i = 0; i < sketchMeta.length; i++) {
-          const { el, len } = sketchMeta[i];
-          if (remaining >= len) {
-            el.style.strokeDashoffset = '0';
-            remaining -= len;
-          } else if (remaining > 0) {
-            el.style.strokeDashoffset = `${(len - remaining).toFixed(2)}`;
-            remaining = 0;
-          } else {
-            el.style.strokeDashoffset = `${len}`;
-          }
-        }
-      }
-
-      const MAX_INK_CHARS = 120;
-      let inkRemaining = MAX_INK_CHARS;
-      let charIndex = 0;
-      let typingTimer = null;
-      let isDipping = false;
-      let isDry = false;
-      let isFinished = false;
-
-      const caret = document.createElement('span');
-      caret.id = 'caret-probe';
-
-      function stepTower(now) {
-        if (!sceneLetter.classList.contains('active')) {
-          towerRafId = null;
-          return;
-        }
-        if (lastFrameTime === null) lastFrameTime = now;
-        const dt = now - lastFrameTime;
-        lastFrameTime = now;
-
-        if (!isDry && !isDipping && !isFinished) {
-          sketchProgress = Math.min(1, sketchProgress + dt / TOWER_DURATION_MS);
-          applySketchMask();
-        }
-
-        if (sketchProgress < 1 && !isFinished) {
-          towerRafId = requestAnimationFrame(stepTower);
-        } else {
-          towerRafId = null;
-        }
-      }
-
-      function startTowerTimer() {
-        if (towerRafId !== null) {
-          cancelAnimationFrame(towerRafId);
-          towerRafId = null;
-        }
-        lastFrameTime = null;
-        if (sketchProgress < 1 && !isFinished && sceneLetter.classList.contains('active')) {
-          towerRafId = requestAnimationFrame(stepTower);
-        }
-      }
-
-      function resetTowerTimer() {
-        sketchProgress = 0;
-        applySketchMask();
-        startTowerTimer();
-      }
-
-      function getCaretCoords() {
-        const rect = caret.getBoundingClientRect();
-        if (rect.left === 0 && rect.top === 0) {
-          const cardRect = paperCard.getBoundingClientRect();
-          return { x: cardRect.left + 22, y: cardRect.top + 96 };
-        }
-        return { x: rect.left, y: rect.bottom - 4 };
-      }
-
-      function positionQuillAt(x, y, smooth, angleDeg) {
-        if (smooth) flyingQuill.classList.add('smooth-fly');
-        else flyingQuill.classList.remove('smooth-fly');
-        const tx = x - 8;
-        const ty = y - 56;
-        flyingQuill.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${angleDeg}deg)`;
-        flyingQuill.classList.remove('writing-done');
-      }
-
-      function moveQuillToCaret(smooth) {
-        if (!sceneLetter.classList.contains('active')) return;
-        const pos = getCaretCoords();
-        positionQuillAt(pos.x, pos.y, smooth, -5);
-      }
-
-      function getBottleCoords() {
-        const rect = inkBottleBtn.getBoundingClientRect();
-        return { x: rect.left + rect.width * 0.5, y: rect.top + 4 };
-      }
-
-      function setInkWarning(show) {
-        if (show) {
-          inkBottleBtn.classList.add('needs-dip');
-          dipHint.classList.add('needs-dip');
-          flyingQuill.classList.add('hovering');
-        } else {
-          inkBottleBtn.classList.remove('needs-dip');
-          dipHint.classList.remove('needs-dip');
-          flyingQuill.classList.remove('hovering');
-        }
-      }
-
-      function stopLetterReveal() {
-        clearTimeout(typingTimer);
-        if (towerRafId !== null) {
-          cancelAnimationFrame(towerRafId);
-          towerRafId = null;
-        }
-        flyingQuill.classList.remove('active-quill', 'hovering');
-        setInkWarning(false);
-      }
-
-      function typeNext() {
-        if (isDipping || isFinished || !sceneLetter.classList.contains('active')) return;
-
-        if (charIndex >= queue.length) {
-          isFinished = true;
-          isDry = false;
-          setInkWarning(false);
-          if (caret.parentNode) caret.parentNode.removeChild(caret);
-          flyingQuill.classList.add('writing-done');
-          return;
-        }
-
-        const item = queue[charIndex];
-
-        if (item.pause && item.ch === '') {
-          charIndex++;
-          typingTimer = setTimeout(typeNext, item.pause);
-          return;
-        }
-
-        if (!item.isSignoff && inkRemaining <= 0) {
-          isDry = true;
-          setInkWarning(true);
-          return;
-        }
-
-        const span = document.createElement('span');
-        span.textContent = item.ch;
-
-        if (item.isSignoff) {
-          span.className = item.ch === '\u2665' ? 'signoff-heart' : 'signoff-char';
-          span.style.opacity = '1';
-        } else {
-          span.className = 'letter-char';
-          const inkRatio = Math.max(0, inkRemaining / MAX_INK_CHARS);
-          const opacity = 0.18 + inkRatio * 0.82;
-          span.style.opacity = opacity.toFixed(2);
-          if (item.ch.trim() !== '') {
-            inkRemaining = Math.max(0, inkRemaining - 1);
-          }
-        }
-
-        item.container.appendChild(span);
-        item.container.appendChild(caret);
-        moveQuillToCaret(false);
-        charIndex++;
-
-        let delay = 62;
-        if (item.ch === '.' || item.ch === '!' || item.ch === '?') delay = 180;
-        else if (item.ch === ',' || item.ch === '—' || item.ch === ';') delay = 108;
-        else if (item.ch === ' ') delay = 44;
-
-        typingTimer = setTimeout(typeNext, delay);
-      }
-
-      function triggerDoubleDip() {
-        if (isDipping || isFinished || !sceneLetter.classList.contains('active')) return;
-        isDipping = true;
-        clearTimeout(typingTimer);
-        setInkWarning(false);
-
-        const bottle = getBottleCoords();
-        positionQuillAt(bottle.x, bottle.y - 16, true, -18);
-        setTimeout(() => positionQuillAt(bottle.x, bottle.y + 8, true, -8), 380);
-        setTimeout(() => positionQuillAt(bottle.x, bottle.y - 14, true, -18), 620);
-        setTimeout(() => positionQuillAt(bottle.x, bottle.y + 9, true, -6), 840);
-        setTimeout(() => {
-          inkRemaining = MAX_INK_CHARS;
-          moveQuillToCaret(true);
-        }, 1100);
-        setTimeout(() => {
-          isDipping = false;
-          isDry = false;
-          lastFrameTime = null;
-          startTowerTimer();
-          typeNext();
-        }, 1480);
-      }
-
-      function resetAndPlay() {
-        clearTimeout(typingTimer);
-        isDipping = false;
-        isDry = false;
-        isFinished = false;
-        inkRemaining = MAX_INK_CHARS;
-        charIndex = 0;
-        setInkWarning(false);
-        flyingQuill.classList.remove('writing-done');
-        flyingQuill.classList.add('active-quill');
-        sceneLetter.scrollTop = 0;
-
-        prepareDOM();
-        resetTowerTimer();
-
-        if (paraEls.length > 0) {
-          paraEls[0].appendChild(caret);
-          moveQuillToCaret(false);
-        }
-
-        typingTimer = setTimeout(() => {
-          moveQuillToCaret(false);
-          typeNext();
-        }, 280);
-      }
-
-      window.startLetterReveal = resetAndPlay;
-      window.stopLetterReveal = stopLetterReveal;
-
-      inkBottleBtn.addEventListener('click', triggerDoubleDip);
-      btnReplay.addEventListener('click', resetAndPlay);
-
-      document.getElementById('letter-back-puzzle').addEventListener('click', () => {
-        stopLetterReveal();
-        showScene(scenePuzzle);
-      });
-      document.getElementById('letter-back-moments').addEventListener('click', () => {
-        stopLetterReveal();
-        showScene(sceneMoments);
-        renderFlipbook();
-      });
-
-      window.addEventListener('resize', () => {
-        if (sceneLetter.classList.contains('active') && !isDipping && !isFinished) {
-          moveQuillToCaret(false);
-        }
-      });
-
-      sceneLetter.addEventListener('scroll', () => {
-        if (sceneLetter.classList.contains('active') && !isDipping && !isFinished) {
-          moveQuillToCaret(false);
-        }
-      }, { passive: true });
-    })();
+    // 8. Scene 5: Final Letter
+    document.getElementById('letter-back-puzzle').addEventListener('click', () => {
+      showScene(scenePuzzle);
+    });
+    document.getElementById('letter-back-moments').addEventListener('click', () => {
+      showScene(sceneMoments);
+      renderFlipbook();
+    });
 
     renderFlipbook();
     shufflePuzzle();
