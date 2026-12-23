@@ -1031,15 +1031,13 @@
       overflow: hidden;
     }
 
-    /* Soft cream backing veil so text stays legible over the Paris sketch */
+    /* Whisper-light edge softening so the Eiffel Tower stays crisp */
     .letter-paper-veil {
       position: absolute;
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      background:
-        radial-gradient(ellipse at 50% 42%, rgba(253, 251, 247, 0.86) 0%, rgba(252, 248, 240, 0.74) 64%, rgba(250, 245, 236, 0.44) 100%),
-        linear-gradient(180deg, rgba(253, 251, 247, 0.82) 0%, rgba(253, 251, 247, 0.62) 72%, rgba(253, 251, 247, 0.25) 100%);
+      background: radial-gradient(ellipse at 50% 42%, rgba(253, 251, 247, 0.16) 0%, rgba(253, 251, 247, 0.08) 70%, transparent 100%);
     }
 
     #watermark-svg {
@@ -1058,7 +1056,7 @@
       z-index: 3;
       flex: 1;
       overflow-y: auto;
-      padding: 24px 22px 62px 22px;
+      padding: 20px 20px 58px 20px;
       color: #1c1220;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
@@ -1067,22 +1065,22 @@
 
     .letter-salutation {
       font-family: 'Caveat', cursive;
-      font-size: 30px;
+      font-size: 26px;
       font-weight: 700;
       color: #8c1d40;
-      margin-bottom: 10px;
-      text-shadow: 0 1px 10px rgba(253, 251, 247, 0.96);
+      margin-bottom: 8px;
+      text-shadow: 0 1px 6px rgba(253, 251, 247, 0.9);
     }
 
     .letter-body p {
       font-family: 'Caveat', cursive;
-      font-size: 22.5px;
-      line-height: 1.42;
-      margin-bottom: 12px;
-      min-height: 1.42em;
+      font-size: 19px;
+      line-height: 1.36;
+      margin-bottom: 10px;
+      min-height: 1.36em;
       text-shadow:
-        0 0 8px rgba(253, 251, 247, 0.95),
-        0 1px 2px rgba(253, 251, 247, 0.9);
+        0 0 6px rgba(253, 251, 247, 0.92),
+        0 1px 2px rgba(253, 251, 247, 0.85);
     }
 
     .ink-char {
@@ -1092,14 +1090,14 @@
     .letter-signoff {
       position: relative;
       z-index: 4;
-      margin-top: 14px;
+      margin-top: 12px;
       text-align: right;
       font-family: 'Caveat', cursive;
-      font-size: 27px;
+      font-size: 24px;
       font-weight: 700;
       color: #8c1d40 !important;
       opacity: 1 !important;
-      text-shadow: 0 1px 10px rgba(253, 251, 247, 0.98);
+      text-shadow: 0 1px 6px rgba(253, 251, 247, 0.95);
     }
 
     .letter-signoff .heart {
@@ -1107,16 +1105,16 @@
       opacity: 1 !important;
     }
 
-    /* Borderless Bottom-Left Ink Bottle */
+    /* Bottom-Left Ink Bottle */
     .ink-bottle-btn {
       position: absolute;
       left: 12px;
       bottom: 8px;
       z-index: 12;
-      background: rgba(253, 251, 247, 0.82);
+      background: rgba(253, 251, 247, 0.85);
       backdrop-filter: blur(4px);
       border-radius: 999px;
-      border: 1px solid rgba(43, 30, 46, 0.14);
+      border: 1px solid rgba(43, 30, 46, 0.16);
       padding: 4px 10px 4px 6px;
       display: flex;
       align-items: center;
@@ -1387,21 +1385,21 @@
           </defs>
 
           <g class="wash-group" id="wash-group" filter="url(#wc-blur)" opacity="0">
-            <ellipse cx="180" cy="180" rx="155" ry="120" fill="#9bb5c9" opacity="0.22" />
-            <ellipse cx="120" cy="270" rx="130" ry="110" fill="#c7b4cf" opacity="0.18" />
-            <ellipse cx="250" cy="295" rx="125" ry="100" fill="#e6c3c6" opacity="0.18" />
-            <ellipse cx="180" cy="390" rx="170" ry="115" fill="#e9d9b4" opacity="0.18" />
-            <ellipse cx="180" cy="485" rx="190" ry="95" fill="#d5ddd8" opacity="0.22" />
+            <ellipse cx="180" cy="180" rx="155" ry="120" fill="#9bb5c9" opacity="0.28" />
+            <ellipse cx="120" cy="270" rx="130" ry="110" fill="#c7b4cf" opacity="0.24" />
+            <ellipse cx="250" cy="295" rx="125" ry="100" fill="#e6c3c6" opacity="0.24" />
+            <ellipse cx="180" cy="390" rx="170" ry="115" fill="#e9d9b4" opacity="0.22" />
+            <ellipse cx="180" cy="485" rx="190" ry="95" fill="#d5ddd8" opacity="0.26" />
           </g>
 
-          <g class="skyline-distant" stroke="#465161" stroke-width="0.9" fill="#5e6b7c" fill-opacity="0.14">
+          <g class="skyline-distant" stroke="#3c4656" stroke-width="1" fill="#5e6b7c" fill-opacity="0.22">
             <path d="M0 470 L0 415 L22 415 L28 402 L48 402 L54 415 L78 415 L78 470 Z" />
             <path d="M78 470 L78 424 L105 424 L112 410 L132 410 L138 424 L152 424 L152 470 Z" />
             <path d="M210 470 L210 420 L232 420 L238 408 L262 408 L268 420 L286 420 L286 470 Z" />
             <path d="M286 470 L286 410 L314 410 L320 398 L345 398 L352 410 L360 410 L360 470 Z" />
           </g>
 
-          <g class="skyline-mid" stroke="#2c303a" stroke-width="1" fill="#2c303a" fill-opacity="0.18">
+          <g class="skyline-mid" stroke="#232730" stroke-width="1.2" fill="#2c303a" fill-opacity="0.26">
             <path d="M0 560 L0 442 L10 425 L52 425 L62 442 L62 560 Z" />
             <line x1="16" y1="425" x2="16" y2="412" />
             <line x1="22" y1="425" x2="22" y2="412" />
@@ -1414,7 +1412,7 @@
             <line x1="330" y1="422" x2="330" y2="408" />
           </g>
 
-          <g class="skyline-windows" fill="#e5b84c" opacity="0.78">
+          <g class="skyline-windows" fill="#e5b84c" opacity="0.88">
             <rect x="14" y="458" width="5" height="7" rx="1" />
             <rect x="28" y="458" width="5" height="7" rx="1" />
             <rect x="42" y="476" width="5" height="7" rx="1" />
@@ -1429,7 +1427,7 @@
             <rect x="314" y="492" width="5" height="7" rx="1" />
           </g>
 
-          <g id="tower-strokes" fill="none" stroke="#4a434e" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" opacity="0.28">
+          <g id="tower-strokes" fill="none" stroke="#3f3844" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.44">
             <line x1="180" y1="36" x2="180" y2="86" />
             <path d="M174 86 L186 86 L184 102 L176 102 Z" />
             <path d="M176 102 Q166 250 142 355 Q118 455 76 556" />
