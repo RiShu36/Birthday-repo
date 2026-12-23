@@ -611,6 +611,23 @@
     </div>
   </section>
 
+  <!-- SCENE 2: CAKE REVEAL -->
+  <section class="scene" id="scene-cake">
+    <div class="eyebrow">Cheers to 30</div>
+    <h2 class="title-gold" style="font-size: clamp(28px, 7vw, 38px);">Make a wish</h2>
+    <canvas
+      id="cake-canvas"
+      width="320"
+      height="320"
+      style="width:min(84vw,320px);aspect-ratio:1/1;border-radius:18px;border:1px solid rgba(245,210,122,0.35);background:rgba(16,11,34,0.65);"
+    ></canvas>
+    <div class="env-actions">
+      <button class="small-btn" id="cake-to-letter-btn" type="button">continue to letter</button>
+      <span style="color: rgba(255,248,236,0.28);">·</span>
+      <button class="small-btn" id="cake-back-env-btn" type="button">back to envelope</button>
+    </div>
+  </section>
+
   <!-- SCENE 5: HANDWRITTEN LETTER & PARIS SKETCH -->
   <section class="scene" id="scene-letter">
     <div class="eyebrow">✦ For You · Dec 27 ✦</div>
@@ -886,7 +903,10 @@
     // 4. Scene Switching & Video Reveal Logic
     const sceneCountdown = document.getElementById('scene-countdown');
     const sceneEnvelope = document.getElementById('scene-envelope');
+    const sceneCake = document.getElementById('scene-cake');
     const sceneLetter = document.getElementById('scene-letter');
+    const cakeCanvas = document.getElementById('cake-canvas');
+    const cakeCtx = cakeCanvas.getContext('2d');
     const video = document.getElementById('magic-video');
     const videoOverlay = document.getElementById('video-overlay');
     const videoShield = document.getElementById('video-shield');
@@ -908,6 +928,14 @@
       } else {
         stopScene5();
       }
+    }
+
+    function resetCakeScene() {
+      cakeCtx.clearRect(0, 0, cakeCanvas.width, cakeCanvas.height);
+      cakeCtx.fillStyle = '#fff8ec';
+      cakeCtx.font = '600 20px Cormorant Garamond, serif';
+      cakeCtx.textAlign = 'center';
+      cakeCtx.fillText('30th Cake Canvas Ready', cakeCanvas.width / 2, cakeCanvas.height / 2);
     }
 
     function resetVideoScene() {
@@ -968,7 +996,18 @@
     });
 
     document.getElementById('to-cake-btn').addEventListener('click', () => {
-      alert('Cake section coming next! ✨');
+      clearNoteRevealTimer();
+      video.pause();
+      resetCakeScene();
+      showScene(sceneCake);
+    });
+
+    document.getElementById('cake-to-letter-btn').addEventListener('click', () => {
+      showScene(sceneLetter);
+    });
+
+    document.getElementById('cake-back-env-btn').addEventListener('click', () => {
+      showScene(sceneEnvelope);
     });
 
     // 5. Scene 5: Handwritten Letter, Double-Dip Quill & Eiffel Tower Sketch
