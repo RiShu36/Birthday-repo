@@ -996,155 +996,176 @@
       letter-spacing: 0.06em;
     }
 
-    /* Scene 5: White Card Handwritten Letter & Eiffel Watermark */
+    /* Scene 5: Sketchbook Letter & Eiffel Skyline */
     #scene-letter {
       padding: max(18px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
       justify-content: center;
     }
 
-    .letter-card-white {
+    #scene-letter .title-gold {
+      font-size: clamp(28px, 7vw, 38px);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .sketchbook-card {
       position: relative;
-      width: min(92vw, 410px);
-      height: min(68vh, 560px);
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 26px 24px 28px;
-      color: #242126;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
+      width: min(92vw, 420px);
+      height: min(68vh, 580px);
+      background: #fdfbf7;
+      border-radius: 18px;
+      border: 1.5px solid rgba(245, 210, 122, 0.65);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.58),
+        0 0 36px rgba(245, 210, 122, 0.16);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sketch-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #watermark-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .wash-group {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .letter-scroll {
+      position: relative;
+      z-index: 3;
+      flex: 1;
       overflow-y: auto;
+      padding: 24px 22px 58px 22px;
+      color: #241926;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
-    .letter-card-white::-webkit-scrollbar { display: none; }
+    .letter-scroll::-webkit-scrollbar { display: none; }
 
-    .eiffel-watermark {
-      position: absolute;
-      left: 50%;
-      bottom: 8px;
-      transform: translateX(-50%);
-      width: 78%;
-      max-width: 280px;
-      height: auto;
-      opacity: 0.24;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .letter-hand {
-      position: relative;
-      z-index: 2;
+    .letter-salutation {
       font-family: 'Caveat', cursive;
-      font-size: clamp(22px, 5.4vw, 25px);
-      line-height: 1.42;
-      color: #262328;
-      padding-bottom: 18px;
-    }
-
-    .letter-hand .l-salutation {
-      font-size: clamp(28px, 6.8vw, 32px);
+      font-size: 29px;
       font-weight: 700;
-      color: #1f1c22;
-      margin-bottom: 2px;
+      color: #8c1d40;
+      margin-bottom: 10px;
     }
 
-    .letter-hand .l-date {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 15px;
-      color: #7c7782;
-      margin-bottom: 16px;
-    }
-
-    .letter-hand p {
-      margin-bottom: 14px;
-    }
-
-    .letter-hand .l-sign {
-      text-align: right;
-      font-size: clamp(25px, 6vw, 29px);
-      font-weight: 600;
-      color: #4a454f;
-      margin-top: 14px;
-      margin-bottom: 0;
+    .letter-body p {
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      line-height: 1.38;
+      margin-bottom: 12px;
+      min-height: 1.38em;
     }
 
     .ink-char {
-      opacity: 0;
-      transition: opacity 0.35s ease, color 0.5s ease;
-    }
-    .ink-char.shown {
-      opacity: 1;
-    }
-    .ink-char.soft-ink {
-      color: #8b8691;
+      transition: color 0.12s linear, opacity 0.12s linear;
     }
 
-    /* Inkwell Bottle (bottom-left inside card area) */
-    #ink-bottle {
-      position: fixed;
-      left: 22px;
-      bottom: 84px;
-      width: 34px;
-      height: 38px;
-      z-index: 32;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.28));
-    }
-    #scene-letter.active #ink-bottle {
-      opacity: 1;
-      visibility: visible;
+    .letter-signoff {
+      position: relative;
+      z-index: 4;
+      margin-top: 14px;
+      text-align: right;
+      font-family: 'Caveat', cursive;
+      font-size: 27px;
+      font-weight: 700;
+      color: #8c1d40 !important;
+      opacity: 1 !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
-    /* Floating Quill Pen */
-    #quill-pen {
-      position: fixed;
-      left: 0;
-      top: 0;
-      width: 64px;
-      height: 64px;
-      z-index: 35;
-      pointer-events: none;
-      opacity: 0;
-      visibility: hidden;
-      transform: translate(-120px, -120px);
-      transform-origin: 6px 58px;
-      will-change: transform, opacity;
-      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.32));
-    }
-    #scene-letter.active #quill-pen.visible {
-      opacity: 1;
-      visibility: visible;
+    .letter-signoff .heart {
+      color: #d62849 !important;
+      opacity: 1 !important;
     }
 
-    /* Pill Action Buttons */
-    .letter-actions {
+    /* Borderless Bottom-Left Ink Bottle */
+    .ink-bottle-btn {
+      position: absolute;
+      left: 12px;
+      bottom: 8px;
+      z-index: 12;
+      background: transparent;
+      border: none;
+      padding: 4px 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: #3c2a3e;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: transform 0.2s ease;
+    }
+
+    .ink-bottle-btn:active { transform: scale(0.92); }
+
+    .ink-bottle-btn.pulse {
+      animation: bottlePulse 1.1s ease-in-out infinite;
+    }
+
+    @keyframes bottlePulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(140, 29, 64, 0)); }
+      50% { transform: scale(1.08); filter: drop-shadow(0 0 8px rgba(140, 29, 64, 0.65)); }
+    }
+
+    .scene5-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 12px;
-      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
       justify-content: center;
-      margin-top: 16px;
-      z-index: 20;
+      z-index: 15;
     }
-    .letter-pill-btn {
-      padding: 9px 20px;
+
+    .pill-btn {
+      padding: 8px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(245, 210, 122, 0.42);
-      background: rgba(20, 15, 45, 0.55);
-      backdrop-filter: blur(6px);
-      color: rgba(255, 248, 236, 0.85);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11.5px;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-    .letter-pill-btn:active { transform: scale(0.96); }
-    .letter-pill-btn:hover {
-      border-color: var(--gold);
+      border: 1px solid rgba(245, 210, 122, 0.45);
+      background: rgba(20, 15, 45, 0.68);
       color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .pill-btn:active { transform: scale(0.95); }
+    .pill-btn:hover { background: rgba(245, 210, 122, 0.16); }
+
+    /* Fixed 64x64 Feather Quill */
+    #flying-quill {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 64px;
+      height: 64px;
+      z-index: 99999;
+      pointer-events: none;
+      opacity: 0;
+      display: none;
+      transform-origin: 8px 56px;
+      will-change: transform;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.32));
     }
   </style>
 </head>
@@ -1329,71 +1350,136 @@
     </div>
   </section>
 
-  <!-- SCENE 5: ANIMATED HANDWRITTEN LETTER -->
+  <!-- SCENE 5: HANDWRITTEN LETTER & PARIS SKETCH -->
   <section class="scene" id="scene-letter">
     <div class="eyebrow">✦ For You · Dec 27 ✦</div>
-    <h2 class="title-gold" style="font-size: clamp(28px, 7vw, 38px); margin-bottom: 14px;">My Letter to You</h2>
+    <h2 class="title-gold">My Letter to You</h2>
 
-    <div class="letter-card-white" id="letter-parchment">
-      <div class="letter-hand" id="letter-hand">
-        <p class="l-salutation" data-ink>My favorite human,</p>
-        <div class="l-date">Dec 27, 2026</div>
-        <p data-ink>Happy 30th birthday. First of all, congratulations on surviving another year of my terrible jokes, my "five more minutes" promises, our nightly food-decision debates, and at least 47 blurry photos I swore were "totally candid and aesthetic."</p>
-        <p data-ink>People love to act like turning thirty is some serious milestone, when really it just means you now get to be wonderfully wise, slightly more selective about staying up past eleven, and somehow even more impossible to beat in an argument. I hope you never lose that spark — the quiet, ordinary magic you bring into every single day — the way you turn a regular evening into home, your endless patience, and the gentle way you love me even when I am being impossible.</p>
-        <p data-ink>Looking back at every memory we have built — and forward to every new road, new apartment, and new adventure waiting for us — I honestly cannot imagine walking through this next decade beside anyone else.</p>
-        <p data-ink>Here is to calm mornings, louder laughs, better photos (no promises), and every single dream your heart has been quietly wishing for.</p>
-        <p class="l-sign" data-ink>Always yours, Prince ♥</p>
+    <div class="sketchbook-card" id="sketchbook-card">
+      <div class="sketch-bg">
+        <svg id="watermark-svg" viewBox="0 0 360 560" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <filter id="wc-blur" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="4" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" />
+              <feGaussianBlur stdDeviation="5" />
+            </filter>
+          </defs>
+
+          <g class="wash-group" id="wash-group" filter="url(#wc-blur)" opacity="0">
+            <ellipse cx="180" cy="180" rx="155" ry="120" fill="#9bb5c9" opacity="0.28" />
+            <ellipse cx="120" cy="270" rx="130" ry="110" fill="#c7b4cf" opacity="0.24" />
+            <ellipse cx="250" cy="295" rx="125" ry="100" fill="#e6c3c6" opacity="0.24" />
+            <ellipse cx="180" cy="390" rx="170" ry="115" fill="#e9d9b4" opacity="0.22" />
+            <ellipse cx="180" cy="485" rx="190" ry="95" fill="#d5ddd8" opacity="0.26" />
+          </g>
+
+          <g class="skyline-distant" stroke="#465161" stroke-width="1" fill="#5e6b7c" fill-opacity="0.22">
+            <path d="M0 470 L0 415 L22 415 L28 402 L48 402 L54 415 L78 415 L78 470 Z" />
+            <path d="M78 470 L78 424 L105 424 L112 410 L132 410 L138 424 L152 424 L152 470 Z" />
+            <path d="M210 470 L210 420 L232 420 L238 408 L262 408 L268 420 L286 420 L286 470 Z" />
+            <path d="M286 470 L286 410 L314 410 L320 398 L345 398 L352 410 L360 410 L360 470 Z" />
+          </g>
+
+          <g class="skyline-mid" stroke="#2c303a" stroke-width="1.2" fill="#2c303a" fill-opacity="0.26">
+            <path d="M0 560 L0 442 L10 425 L52 425 L62 442 L62 560 Z" />
+            <line x1="16" y1="425" x2="16" y2="412" />
+            <line x1="22" y1="425" x2="22" y2="412" />
+            <path d="M62 560 L62 458 L72 444 L108 444 L116 458 L116 560 Z" />
+            <line x1="82" y1="444" x2="82" y2="432" />
+            <path d="M244 560 L244 456 L254 440 L292 440 L300 456 L300 560 Z" />
+            <line x1="268" y1="440" x2="268" y2="428" />
+            <path d="M300 560 L300 438 L312 422 L352 422 L360 438 L360 560 Z" />
+            <line x1="322" y1="422" x2="322" y2="408" />
+            <line x1="330" y1="422" x2="330" y2="408" />
+          </g>
+
+          <g class="skyline-windows" fill="#f5d27a" opacity="0.88">
+            <rect x="14" y="458" width="5" height="7" rx="1" />
+            <rect x="28" y="458" width="5" height="7" rx="1" />
+            <rect x="42" y="476" width="5" height="7" rx="1" />
+            <rect x="14" y="494" width="5" height="7" rx="1" />
+            <rect x="74" y="472" width="4" height="6" rx="1" />
+            <rect x="92" y="488" width="4" height="6" rx="1" />
+            <rect x="258" y="470" width="4" height="6" rx="1" />
+            <rect x="276" y="486" width="4" height="6" rx="1" />
+            <rect x="314" y="454" width="5" height="7" rx="1" />
+            <rect x="330" y="454" width="5" height="7" rx="1" />
+            <rect x="344" y="474" width="5" height="7" rx="1" />
+            <rect x="314" y="492" width="5" height="7" rx="1" />
+          </g>
+
+          <g id="tower-strokes" fill="none" stroke="#4a434e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.46">
+            <line x1="180" y1="36" x2="180" y2="86" />
+            <path d="M174 86 L186 86 L184 102 L176 102 Z" />
+            <path d="M176 102 Q166 250 142 355 Q118 455 76 556" />
+            <path d="M184 102 Q194 250 218 355 Q242 455 284 556" />
+            <path d="M178 140 Q172 260 154 355 Q138 430 116 490" />
+            <path d="M182 140 Q188 260 206 355 Q222 430 244 490" />
+            <line x1="158" y1="220" x2="202" y2="220" />
+            <line x1="154" y1="228" x2="206" y2="228" />
+            <line x1="138" y1="348" x2="222" y2="348" />
+            <line x1="132" y1="362" x2="228" y2="362" />
+            <line x1="112" y1="452" x2="248" y2="452" />
+            <line x1="106" y1="464" x2="254" y2="464" />
+            <path d="M116 556 A64 62 0 0 1 244 556" />
+            <line x1="168" y1="165" x2="192" y2="165" />
+            <line x1="162" y1="228" x2="198" y2="288" />
+            <line x1="198" y1="228" x2="162" y2="288" />
+            <line x1="146" y1="288" x2="214" y2="348" />
+            <line x1="214" y1="288" x2="146" y2="348" />
+            <line x1="132" y1="362" x2="224" y2="452" />
+            <line x1="228" y1="362" x2="136" y2="452" />
+            <line x1="94" y1="504" x2="130" y2="464" />
+            <line x1="266" y1="504" x2="230" y2="464" />
+          </g>
+        </svg>
       </div>
 
-      <!-- Subtle Eiffel Tower Watermark behind the lower half -->
-      <svg class="eiffel-watermark" viewBox="0 0 220 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <g fill="none" stroke="#6c6874" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M 110 8 L 107 40 L 102 108 Q 92 200 32 328" />
-          <path d="M 110 8 L 113 40 L 118 108 Q 128 200 188 328" />
-          <path d="M 70 328 Q 110 232 150 328" />
-          <path d="M 52 246 L 168 246 M 74 176 L 146 176 M 95 102 L 125 102" />
-          <path d="M 60 246 L 110 176 L 160 246 M 160 246 L 110 212 L 60 246" stroke-width="1.2"/>
-          <path d="M 78 176 L 110 102 L 142 176 M 142 176 L 110 140 L 78 176" stroke-width="1.2"/>
-          <path d="M 20 328 L 200 328" stroke-width="1.8"/>
-        </g>
-      </svg>
+      <div class="letter-scroll" id="letter-scroll">
+        <div class="letter-body" id="letter-body"></div>
+        <div class="letter-signoff" id="letter-signoff" style="display: none;">
+          Always yours, Prince <span class="heart">♥</span>
+        </div>
+      </div>
+
+      <button type="button" class="ink-bottle-btn" id="ink-bottle-btn" aria-label="Dip ink">
+        <svg width="26" height="32" viewBox="0 0 26 32" fill="none">
+          <rect x="8" y="2" width="10" height="5" rx="1.5" fill="#2b1e2e" />
+          <path d="M9 7 L17 7 L22 14 L22 27 C22 29 20.5 30 18.5 30 L7.5 30 C5.5 30 4 29 4 27 L4 14 Z" fill="#f8f2e8" stroke="#2b1e2e" stroke-width="1.8" />
+          <path d="M5.5 18 L20.5 18 L20.5 26.8 C20.5 28 19.6 28.5 18.2 28.5 L7.8 28.5 C6.4 28.5 5.5 28 5.5 26.8 Z" fill="#2a1c36" />
+        </svg>
+        <span id="ink-label">Dip Ink</span>
+      </button>
     </div>
 
-    <!-- Inkwell Bottle -->
-    <svg id="ink-bottle" viewBox="0 0 48 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="17" y="4" width="14" height="6" rx="2" fill="#8b8894" stroke="#3c3942" stroke-width="1.2"/>
-      <path d="M 18 10 L 30 10 L 31 18 L 40 28 C 43 32 42 46 34 48 L 14 48 C 6 46 5 32 8 28 L 17 18 Z" fill="rgba(255,255,255,0.92)" stroke="#5b5763" stroke-width="1.5"/>
-      <path d="M 10 34 Q 24 30 38 34 L 36 44 C 35 46 13 46 12 44 Z" fill="#2e2b36"/>
-      <ellipse cx="17" cy="30" rx="2.5" ry="5.5" transform="rotate(-18 17 30)" fill="rgba(255,255,255,0.55)"/>
-    </svg>
-
-    <!-- Floating Quill Pen -->
-    <svg id="quill-pen" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M 6 58 L 16 42 L 22 48 Z" fill="#e6e2dc" stroke="#423d46" stroke-width="1.1"/>
-      <path d="M 6 58 L 19 45" stroke="#1f1c22" stroke-width="1.2"/>
-      <path d="M 18 46 C 24 28, 38 12, 58 6 C 54 24, 42 38, 22 46 Z" fill="#faf7f2" stroke="#57515c" stroke-width="1.2"/>
-      <path d="M 19 45 C 31 32, 43 19, 57 7" stroke="#57515c" stroke-width="1.1" fill="none"/>
-      <path d="M 32 24 L 38 22 M 39 17 L 45 15 M 27 33 L 34 31" stroke="#8e8794" stroke-width="0.9"/>
-    </svg>
-
-    <div class="letter-actions">
-      <button class="letter-pill-btn" id="letter-replay-btn" type="button">replay reveal</button>
-      <button class="letter-pill-btn" id="letter-back-puzzle" type="button">back to puzzle</button>
-      <button class="letter-pill-btn" id="letter-back-moments" type="button">back to moments</button>
+    <div class="scene5-actions">
+      <button class="pill-btn" id="letter-replay-btn" type="button">replay reveal</button>
+      <button class="pill-btn" id="letter-back-puzzle" type="button">back to puzzle</button>
+      <button class="pill-btn" id="letter-back-moments" type="button">back to moments</button>
     </div>
   </section>
+
+  <svg id="flying-quill" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <path d="M8 56 L16 42 C24 26 38 12 56 6 C50 22 40 34 26 42 L14 48 L8 56 Z" fill="#f6ead6" stroke="#4a2c38" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M8 56 L20 44 C30 34 42 20 56 6" stroke="#6f253f" stroke-width="1.6" stroke-linecap="round" />
+    <path d="M8 56 L13 51" stroke="#1b1422" stroke-width="2.6" stroke-linecap="round" />
+  </svg>
 
   <script>
     // 1. Starfield & Shooting Stars
     const canvas = document.getElementById('sky-canvas');
     const ctx = canvas.getContext('2d');
     let stars = [];
-    let meteors = [];
+    let meteors = [
+      { x: 140, y: 90, len: 76, vx: 6.5, vy: 2.8, life: 0.9 },
+      { x: 320, y: 140, len: 64, vx: 5.8, vy: 2.4, life: 0.75 }
+    ];
 
     function resizeSky() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      stars = Array.from({ length: 110 }, () => ({
+      stars = Array.from({ length: 140 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
         r: Math.random() * 1.6 + 0.3,
@@ -2475,602 +2561,205 @@
       showScene(sceneLetter);
     });
 
-    // 8. Scene 5: Animated Handwritten Letter (White Card + Ink-Fade + Double-Dip Quill)
-    const letterParchment = document.getElementById('letter-parchment');
-    const quillPen = document.getElementById('quill-pen');
-    const inkBottle = document.getElementById('ink-bottle');
-    const inkBlocks = Array.from(document.querySelectorAll('#letter-hand [data-ink]'));
-
-    const inkSpans = [];
-    inkBlocks.forEach((el) => {
-      const text = el.textContent;
-      el.textContent = '';
-      for (const ch of text) {
-        const sp = document.createElement('span');
-        sp.className = 'ink-char';
-        sp.textContent = ch;
-        el.appendChild(sp);
-        inkSpans.push(sp);
-      }
-    });
-
-    let s5Timers = [];
-    let s5RunId = 0;
-
-    function clearS5Timers() {
-      s5Timers.forEach(id => clearTimeout(id));
-      s5Timers = [];
-    }
-
-    function stopScene5() {
-      s5RunId++;
-      clearS5Timers();
-      quillPen.classList.remove('visible');
-    }
-
-    function moveQuillTo(x, y, tiltDeg = -8) {
-      quillPen.style.transform = `translate(${Math.round(x - 6)}px, ${Math.round(y - 58)}px) rotate(${tiltDeg}deg)`;
-    }
-
-    function dipQuillInBottle(runId, done) {
-      const rect = inkBottle.getBoundingClientRect();
-      const bx = rect.left + rect.width * 0.5;
-      const by = rect.top + 8;
-      quillPen.style.transition = 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)';
-      moveQuillTo(bx, by - 10, 12);
-      s5Timers.push(setTimeout(() => {
-        if (runId !== s5RunId) return;
-        moveQuillTo(bx, by + 6, 16);
-      }, 220));
-      s5Timers.push(setTimeout(() => {
-        if (runId !== s5RunId) return;
-        moveQuillTo(bx, by - 12, 4);
-      }, 420));
-      s5Timers.push(setTimeout(() => {
-        if (runId !== s5RunId) return;
-        quillPen.style.transition = 'transform 55ms linear';
-        done();
-      }, 600));
-    }
-
-    function startScene5() {
-      stopScene5();
-      const runId = s5RunId;
-      letterParchment.scrollTop = 0;
-
-      inkSpans.forEach(sp => {
-        sp.classList.remove('shown', 'soft-ink');
-      });
-
-      quillPen.classList.add('visible');
-
-      s5Timers.push(setTimeout(() => {
-        if (runId !== s5RunId) return;
-        dipQuillInBottle(runId, () => {
-          let i = 0;
-          let sinceDip = 0;
-
-          function step() {
-            if (runId !== s5RunId) return;
-            if (i >= inkSpans.length) {
-              quillPen.classList.remove('visible');
-              return;
-            }
-            const sp = inkSpans[i++];
-            sp.classList.add('shown');
-            sinceDip++;
-
-            const r = sp.getBoundingClientRect();
-            const pRect = letterParchment.getBoundingClientRect();
-            if (r.bottom > pRect.bottom - 56) {
-              letterParchment.scrollTop += (r.bottom - (pRect.bottom - 56));
-            }
-            const nr = sp.getBoundingClientRect();
-            if (nr.width > 0 && nr.height > 0) {
-              moveQuillTo(nr.right, nr.bottom - 4, -6 + Math.sin(i * 0.6) * 4);
-            }
-
-            if (sinceDip >= 140) {
-              sinceDip = 0;
-              dipQuillInBottle(runId, () => step());
-              return;
-            }
-            const delay = sp.textContent === ' ' ? 14 : 26;
-            s5Timers.push(setTimeout(step, delay));
-          }
-          step();
-        });
-      }, 280));
-    }
-
-    document.getElementById('letter-replay-btn').addEventListener('click', startScene5);
-    document.getElementById('letter-back-puzzle').addEventListener('click', () => {
-      showScene(scenePuzzle);
-    });
-    document.getElementById('letter-back-moments').addEventListener('click', () => {
-      showScene(sceneMoments);
-      renderFlipbook();
-    });
-
-    renderFlipbook();
-    });
-    btnBackEnv.addEventListener('click', () => {
-      resetVideoScene();
-      showScene(sceneEnvelope);
-    });
-
-    window.addEventListener('resize', resizeCake);
-    resizeCake();
-    requestAnimationFrame(drawCakeScene);
-
-    // 6. Scene 3: Responsive 2-Page Scrapbook Flipbook (Smooth Cover Hinge + Synced Cross-Fade)
-    const ASSET_VERSION = 'sync-flip-2';
-
-    const MONTHS = [
-      { name: 'January',   file: 'jan.jpg',       note: "Official start of 'this year we'll be super organized.' Status: still looking for the charger." },
-      { name: 'February',  file: 'feb.jpg',       note: "Still pretending we remember what happened in the first two weeks of the year." },
-      { name: 'March',     file: 'march.jpg',     note: "Survived another month of 'let's just stay in' vs. 'okay, fine, let's go out.'" },
-      { name: 'April',     file: 'april.jpg',     note: "Peak confidence that we can plan things ahead of time. Spoiler: we winged it." },
-      { name: 'May',       file: 'may.jpg',       note: "Somehow made it nearly halfway through 2026 without losing our minds." },
-      { name: 'June',      file: 'june.jpg',      note: "Mid-year review: 10/10 vibes, 2/10 decision-making on what to eat." },
-      { name: 'July',      file: 'july.jpg',      note: "Weather said stay inside. We debated it for 45 minutes and still went out." },
-      { name: 'August',    file: 'august.jpg',    note: "Another month of saying 'we need to take more photos' and taking 47 blurry ones." },
-      { name: 'September', file: 'september.jpg', note: "Officially entering the 'how is it almost October already?' phase of the year." },
-      { name: 'October',   file: 'october.jpg',   note: "Good times, questionable sleep schedules, and zero regrets." },
-      { name: 'November',  file: 'november.jpg',  note: "Mentally already in December. Physically still catching up from September." },
-      { name: 'December',  file: 'december.jpg',  note: "Made it to the finish line! Also, happy 30th to my favorite human. 🎉" }
+    // 8. Scene 5: Sketchbook Letter, Synced 22s Eiffel Sketch & Double-Dip Quill
+    const LETTER_SALUTATION = 'My favorite human,';
+    const LETTER_PARAGRAPHS = [
+      "Happy 30th birthday! If I had tickets to Paris right now, I'd hand them to you before you could even finish reading this — so for now, consider this Eiffel Tower sketch our temporary Paris theme.",
+      "We also bought our very first car this year — our Mahindra XUV 3XO! No more getting all dressed up only to sit on the scooty and pray the wind doesn't ruin everything.",
+      "Beyond the laughs, I want you to know how deeply grateful I am for the quiet, ordinary magic you bring into every single day — the way you turn a regular evening into home, your endless patience, and the gentle way you love me.",
+      "Looking back at every memory we have built — and forward to every new road, new apartment, and new adventure waiting for us — I honestly cannot imagine walking through this next decade beside anyone else.",
+      "Here is to calm mornings, louder laughs, better photos (no promises), and every single dream your heart has been quietly wishing for."
     ];
 
-    const bookCover = document.getElementById('book-cover');
-    const bookSpread = document.getElementById('book-spread');
-    const bookViewport = document.getElementById('book-viewport');
-    const spreadStamp = document.getElementById('spread-stamp');
-    const spreadMonthTitle = document.getElementById('spread-month-title');
-    const spreadHumour = document.getElementById('spread-humour');
-    const spreadCounter = document.getElementById('spread-counter');
-    const spreadImg = document.getElementById('spread-img');
-    const spreadFallback = document.getElementById('spread-fallback');
-    const fbMonthText = document.getElementById('fb-month-text');
-    const fbFileText = document.getElementById('fb-file-text');
-    const spreadCaption = document.getElementById('spread-caption');
-    const bookPrevBtn = document.getElementById('book-prev-btn');
-    const bookNextBtn = document.getElementById('book-next-btn');
-    const flipbookStatus = document.getElementById('flipbook-status');
-    const toPuzzleBtn = document.getElementById('to-puzzle-btn');
+    const letterBody = document.getElementById('letter-body');
+    const letterScroll = document.getElementById('letter-scroll');
+    const signoffEl = document.getElementById('letter-signoff');
+    const quillEl = document.getElementById('flying-quill');
+    const bottleBtn = document.getElementById('ink-bottle-btn');
+    const inkLabel = document.getElementById('ink-label');
+    const washGroup = document.getElementById('wash-group');
 
-    let bookPageIdx = -1;
-    let isTurning = false;
-    let renderToken = 0;
-    let turnId = 0;
-    let turnTimers = [];
-    const visitedMonths = new Set();
-
-    function clearTurnTimers() {
-      turnTimers.forEach(id => clearTimeout(id));
-      turnTimers = [];
-    }
-
-    function monthUrl(file) {
-      return `${file}?v=${encodeURIComponent(ASSET_VERSION)}`;
-    }
-
-    const preloadedImages = MONTHS.map((m) => {
-      const img = new Image();
-      img.src = monthUrl(m.file);
-      return img;
+    const strokeEls = Array.from(document.querySelectorAll('#watermark-svg line, #watermark-svg path'));
+    const strokeLengths = strokeEls.map((el) => {
+      const len = typeof el.getTotalLength === 'function' ? el.getTotalLength() : 100;
+      el.style.strokeDasharray = len;
+      el.style.strokeDashoffset = len;
+      return len;
     });
 
-    function paintSpreadContent(idx) {
-      const m = MONTHS[idx];
-      const token = ++renderToken;
-      const url = monthUrl(m.file);
-      const numStr = String(idx + 1).padStart(2, '0');
+    let queue = [];
+    let currentIdx = 0;
+    let inkRemaining = 1;
+    let isDry = false;
+    let isDipping = false;
+    let sketchElapsed = 0;
+    const SKETCH_DURATION = 22000;
+    let lastTick = performance.now();
+    let typingTimer = null;
+    let sketchRafId = null;
+    let dipTimers = [];
 
-      visitedMonths.add(idx);
-      spreadStamp.textContent = `${numStr} · 2026`;
-      spreadMonthTitle.textContent = m.name;
-      spreadHumour.textContent = m.note;
-      spreadCounter.textContent = `${numStr} / 12`;
-      spreadCaption.textContent = m.name;
-      fbMonthText.textContent = m.name;
-      fbFileText.textContent = m.file;
-
-      const cached = preloadedImages[idx];
-      if (cached && cached.complete && cached.naturalWidth > 0) {
-        spreadImg.alt = m.name;
-        spreadImg.src = url;
-        spreadImg.style.display = 'block';
-        spreadFallback.style.display = 'none';
-      } else {
-        spreadImg.style.display = 'none';
-        spreadFallback.style.display = 'flex';
-        const probe = new Image();
-        probe.onload = () => {
-          if (token !== renderToken || bookPageIdx !== idx) return;
-          spreadImg.alt = m.name;
-          spreadImg.src = url;
-          spreadImg.style.display = 'block';
-          spreadFallback.style.display = 'none';
-        };
-        probe.onerror = () => {
-          if (token !== renderToken || bookPageIdx !== idx) return;
-          spreadImg.style.display = 'none';
-          spreadFallback.style.display = 'flex';
-        };
-        probe.src = url;
-      }
-
-      flipbookStatus.textContent = `${m.name} · ${numStr}/12`;
-      bookPrevBtn.disabled = false;
-      bookNextBtn.disabled = idx >= 11;
-
-      if (visitedMonths.size === 12 || idx === 11) {
-        toPuzzleBtn.classList.add('unlocked');
-      }
+    function clearDipTimers() {
+      dipTimers.forEach(id => clearTimeout(id));
+      dipTimers = [];
     }
 
-    function createLeaf(direction) {
-      const leaf = document.createElement('div');
-      leaf.className = `page-turn-leaf ${direction}`;
-
-      const front = document.createElement('div');
-      front.className = 'leaf-face front';
-
-      const back = document.createElement('div');
-      back.className = 'leaf-face back';
-
-      const crease = document.createElement('div');
-      crease.className = 'leaf-crease';
-
-      leaf.append(front, back, crease);
-      return leaf;
+    function moveQuillTo(x, y, angle = -6) {
+      quillEl.style.transform = `translate3d(${Math.round(x - 8)}px, ${Math.round(y - 56)}px, 0) rotate(${angle}deg)`;
     }
 
-    function turnToPage(nextIdx, direction) {
-      if (isTurning) return;
+    function prepareDOM() {
+      letterBody.innerHTML = '';
+      signoffEl.style.display = 'none';
+      queue = [];
 
-      if (nextIdx === -1) {
-        clearTurnTimers();
-        const id = ++turnId;
-        isTurning = true;
-        bookCover.style.display = 'flex';
-        void bookCover.offsetWidth;
-        requestAnimationFrame(() => {
-          if (id !== turnId) return;
-          bookCover.classList.remove('opening');
-        });
-        turnTimers.push(setTimeout(() => {
-          if (id !== turnId) return;
-          bookSpread.classList.remove('open', 'opening-reveal');
-          bookSpread.querySelectorAll('.spread-page').forEach(p => p.classList.remove('is-fading'));
-          bookPageIdx = -1;
-          flipbookStatus.textContent = 'Cover';
-          bookPrevBtn.disabled = true;
-          bookNextBtn.disabled = false;
-          isTurning = false;
-        }, 780));
-        return;
-      }
+      const sal = document.createElement('div');
+      sal.className = 'letter-salutation';
+      sal.textContent = LETTER_SALUTATION;
+      letterBody.appendChild(sal);
 
-      if (bookPageIdx === -1 && nextIdx === 0) {
-        clearTurnTimers();
-        const id = ++turnId;
-        isTurning = true;
-        bookPageIdx = 0;
-        paintSpreadContent(0);
-
-        bookSpread.classList.add('open', 'opening-reveal');
-        requestAnimationFrame(() => {
-          if (id !== turnId) return;
-          bookCover.classList.add('opening');
-        });
-
-        turnTimers.push(setTimeout(() => {
-          if (id !== turnId) return;
-          bookCover.style.display = 'none';
-          bookSpread.classList.remove('opening-reveal');
-          isTurning = false;
-        }, 800));
-        return;
-      }
-
-      clearTurnTimers();
-      const id = ++turnId;
-      isTurning = true;
-
-      const pages = Array.from(bookSpread.querySelectorAll('.spread-page'));
-      const leaf = createLeaf(direction);
-      bookSpread.appendChild(leaf);
-
-      pages.forEach(p => p.classList.add('is-fading'));
-
-      turnTimers.push(setTimeout(() => {
-        if (id !== turnId) return;
-        bookPageIdx = nextIdx;
-        paintSpreadContent(nextIdx);
-
-        void bookSpread.offsetWidth;
-        requestAnimationFrame(() => {
-          if (id !== turnId) return;
-          pages.forEach(p => p.classList.remove('is-fading'));
-        });
-      }, 165));
-
-      turnTimers.push(setTimeout(() => {
-        if (id !== turnId) return;
-        leaf.remove();
-        isTurning = false;
-      }, 570));
-    }
-
-    function renderFlipbook() {
-      if (bookPageIdx === -1) {
-        bookCover.classList.remove('opening');
-        bookCover.style.display = 'flex';
-        bookSpread.classList.remove('open', 'opening-reveal');
-        bookSpread.querySelectorAll('.spread-page').forEach(p => p.classList.remove('is-fading'));
-        flipbookStatus.textContent = 'Cover';
-        bookPrevBtn.disabled = true;
-        bookNextBtn.disabled = false;
-        return;
-      }
-      bookCover.style.display = 'none';
-      bookSpread.classList.add('open');
-      paintSpreadContent(bookPageIdx);
-    }
-
-    function openBookNext() {
-      if (!isTurning && bookPageIdx < 11) {
-        turnToPage(bookPageIdx + 1, 'next');
-      }
-    }
-
-    function openBookPrev() {
-      if (!isTurning && bookPageIdx > -1) {
-        turnToPage(bookPageIdx - 1, 'prev');
-      }
-    }
-
-    bookCover.addEventListener('click', openBookNext);
-    bookCover.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openBookNext();
-      }
-    });
-    bookNextBtn.addEventListener('click', openBookNext);
-    bookPrevBtn.addEventListener('click', openBookPrev);
-
-    let fbTouchStartX = 0;
-    bookViewport.addEventListener('touchstart', (e) => {
-      fbTouchStartX = e.touches[0].clientX;
-    }, { passive: true });
-
-    bookViewport.addEventListener('touchend', (e) => {
-      const dx = e.changedTouches[0].clientX - fbTouchStartX;
-      if (Math.abs(dx) > 40) {
-        if (dx < 0) openBookNext();
-        else openBookPrev();
-      }
-    }, { passive: true });
-
-    document.getElementById('moments-back-cake').addEventListener('click', () => {
-      showScene(sceneCake);
-      resizeCake();
-    });
-
-    toPuzzleBtn.addEventListener('click', () => {
-      showScene(scenePuzzle);
-    });
-
-    // 7. Scene 4: 3x3 Sliding Puzzle (puzzel.png)
-    const puzzleBoard = document.getElementById('puzzle-board');
-    const puzzleStatus = document.getElementById('puzzle-status');
-    const toLetterBtn = document.getElementById('to-letter-btn');
-    let tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-
-    function isSolved() {
-      return tiles.every((val, idx) => val === idx);
-    }
-
-    function renderPuzzle() {
-      puzzleBoard.innerHTML = '';
-      tiles.forEach((val, idx) => {
-        const tile = document.createElement('button');
-        tile.type = 'button';
-        tile.className = 'puzzle-tile' + (val === 8 ? ' empty' : '');
-        if (val !== 8) {
-          const col = val % 3;
-          const row = Math.floor(val / 3);
-          tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
-          tile.addEventListener('click', () => moveTile(idx));
+      LETTER_PARAGRAPHS.forEach((text) => {
+        const p = document.createElement('p');
+        letterBody.appendChild(p);
+        for (const ch of text) {
+          const span = document.createElement('span');
+          span.className = 'ink-char';
+          span.textContent = ch;
+          span.style.opacity = '0';
+          p.appendChild(span);
+          queue.push(span);
         }
-        puzzleBoard.appendChild(tile);
       });
     }
 
-    function moveTile(idx) {
-      const emptyIdx = tiles.indexOf(8);
-      const r1 = Math.floor(idx / 3), c1 = idx % 3;
-      const r2 = Math.floor(emptyIdx / 3), c2 = emptyIdx % 3;
-      if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) return;
-      [tiles[idx], tiles[emptyIdx]] = [tiles[emptyIdx], tiles[idx]];
-      renderPuzzle();
-      if (isSolved()) {
-        puzzleStatus.textContent = 'You solved it! ✨';
-        toLetterBtn.style.display = 'inline-block';
-      }
+    function updateSketch(dt) {
+      if (isDry || isDipping || sketchElapsed >= SKETCH_DURATION) return;
+      sketchElapsed = Math.min(SKETCH_DURATION, sketchElapsed + dt);
+      const progress = sketchElapsed / SKETCH_DURATION;
+
+      strokeEls.forEach((el, i) => {
+        const start = (i / strokeEls.length) * 0.72;
+        const end = start + 0.28;
+        const local = Math.max(0, Math.min(1, (progress - start) / (end - start)));
+        el.style.strokeDashoffset = strokeLengths[i] * (1 - local);
+      });
+
+      washGroup.style.opacity = Math.min(1, progress * 1.15);
     }
 
-    function shufflePuzzle() {
-      tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-      let emptyIdx = 8;
-      let prevIdx = -1;
-      for (let i = 0; i < 40; i++) {
-        const r = Math.floor(emptyIdx / 3), c = emptyIdx % 3;
-        const neighbors = [];
-        if (r > 0) neighbors.push(emptyIdx - 3);
-        if (r < 2) neighbors.push(emptyIdx + 3);
-        if (c > 0) neighbors.push(emptyIdx - 1);
-        if (c < 2) neighbors.push(emptyIdx + 1);
-        const filtered = neighbors.filter(n => n !== prevIdx);
-        const pick = filtered[Math.floor(Math.random() * filtered.length)];
-        [tiles[emptyIdx], tiles[pick]] = [tiles[pick], tiles[emptyIdx]];
-        prevIdx = emptyIdx;
-        emptyIdx = pick;
+    function sketchLoop(now) {
+      if (!sceneLetter.classList.contains('active')) {
+        sketchRafId = null;
+        return;
       }
-      if (isSolved()) shufflePuzzle();
-      puzzleStatus.textContent = '';
-      toLetterBtn.style.display = 'none';
-      renderPuzzle();
+      const dt = Math.min(100, now - lastTick);
+      lastTick = now;
+      updateSketch(dt);
+      sketchRafId = requestAnimationFrame(sketchLoop);
     }
 
-    document.getElementById('puzzle-shuffle-btn').addEventListener('click', shufflePuzzle);
-    document.getElementById('puzzle-skip-btn').addEventListener('click', () => {
-      tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-      renderPuzzle();
-      puzzleStatus.textContent = 'Letter unlocked ✨';
-      toLetterBtn.style.display = 'inline-block';
-    });
-    document.getElementById('puzzle-back-moments').addEventListener('click', () => {
-      showScene(sceneMoments);
-      renderFlipbook();
-    });
-    toLetterBtn.addEventListener('click', () => {
-      showScene(sceneLetter);
-    });
-
-    // 8. Scene 5: Animated Handwritten Letter (Ink-Fade + Double-Dip Quill + Eiffel Tower SVG)
-    const letterParchment = document.getElementById('letter-parchment');
-    const quillPen = document.getElementById('quill-pen');
-    const inkBottle = document.getElementById('ink-bottle');
-    const sketchPaths = Array.from(document.querySelectorAll('#paris-svg .sketch-path'));
-    const inkBlocks = Array.from(document.querySelectorAll('#letter-hand [data-ink]'));
-
-    // Wrap characters once for smooth ink-fade reveal
-    const inkSpans = [];
-    inkBlocks.forEach((el) => {
-      const text = el.textContent;
-      el.textContent = '';
-      for (const ch of text) {
-        const sp = document.createElement('span');
-        sp.className = 'ink-char';
-        sp.textContent = ch;
-        el.appendChild(sp);
-        inkSpans.push(sp);
+    function typeNextChar() {
+      if (isDry || isDipping || !sceneLetter.classList.contains('active')) return;
+      if (currentIdx >= queue.length) {
+        signoffEl.style.display = 'block';
+        letterScroll.scrollTop = letterScroll.scrollHeight;
+        quillEl.style.opacity = '0';
+        quillEl.style.display = 'none';
+        return;
       }
-    });
 
-    let s5Timers = [];
-    let s5RunId = 0;
+      const span = queue[currentIdx];
+      span.style.opacity = String(Math.max(0.18, inkRemaining));
+      span.scrollIntoView({ block: 'nearest', behavior: 'auto' });
 
-    function clearS5Timers() {
-      s5Timers.forEach(id => clearTimeout(id));
-      s5Timers = [];
+      const rect = span.getBoundingClientRect();
+      moveQuillTo(rect.right, rect.bottom - 6, -4 + Math.sin(currentIdx * 0.6) * 5);
+
+      currentIdx++;
+      inkRemaining = Math.max(0, inkRemaining - 0.0085);
+
+      if (inkRemaining <= 0.04) {
+        isDry = true;
+        bottleBtn.classList.add('pulse');
+        inkLabel.textContent = 'Tap to Refill';
+        return;
+      }
+
+      typingTimer = setTimeout(typeNextChar, 36);
+    }
+
+    function doubleDipAndRefill() {
+      if (isDipping || !sceneLetter.classList.contains('active')) return;
+      isDipping = true;
+      clearDipTimers();
+      bottleBtn.classList.remove('pulse');
+      inkLabel.textContent = 'Refilling...';
+
+      const bRect = bottleBtn.getBoundingClientRect();
+      const bottleX = bRect.left + 13;
+      const bottleY = bRect.top + 8;
+
+      quillEl.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
+      moveQuillTo(bottleX, bottleY - 12, -18);
+
+      dipTimers.push(setTimeout(() => moveQuillTo(bottleX, bottleY + 6, -12), 460));
+      dipTimers.push(setTimeout(() => moveQuillTo(bottleX, bottleY - 10, -18), 680));
+      dipTimers.push(setTimeout(() => moveQuillTo(bottleX, bottleY + 6, -12), 880));
+
+      dipTimers.push(setTimeout(() => {
+        inkRemaining = 1;
+        isDry = false;
+        isDipping = false;
+        inkLabel.textContent = 'Dip Ink';
+        quillEl.style.transition = 'transform 0.08s linear';
+        lastTick = performance.now();
+        typeNextChar();
+      }, 1150));
     }
 
     function stopScene5() {
-      s5RunId++;
-      clearS5Timers();
-      quillPen.classList.remove('visible');
-    }
-
-    function moveQuillTo(x, y, tiltDeg = -8) {
-      quillPen.style.transform = `translate(${Math.round(x - 6)}px, ${Math.round(y - 58)}px) rotate(${tiltDeg}deg)`;
-    }
-
-    function dipQuillInBottle(runId, done) {
-      const rect = inkBottle.getBoundingClientRect();
-      const bx = rect.left + rect.width * 0.5;
-      const by = rect.top + 8;
-      quillPen.style.transition = 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)';
-      moveQuillTo(bx, by - 12, 14);
-      s5Timers.push(setTimeout(() => {
-        if (runId !== s5RunId) return;
-        moveQuillTo(bx, by + 6, 18);
-      }, 240));
-      s5Timers.push(setTimeout(() => {
-        if (runId !== s5RunId) return;
-        moveQuillTo(bx, by - 14, 6);
-      }, 460));
-      s5Timers.push(setTimeout(() => {
-        if (runId !== s5RunId) return;
-        quillPen.style.transition = 'transform 60ms linear';
-        done();
-      }, 660));
-    }
-
-    function resetSketch() {
-      sketchPaths.forEach((p) => {
-        const len = p.getTotalLength();
-        p.style.transition = 'none';
-        p.style.strokeDasharray = `${len}`;
-        p.style.strokeDashoffset = `${len}`;
-      });
+      clearTimeout(typingTimer);
+      clearDipTimers();
+      typingTimer = null;
+      isDipping = false;
+      if (sketchRafId) {
+        cancelAnimationFrame(sketchRafId);
+        sketchRafId = null;
+      }
+      quillEl.style.opacity = '0';
+      quillEl.style.display = 'none';
     }
 
     function startScene5() {
       stopScene5();
-      const runId = s5RunId;
-      letterParchment.scrollTop = 0;
-
-      inkSpans.forEach(sp => sp.classList.remove('shown'));
-      resetSketch();
-
-      quillPen.classList.add('visible');
-
-      // Step 1: Animate Paris skyline sketch smoothly
-      sketchPaths.forEach((p, idx) => {
-        const delay = idx * 320;
-        const dur = 1200;
-        s5Timers.push(setTimeout(() => {
-          if (runId !== s5RunId) return;
-          p.style.transition = `stroke-dashoffset ${dur}ms ease-in-out`;
-          p.style.strokeDashoffset = '0';
-        }, delay));
+      currentIdx = 0;
+      inkRemaining = 1;
+      isDry = false;
+      isDipping = false;
+      sketchElapsed = 0;
+      letterScroll.scrollTop = 0;
+      washGroup.style.opacity = 0;
+      strokeEls.forEach((el, i) => {
+        el.style.strokeDashoffset = strokeLengths[i];
       });
+      bottleBtn.classList.remove('pulse');
+      inkLabel.textContent = 'Dip Ink';
+      prepareDOM();
 
-      // Step 2: Double-dip quill then write each character smoothly
-      const writeStartDelay = 900;
-      s5Timers.push(setTimeout(() => {
-        if (runId !== s5RunId) return;
-        dipQuillInBottle(runId, () => {
-          let i = 0;
-          let sinceDip = 0;
+      const cardRect = document.getElementById('sketchbook-card').getBoundingClientRect();
+      quillEl.style.display = 'block';
+      quillEl.style.opacity = '1';
+      quillEl.style.transition = 'transform 0.08s linear';
+      moveQuillTo(cardRect.left + 40, cardRect.top + 60, -8);
 
-          function step() {
-            if (runId !== s5RunId) return;
-            if (i >= inkSpans.length) {
-              quillPen.classList.remove('visible');
-              return;
-            }
-            const sp = inkSpans[i++];
-            sp.classList.add('shown');
-            sinceDip++;
-
-            const r = sp.getBoundingClientRect();
-            const pRect = letterParchment.getBoundingClientRect();
-            if (r.bottom > pRect.bottom - 52) {
-              letterParchment.scrollTop += (r.bottom - (pRect.bottom - 52));
-            }
-            const nr = sp.getBoundingClientRect();
-            if (nr.width > 0 && nr.height > 0) {
-              moveQuillTo(nr.right, nr.bottom - 4, -6 + Math.sin(i * 0.6) * 4);
-            }
-
-            if (sinceDip >= 120) {
-              sinceDip = 0;
-              dipQuillInBottle(runId, () => step());
-              return;
-            }
-            const delay = sp.textContent === ' ' ? 18 : 34;
-            s5Timers.push(setTimeout(step, delay));
-          }
-          step();
-        });
-      }, writeStartDelay));
+      lastTick = performance.now();
+      if (!sketchRafId) {
+        sketchRafId = requestAnimationFrame(sketchLoop);
+      }
+      typingTimer = setTimeout(typeNextChar, 320);
     }
 
+    bottleBtn.addEventListener('click', doubleDipAndRefill);
     document.getElementById('letter-replay-btn').addEventListener('click', startScene5);
     document.getElementById('letter-back-puzzle').addEventListener('click', () => {
       showScene(scenePuzzle);
