@@ -555,7 +555,6 @@
       touch-action: pan-y;
     }
 
-    /* Closed Cover View */
     .book-cover {
       position: absolute;
       left: 50%;
@@ -643,7 +642,6 @@
       color: rgba(255, 248, 236, 0.72);
     }
 
-    /* Open 2-Page Spread */
     .book-spread {
       display: none;
       width: 100%;
@@ -672,7 +670,6 @@
       to   { opacity: 1; }
     }
 
-    /* 3D turning leaf with front + back paper faces */
     .page-turn-leaf {
       position: absolute;
       top: 0;
@@ -766,7 +763,6 @@
       z-index: 4;
     }
 
-    /* Single-Clock Cross-Fade on Both Pages */
     .spread-page .spread-sync {
       opacity: 1;
       transform: translateY(0);
@@ -778,7 +774,6 @@
       transform: translateY(4px);
     }
 
-    /* Left Page: Humorous Note */
     .note-stamp {
       position: absolute;
       top: clamp(8px, 2.2vw, 14px);
@@ -811,7 +806,6 @@
       color: #9e6d36;
     }
 
-    /* Right Page: Polaroid Photo */
     .page-counter-badge {
       position: absolute;
       top: clamp(8px, 2.2vw, 12px);
@@ -904,7 +898,6 @@
       line-height: 1;
     }
 
-    /* Navigation Controls under Flipbook */
     .flipbook-controls {
       display: flex;
       align-items: center;
@@ -1010,7 +1003,7 @@
       display: flex;
     }
 
-    /* Scene 5: Sketchbook Letter & Eiffel Skyline */
+    /* Scene 5: Pure White Sketchbook Letter & Dark Silhouette Eiffel Skyline */
     #scene-letter {
       padding: max(18px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
       justify-content: center;
@@ -1026,7 +1019,7 @@
       position: relative;
       width: min(92vw, 420px);
       height: min(68vh, 580px);
-      background: #fdfbf7;
+      background: #ffffff;
       border-radius: 18px;
       border: 1.5px solid rgba(245, 210, 122, 0.65);
       box-shadow:
@@ -1043,6 +1036,7 @@
       z-index: 1;
       pointer-events: none;
       overflow: hidden;
+      background: #ffffff;
     }
 
     .letter-paper-veil {
@@ -1050,7 +1044,12 @@
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      background: radial-gradient(ellipse at 50% 42%, rgba(253, 251, 247, 0.16) 0%, rgba(253, 251, 247, 0.08) 70%, transparent 100%);
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.56) 55%,
+        rgba(255, 255, 255, 0.18) 100%
+      );
     }
 
     #watermark-svg {
@@ -1069,8 +1068,8 @@
       z-index: 3;
       flex: 1;
       overflow-y: auto;
-      padding: 20px 20px 58px 20px;
-      color: #1c1220;
+      padding: 20px 20px 62px 20px;
+      color: #160f1d;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
@@ -1078,22 +1077,29 @@
 
     .letter-salutation {
       font-family: 'Caveat', cursive;
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 700;
+      letter-spacing: 0.03em;
+      word-spacing: 0.18em;
       color: #8c1d40;
-      margin-bottom: 8px;
-      text-shadow: 0 1px 6px rgba(253, 251, 247, 0.9);
+      margin-bottom: 10px;
+      text-shadow:
+        0 0 8px #ffffff,
+        0 0 14px rgba(255, 255, 255, 0.95);
     }
 
     .letter-body p {
       font-family: 'Caveat', cursive;
-      font-size: 19px;
-      line-height: 1.36;
-      margin-bottom: 10px;
-      min-height: 1.36em;
+      font-size: 19.5px;
+      line-height: 1.44;
+      letter-spacing: 0.025em;
+      word-spacing: 0.22em;
+      margin-bottom: 13px;
+      min-height: 1.44em;
       text-shadow:
-        0 0 6px rgba(253, 251, 247, 0.92),
-        0 1px 2px rgba(253, 251, 247, 0.85);
+        0 0 8px #ffffff,
+        0 0 16px rgba(255, 255, 255, 0.96),
+        0 1px 3px #ffffff;
     }
 
     .ink-char {
@@ -1108,9 +1114,11 @@
       font-family: 'Caveat', cursive;
       font-size: 24px;
       font-weight: 700;
+      letter-spacing: 0.03em;
+      word-spacing: 0.18em;
       color: #8c1d40 !important;
       opacity: 1 !important;
-      text-shadow: 0 1px 6px rgba(253, 251, 247, 0.95);
+      text-shadow: 0 0 10px #ffffff, 0 1px 6px rgba(255, 255, 255, 0.95);
     }
 
     .letter-signoff .heart {
@@ -1459,7 +1467,6 @@
 
     <div class="flipbook-wrap">
       <div class="book-viewport" id="book-viewport">
-        <!-- Closed Hardcover -->
         <div class="book-cover" id="book-cover" role="button" tabindex="0" aria-label="Open scrapbook">
           <div class="cover-eyebrow">✦ Our Scrapbook ✦</div>
           <div class="cover-title">The Story<br />of Us</div>
@@ -1467,7 +1474,6 @@
           <div class="cover-tap">Tap to open ›</div>
         </div>
 
-        <!-- Open 2-Page Spread -->
         <div class="book-spread" id="book-spread">
           <div class="spread-page left-page">
             <div class="note-stamp" id="spread-stamp">01 · 2026</div>
@@ -1532,7 +1538,7 @@
     </div>
   </section>
 
-  <!-- SCENE 5: HANDWRITTEN LETTER & PARIS SKETCH -->
+  <!-- SCENE 5: HANDWRITTEN LETTER & DARK SILHOUETTE PARIS SKYLINE -->
   <section class="scene" id="scene-letter">
     <div class="eyebrow">✦ For You · Dec 27 ✦</div>
     <h2 class="title-gold">My Letter to You</h2>
@@ -1541,80 +1547,89 @@
       <div class="sketch-bg">
         <svg id="watermark-svg" viewBox="0 0 360 560" preserveAspectRatio="xMidYMax slice">
           <defs>
-            <filter id="wc-blur" x="-20%" y="-20%" width="140%" height="140%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="4" result="noise" />
-              <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" />
-              <feGaussianBlur stdDeviation="5" />
+            <filter id="gold-glow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="3.4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="beacon-glow" x="-120%" y="-120%" width="340%" height="340%">
+              <feGaussianBlur stdDeviation="6.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
             </filter>
           </defs>
 
-          <g class="wash-group" id="wash-group" filter="url(#wc-blur)" opacity="0">
-            <ellipse cx="180" cy="180" rx="155" ry="120" fill="#9bb5c9" opacity="0.28" />
-            <ellipse cx="120" cy="270" rx="130" ry="110" fill="#c7b4cf" opacity="0.24" />
-            <ellipse cx="250" cy="295" rx="125" ry="100" fill="#e6c3c6" opacity="0.24" />
-            <ellipse cx="180" cy="390" rx="170" ry="115" fill="#e9d9b4" opacity="0.22" />
-            <ellipse cx="180" cy="485" rx="190" ry="95" fill="#d5ddd8" opacity="0.26" />
+          <g class="wash-group" id="wash-group" opacity="0">
+            <radialGradient id="sky-halo" cx="50%" cy="32%" r="55%">
+              <stop offset="0%" stop-color="#ffe7a3" stop-opacity="0.32" />
+              <stop offset="60%" stop-color="#d8c8eb" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </radialGradient>
+            <rect x="0" y="0" width="360" height="560" fill="url(#sky-halo)" />
           </g>
 
-          <g class="skyline-distant" stroke="#3c4656" stroke-width="1" fill="#5e6b7c" fill-opacity="0.22">
-            <path d="M0 470 L0 415 L22 415 L28 402 L48 402 L54 415 L78 415 L78 470 Z" />
-            <path d="M78 470 L78 424 L105 424 L112 410 L132 410 L138 424 L152 424 L152 470 Z" />
-            <path d="M210 470 L210 420 L232 420 L238 408 L262 408 L268 420 L286 420 L286 470 Z" />
-            <path d="M286 470 L286 410 L314 410 L320 398 L345 398 L352 410 L360 410 L360 470 Z" />
+          <!-- Distant black-filled skyline -->
+          <g class="skyline-distant" fill="#181224" stroke="#0d0914" stroke-width="1.2">
+            <path d="M0 475 L0 412 L24 412 L30 398 L50 398 L56 412 L80 412 L80 475 Z" />
+            <path d="M80 475 L80 422 L106 422 L114 408 L134 408 L142 422 L156 422 L156 475 Z" />
+            <path d="M206 475 L206 418 L230 418 L238 405 L260 405 L268 418 L286 418 L286 475 Z" />
+            <path d="M286 475 L286 408 L314 408 L322 394 L346 394 L354 408 L360 408 L360 475 Z" />
           </g>
 
-          <g class="skyline-mid" stroke="#232730" stroke-width="1.2" fill="#2c303a" fill-opacity="0.26">
-            <path d="M0 560 L0 442 L10 425 L52 425 L62 442 L62 560 Z" />
-            <line x1="16" y1="425" x2="16" y2="412" />
-            <line x1="22" y1="425" x2="22" y2="412" />
-            <path d="M62 560 L62 458 L72 444 L108 444 L116 458 L116 560 Z" />
-            <line x1="82" y1="444" x2="82" y2="432" />
-            <path d="M244 560 L244 456 L254 440 L292 440 L300 456 L300 560 Z" />
-            <line x1="268" y1="440" x2="268" y2="428" />
-            <path d="M300 560 L300 438 L312 422 L352 422 L360 438 L360 560 Z" />
-            <line x1="322" y1="422" x2="322" y2="408" />
-            <line x1="330" y1="422" x2="330" y2="408" />
+          <!-- Solid black Eiffel Tower silhouette -->
+          <g id="tower-strokes" fill="#0d0914" stroke="#09060e" stroke-width="1.4" stroke-linejoin="round" opacity="0.96">
+            <rect x="178.5" y="34" width="3" height="54" />
+            <path d="M173 88 L187 88 L185 104 L175 104 Z" />
+            <path d="M175 104 Q165 250 140 356 Q114 456 68 560 L118 560 A62 62 0 0 1 242 560 L292 560 Q246 456 220 356 Q195 250 185 104 Z" />
+            <path d="M156 222 L204 222 L207 231 L153 231 Z" fill="#171124" />
+            <path d="M137 350 L223 350 L229 365 L131 365 Z" fill="#171124" />
+            <path d="M110 454 L250 454 L256 468 L104 468 Z" fill="#171124" />
+            <polygon points="161,231 198,288 190,288 158,236" fill="#ffffff" opacity="0.92" />
+            <polygon points="199,231 162,288 170,288 202,236" fill="#ffffff" opacity="0.92" />
+            <polygon points="145,288 215,350 205,350 140,295" fill="#ffffff" opacity="0.92" />
+            <polygon points="215,288 145,350 155,350 220,295" fill="#ffffff" opacity="0.92" />
           </g>
 
-          <g class="skyline-windows" fill="#e5b84c" opacity="0.88">
-            <rect x="14" y="458" width="5" height="7" rx="1" />
-            <rect x="28" y="458" width="5" height="7" rx="1" />
-            <rect x="42" y="476" width="5" height="7" rx="1" />
-            <rect x="14" y="494" width="5" height="7" rx="1" />
-            <rect x="74" y="472" width="4" height="6" rx="1" />
-            <rect x="92" y="488" width="4" height="6" rx="1" />
-            <rect x="258" y="470" width="4" height="6" rx="1" />
-            <rect x="276" y="486" width="4" height="6" rx="1" />
-            <rect x="314" y="454" width="5" height="7" rx="1" />
-            <rect x="330" y="454" width="5" height="7" rx="1" />
-            <rect x="344" y="474" width="5" height="7" rx="1" />
-            <rect x="314" y="492" width="5" height="7" rx="1" />
+          <!-- Foreground black-filled Paris buildings -->
+          <g class="skyline-mid" fill="#0b0812" stroke="#06040a" stroke-width="1.3">
+            <path d="M0 560 L0 442 L10 424 L54 424 L64 442 L64 560 Z" />
+            <rect x="15" y="408" width="4" height="16" />
+            <rect x="23" y="408" width="4" height="16" />
+            <path d="M64 560 L64 458 L74 442 L110 442 L120 458 L120 560 Z" />
+            <rect x="82" y="428" width="4" height="14" />
+            <path d="M240 560 L240 456 L250 440 L288 440 L298 456 L298 560 Z" />
+            <rect x="268" y="426" width="4" height="14" />
+            <path d="M298 560 L298 438 L310 420 L352 420 L360 438 L360 560 Z" />
+            <rect x="322" y="404" width="4" height="16" />
+            <rect x="331" y="404" width="4" height="16" />
           </g>
 
-          <g id="tower-strokes" fill="none" stroke="#3f3844" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.44">
-            <line x1="180" y1="36" x2="180" y2="86" />
-            <path d="M174 86 L186 86 L184 102 L176 102 Z" />
-            <path d="M176 102 Q166 250 142 355 Q118 455 76 556" />
-            <path d="M184 102 Q194 250 218 355 Q242 455 284 556" />
-            <path d="M178 140 Q172 260 154 355 Q138 430 116 490" />
-            <path d="M182 140 Q188 260 206 355 Q222 430 244 490" />
-            <line x1="158" y1="220" x2="202" y2="220" />
-            <line x1="154" y1="228" x2="206" y2="228" />
-            <line x1="138" y1="348" x2="222" y2="348" />
-            <line x1="132" y1="362" x2="228" y2="362" />
-            <line x1="112" y1="452" x2="248" y2="452" />
-            <line x1="106" y1="464" x2="254" y2="464" />
-            <path d="M116 556 A64 62 0 0 1 244 556" />
-            <line x1="168" y1="165" x2="192" y2="165" />
-            <line x1="162" y1="228" x2="198" y2="288" />
-            <line x1="198" y1="228" x2="162" y2="288" />
-            <line x1="146" y1="288" x2="214" y2="348" />
-            <line x1="214" y1="288" x2="146" y2="348" />
-            <line x1="132" y1="362" x2="224" y2="452" />
-            <line x1="228" y1="362" x2="136" y2="452" />
-            <line x1="94" y1="504" x2="130" y2="464" />
-            <line x1="266" y1="504" x2="230" y2="464" />
+          <!-- Glowing yellow lights on tower & buildings -->
+          <g class="skyline-windows" fill="#ffe169" filter="url(#gold-glow)">
+            <rect x="15" y="458" width="6" height="8" rx="1.2" />
+            <rect x="31" y="458" width="6" height="8" rx="1.2" />
+            <rect x="44" y="478" width="6" height="8" rx="1.2" />
+            <rect x="15" y="498" width="6" height="8" rx="1.2" />
+            <rect x="76" y="472" width="5" height="7" rx="1.2" />
+            <rect x="96" y="490" width="5" height="7" rx="1.2" />
+            <rect x="256" y="470" width="5" height="7" rx="1.2" />
+            <rect x="276" y="488" width="5" height="7" rx="1.2" />
+            <rect x="312" y="454" width="6" height="8" rx="1.2" />
+            <rect x="330" y="454" width="6" height="8" rx="1.2" />
+            <rect x="344" y="476" width="6" height="8" rx="1.2" />
+            <rect x="312" y="496" width="6" height="8" rx="1.2" />
+            <circle cx="164" cy="226" r="2.2" />
+            <circle cx="180" cy="226" r="2.2" />
+            <circle cx="196" cy="226" r="2.2" />
+            <circle cx="150" cy="357" r="2.4" />
+            <circle cx="180" cy="357" r="2.4" />
+            <circle cx="210" cy="357" r="2.4" />
           </g>
+          <circle cx="180" cy="34" r="5" fill="#fff099" filter="url(#beacon-glow)" />
         </svg>
       </div>
 
@@ -1630,7 +1645,7 @@
       <button type="button" class="ink-bottle-btn" id="ink-bottle-btn" aria-label="Refill ink">
         <svg width="28" height="34" viewBox="0 0 26 32" fill="none">
           <rect x="8" y="2" width="10" height="5" rx="1.5" fill="#2b1e2e" />
-          <path d="M9 7 L17 7 L22 14 L22 27 C22 29 20.5 30 18.5 30 L7.5 30 C5.5 30 4 29 4 27 L4 14 Z" fill="#f8f2e8" stroke="#2b1e2e" stroke-width="1.8" />
+          <path d="M9 7 L17 7 L22 14 L22 27 C22 29 20.5 30 18.5 30 L7.5 30 C5.5 30 4 29 4 27 L4 14 Z" fill="#ffffff" stroke="#2b1e2e" stroke-width="1.8" />
           <path d="M5.5 18 L20.5 18 L20.5 26.8 C20.5 28 19.6 28.5 18.2 28.5 L7.8 28.5 C6.4 28.5 5.5 28 5.5 26.8 Z" fill="#2a1c36" />
         </svg>
       </button>
@@ -2800,7 +2815,7 @@
     const bottleBtn = document.getElementById('ink-bottle-btn');
     const washGroup = document.getElementById('wash-group');
 
-    const strokeEls = Array.from(document.querySelectorAll('#watermark-svg line, #watermark-svg path'));
+    const strokeEls = Array.from(document.querySelectorAll('#watermark-svg line, #watermark-svg path, #watermark-svg polygon'));
     const strokeLengths = strokeEls.map((el) => {
       const len = typeof el.getTotalLength === 'function' ? el.getTotalLength() : 100;
       el.style.strokeDasharray = len;
