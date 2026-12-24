@@ -180,7 +180,8 @@
     }
 
     /* Buttons */
-    .btn-primary {
+    .btn-primary,
+    .btn-gold {
       margin-top: 10px;
       padding: 14px 28px;
       border-radius: 999px;
@@ -199,29 +200,175 @@
       box-shadow: 0 8px 26px rgba(245, 210, 122, 0.3);
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
-    .btn-primary:active { transform: scale(0.96); }
-    .btn-primary:disabled {
+    .btn-primary:active,
+    .btn-gold:active { transform: scale(0.96); }
+    .btn-primary:disabled,
+    .btn-gold:disabled {
       opacity: 0.45;
       cursor: not-allowed;
       box-shadow: none;
     }
 
-    .text-link {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: none;
-      border: none;
-      color: rgba(255, 248, 236, 0.42);
+    .btn-ghost {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 210, 122, 0.42);
+      background: rgba(20, 15, 45, 0.62);
+      color: var(--cream);
       font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: lowercase;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
       cursor: pointer;
-      z-index: 20;
+      backdrop-filter: blur(8px);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
     }
-    .text-link:hover { color: var(--gold); }
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      background: rgba(245, 210, 122, 0.14);
+    }
+    .btn-ghost:active { transform: scale(0.95); }
+
+    .row-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      z-index: 15;
+    }
+
+    .glass-card {
+      width: 100%;
+      background: linear-gradient(160deg, rgba(35, 21, 61, 0.96), rgba(16, 9, 32, 0.98));
+      border: 1px solid rgba(245, 210, 122, 0.52);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 42px rgba(245, 210, 122, 0.18);
+    }
+
+    /* ==================== GAME ZONE MODAL ==================== */
+    .gamezone-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(10, 7, 24, 0.78);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .gamezone-modal.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    /* ==================== ARROW & HEART MINI-GAME ==================== */
+    .arrow-stage {
+      position: relative;
+      width: min(94vw, 440px);
+      height: min(60vh, 470px);
+      border-radius: 22px;
+      border: 1.5px solid rgba(245, 210, 122, 0.35);
+      background: linear-gradient(180deg, #fff4ef 0%, #fde2e6 52%, #f4c6d4 100%);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+      margin-top: 14px;
+      margin-bottom: 14px;
+    }
+
+    #arrow-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    #arrow-canvas:active { cursor: grabbing; }
+
+    .arrow-quote-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: rgba(20, 14, 42, 0.88);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+    .arrow-quote-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .arrow-quote-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(32px, 8vw, 44px);
+      color: #f5d27a;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 14px rgba(245, 210, 122, 0.35);
+    }
+
+    /* ==================== TREE OF HEARTS ==================== */
+    .tree-stage {
+      position: relative;
+      width: min(92vw, 400px);
+      height: min(58vh, 460px);
+      border-radius: 22px;
+      border: 1.5px solid rgba(245, 210, 122, 0.35);
+      background: linear-gradient(180deg, #fff6f2 0%, #fde5ea 58%, #f8d2df 100%);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+      margin-top: 12px;
+      margin-bottom: 14px;
+    }
+    #tree-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .tree-caption {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 320px;
+      background: rgba(255, 250, 245, 0.9);
+      border: 1px solid rgba(140, 29, 64, 0.18);
+      border-radius: 16px;
+      padding: 6px 14px;
+      color: #3d1d2f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 2px;
+      box-shadow: 0 6px 18px rgba(140, 29, 64, 0.12);
+    }
+    .tree-caption .mini {
+      font-size: 8.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8c1d40;
+      line-height: 1.25;
+    }
+    .tree-caption .big {
+      font-family: 'Great Vibes', cursive;
+      font-size: 22px;
+      line-height: 1.05;
+      color: #b01e4a;
+    }
 
     /* Scene 1: Video Reveal Wrapper */
     .env-header {
@@ -358,25 +505,6 @@
       padding: 2px 4px;
     }
 
-    .env-actions {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      justify-content: center;
-      margin-top: 14px;
-      z-index: 15;
-    }
-    .env-actions .small-btn {
-      background: none;
-      border: none;
-      color: rgba(255, 248, 236, 0.58);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      cursor: pointer;
-    }
-    .env-actions .small-btn:hover { color: var(--gold); }
-
     /* Scene 2: 30th Birthday Cake */
     #scene-cake {
       justify-content: flex-start;
@@ -444,32 +572,6 @@
       z-index: 12;
       touch-action: none;
     }
-
-    .cake-footer {
-      position: fixed;
-      bottom: max(22px, env(safe-area-inset-bottom));
-      left: 0;
-      right: 0;
-      z-index: 20;
-      display: flex;
-      justify-content: center;
-      gap: 18px;
-      pointer-events: none;
-    }
-
-    .cake-footer-btn {
-      pointer-events: auto;
-      background: transparent;
-      border: none;
-      color: rgba(255, 248, 236, 0.55);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: lowercase;
-      cursor: pointer;
-      padding: 8px 10px;
-    }
-    .cake-footer-btn:hover { color: var(--gold); }
 
     .cake-modal {
       position: fixed;
@@ -936,12 +1038,12 @@
       text-align: center;
     }
 
-    #to-puzzle-btn {
+    #open-gamezone-btn {
       display: none;
       margin-top: 12px;
       animation: fadeUpUnlock 0.55s ease;
     }
-    #to-puzzle-btn.unlocked {
+    #open-gamezone-btn.unlocked {
       display: inline-flex;
     }
     @keyframes fadeUpUnlock {
@@ -1351,16 +1453,6 @@
 
     .wish-pill:active { transform: scale(0.98); }
 
-    .wish-footer {
-      position: relative;
-      z-index: 20;
-      display: flex;
-      gap: 10px;
-      margin-top: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
     .sky-lantern {
       position: absolute;
       bottom: -90px;
@@ -1425,7 +1517,6 @@
     </div>
 
     <button class="btn-primary" id="begin-btn" disabled>Locked until Midnight ✨</button>
-    <button class="text-link" id="preview-env-btn">preview envelope</button>
   </section>
 
   <!-- SCENE 1: MAGIC VIDEO REVEAL -->
@@ -1460,12 +1551,6 @@
         </div>
       </div>
     </div>
-
-    <div class="env-actions">
-      <button class="small-btn" id="replay-btn">replay reveal</button>
-      <span style="color: rgba(255,248,236,0.28);">·</span>
-      <button class="small-btn" id="back-cd-btn">back to countdown</button>
-    </div>
   </section>
 
   <!-- SCENE 2: INTERACTIVE 30TH BIRTHDAY CAKE -->
@@ -1477,12 +1562,6 @@
     </header>
 
     <canvas id="cake-canvas"></canvas>
-
-    <div class="cake-footer">
-      <button id="btn-reset-cake" class="cake-footer-btn" type="button">reset cake</button>
-      <span style="color: rgba(255,248,236,0.28); align-self: center;">·</span>
-      <button id="btn-back-env" class="cake-footer-btn" type="button">back to note</button>
-    </div>
 
     <div id="cake-modal" class="cake-modal">
       <div class="cake-modal-card">
@@ -1544,11 +1623,53 @@
         <button class="nav-circle-btn" id="book-next-btn" type="button" aria-label="Next page">›</button>
       </div>
 
-      <button class="btn-primary" id="to-puzzle-btn" type="button">Survive One Last Brain Teaser</button>
+      <button class="btn-gold" id="open-gamezone-btn" type="button">Take Aim 💘</button>
     </div>
+  </section>
 
-    <div class="env-actions">
-      <button class="small-btn" id="moments-back-cake">back to cake</button>
+  <!-- Game Zone Welcome Popup -->
+  <div id="gamezone-modal" class="gamezone-modal" role="dialog" aria-modal="true" aria-labelledby="gz-title">
+    <div class="glass-card" style="text-align:center;max-width:340px;">
+      <div class="eyebrow">✦ Next Up ✦</div>
+      <h2 class="title-gold" id="gz-title">Welcome to the Game Zone</h2>
+      <p class="subtitle">Ready to test your aim? Hit the glowing heart with your bow and arrow to unlock the next surprise.</p>
+      <button class="btn-gold" type="button" id="enter-gamezone-btn">Let’s Play 💘</button>
+    </div>
+  </div>
+
+  <!-- Arrow & Heart Mini-Game -->
+  <section id="scene-arrow" class="scene">
+    <div class="eyebrow">✦ Bonus Moment · Someone Made This For You ✦</div>
+    <h2 class="title-gold">Pull &amp; Let Go</h2>
+    <p class="subtitle">Drag back on the bow and release to send the arrow straight to the glowing heart.</p>
+    <div class="arrow-stage">
+      <canvas id="arrow-canvas"></canvas>
+      <div class="arrow-quote-overlay" id="arrow-quote-overlay">
+        <div class="arrow-quote-text">“Still you. Always you.”</div>
+        <div style="font-size:12px;color:rgba(255,248,236,0.75);margin-bottom:20px;">Bullseye right into my heart.</div>
+        <button class="btn-gold" type="button" onclick="showScene('scene-tree')">Continue to Tree of Hearts ✨</button>
+      </div>
+    </div>
+    <div class="row-actions">
+      <button class="btn-ghost" type="button" id="reset-arrow-btn">Reset Bow</button>
+      <button class="btn-ghost" type="button" onclick="showScene('scene-tree')">Skip →</button>
+    </div>
+  </section>
+
+  <!-- Tree of Hearts -->
+  <section id="scene-tree" class="scene">
+    <div class="eyebrow">✦ Bonus Moment · Growing Together ✦</div>
+    <h2 class="title-gold">Tree of Hearts</h2>
+    <div class="tree-stage">
+      <canvas id="tree-canvas"></canvas>
+      <div class="tree-caption">
+        <div class="mini">Made for you, my forever favorite</div>
+        <div class="big">I love you</div>
+      </div>
+    </div>
+    <div class="row-actions">
+      <button class="btn-ghost" type="button" id="replay-tree-btn">Regrow Tree</button>
+      <button class="btn-gold" type="button" onclick="showScene('scene-puzzle')">Unlock Puzzle →</button>
     </div>
   </section>
 
@@ -1563,14 +1684,6 @@
     <div class="puzzle-choice-row" id="puzzle-choice-row">
       <button class="pill-btn" id="puzzle-stay-btn" type="button">Stay Here</button>
       <button class="btn-primary" id="to-letter-btn" type="button" style="margin-top: 0; padding: 11px 24px; font-size: 12.5px;">Read Your Letter</button>
-    </div>
-
-    <div class="env-actions">
-      <button class="small-btn" id="puzzle-shuffle-btn">shuffle</button>
-      <span style="color: rgba(255,248,236,0.28);">·</span>
-      <button class="small-btn" id="puzzle-skip-btn">unlock letter</button>
-      <span style="color: rgba(255,248,236,0.28);">·</span>
-      <button class="small-btn" id="puzzle-back-moments">back to moments</button>
     </div>
   </section>
 
@@ -1698,9 +1811,6 @@
       <div class="scene5-finish-cta" id="letter-finish-cta">
         <button class="btn-primary" id="letter-to-wish" type="button">Make a Wish ✨</button>
       </div>
-      <button class="pill-btn" id="letter-replay-btn" type="button">replay reveal</button>
-      <button class="pill-btn" id="letter-back-puzzle" type="button">back to puzzle</button>
-      <button class="pill-btn" id="letter-back-moments" type="button">back to moments</button>
     </div>
   </section>
 
@@ -1730,11 +1840,6 @@
         <button type="button" class="wish-pill" data-wish="A thousand new adventures">A thousand new adventures</button>
         <button type="button" class="wish-pill" data-wish="Always you &amp; me ♥">Always you &amp; me ♥</button>
       </div>
-    </div>
-
-    <div class="wish-footer">
-      <button class="pill-btn" id="wish-back-letter" type="button">back to letter</button>
-      <button class="pill-btn" id="wish-back-moments" type="button">back to moments</button>
     </div>
   </section>
 
@@ -1854,7 +1959,7 @@
         musicBtn.classList.add('playing');
       }
     }
-    musicBtn.addEventListener('click', toggleMusic);
+    musicBtn?.addEventListener('click', toggleMusic);
 
     // 3. Countdown Lock (Dec 27, 2026 00:00:00 IST)
     const targetTime = new Date('2026-12-27T00:00:00+05:30').getTime();
@@ -1892,6 +1997,8 @@
     const sceneEnvelope = document.getElementById('scene-envelope');
     const sceneCake = document.getElementById('scene-cake');
     const sceneMoments = document.getElementById('scene-moments');
+    const sceneArrow = document.getElementById('scene-arrow');
+    const sceneTree = document.getElementById('scene-tree');
     const scenePuzzle = document.getElementById('scene-puzzle');
     const sceneLetter = document.getElementById('scene-letter');
     const sceneWish = document.getElementById('scene-wish');
@@ -1899,6 +2006,7 @@
     const videoOverlay = document.getElementById('video-overlay');
     const videoShield = document.getElementById('video-shield');
     const noteOverlay = document.getElementById('note-overlay');
+    let currentScene = 'scene-countdown';
     let noteRevealTimer = null;
 
     function clearNoteRevealTimer() {
@@ -1908,13 +2016,38 @@
       }
     }
 
-    function showScene(scene) {
-      if (scene !== sceneLetter && typeof stopScene5 === 'function') {
+    function showScene(target) {
+      const targetEl = typeof target === 'string' ? document.getElementById(target) : target;
+      if (!targetEl) return;
+      const nextId = targetEl.id;
+
+      if (currentScene === 'scene-arrow' && nextId !== 'scene-arrow' && typeof stopArrowGame === 'function') {
+        stopArrowGame();
+      }
+      if (currentScene === 'scene-tree' && nextId !== 'scene-tree' && typeof stopTreeScene === 'function') {
+        stopTreeScene();
+      }
+      if (nextId !== 'scene-letter' && typeof stopScene5 === 'function') {
         stopScene5();
       }
+
       document.querySelectorAll('.scene').forEach(el => el.classList.remove('active'));
-      scene.classList.add('active');
-      if (scene === sceneLetter && typeof startScene5 === 'function') {
+      targetEl.classList.add('active');
+      currentScene = nextId;
+
+      if (nextId === 'scene-cake' && typeof resizeCake === 'function') {
+        resizeCake();
+      }
+      if (nextId === 'scene-moments' && typeof renderFlipbook === 'function') {
+        renderFlipbook();
+      }
+      if (nextId === 'scene-arrow' && typeof startArrowGame === 'function') {
+        startArrowGame();
+      }
+      if (nextId === 'scene-tree' && typeof startTreeScene === 'function') {
+        startTreeScene();
+      }
+      if (nextId === 'scene-letter' && typeof startScene5 === 'function') {
         startScene5();
       }
     }
@@ -1941,41 +2074,28 @@
       }
     }
 
-    beginBtn.addEventListener('click', () => {
+    beginBtn?.addEventListener('click', () => {
       if (beginBtn.disabled) return;
       resetVideoScene();
       showScene(sceneEnvelope);
     });
 
-    document.getElementById('preview-env-btn').addEventListener('click', () => {
-      resetVideoScene();
-      showScene(sceneEnvelope);
-    });
+    videoOverlay?.addEventListener('click', startRevealVideo);
 
-    videoOverlay.addEventListener('click', startRevealVideo);
-
-    videoShield.addEventListener('click', () => {
+    videoShield?.addEventListener('click', () => {
       if (video.paused && !noteOverlay.classList.contains('visible')) {
         startRevealVideo();
       }
     });
 
-    video.addEventListener('ended', () => {
+    video?.addEventListener('ended', () => {
       clearNoteRevealTimer();
       noteRevealTimer = setTimeout(() => {
         noteOverlay.classList.add('visible');
       }, 200);
     });
 
-    document.getElementById('replay-btn').addEventListener('click', startRevealVideo);
-
-    document.getElementById('back-cd-btn').addEventListener('click', () => {
-      clearNoteRevealTimer();
-      video.pause();
-      showScene(sceneCountdown);
-    });
-
-    document.getElementById('to-cake-btn').addEventListener('click', () => {
+    document.getElementById('to-cake-btn')?.addEventListener('click', () => {
       clearNoteRevealTimer();
       video.pause();
       noteOverlay.classList.remove('visible');
@@ -1989,8 +2109,6 @@
     const cctx = cakeCanvas.getContext('2d');
     const hintPill = document.getElementById('cake-hint-pill');
     const cakeModal = document.getElementById('cake-modal');
-    const btnResetCake = document.getElementById('btn-reset-cake');
-    const btnBackEnv = document.getElementById('btn-back-env');
     const btnCutAgain = document.getElementById('btn-cut-again');
 
     let cw = 0, ch = 0, scale = 1;
@@ -2436,7 +2554,7 @@
       );
     }
 
-    cakeCanvas.addEventListener('pointerdown', (e) => {
+    cakeCanvas?.addEventListener('pointerdown', (e) => {
       if (!sceneCake.classList.contains('active') || cakeModal.classList.contains('visible')) return;
       const pos = getPointerPos(e);
       if (candlesLit) {
@@ -2451,7 +2569,7 @@
       }
     });
 
-    cakeCanvas.addEventListener('pointermove', (e) => {
+    cakeCanvas?.addEventListener('pointermove', (e) => {
       if (!isSwiping || cakeCut || !sceneCake.classList.contains('active')) return;
       const pos = getPointerPos(e);
       swipePoints.push(pos);
@@ -2488,15 +2606,10 @@
       swipePoints = [];
     });
 
-    btnResetCake.addEventListener('click', resetCake);
-    btnCutAgain.addEventListener('click', () => {
+    btnCutAgain?.addEventListener('click', () => {
       cakeModal.classList.remove('visible');
       showScene(sceneMoments);
       renderFlipbook();
-    });
-    btnBackEnv.addEventListener('click', () => {
-      resetVideoScene();
-      showScene(sceneEnvelope);
     });
 
     window.addEventListener('resize', resizeCake);
@@ -2536,7 +2649,7 @@
     const bookPrevBtn = document.getElementById('book-prev-btn');
     const bookNextBtn = document.getElementById('book-next-btn');
     const flipbookStatus = document.getElementById('flipbook-status');
-    const toPuzzleBtn = document.getElementById('to-puzzle-btn');
+    const openGamezoneBtn = document.getElementById('open-gamezone-btn');
 
     let bookPageIdx = -1;
     let isTurning = false;
@@ -2605,7 +2718,7 @@
       bookNextBtn.disabled = idx >= 11;
 
       if (visitedMonths.size === 12 || idx === 11) {
-        toPuzzleBtn.classList.add('unlocked');
+        openGamezoneBtn?.classList.add('unlocked');
       }
     }
 
@@ -2731,22 +2844,22 @@
       }
     }
 
-    bookCover.addEventListener('click', openBookNext);
-    bookCover.addEventListener('keydown', (e) => {
+    bookCover?.addEventListener('click', openBookNext);
+    bookCover?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         openBookNext();
       }
     });
-    bookNextBtn.addEventListener('click', openBookNext);
-    bookPrevBtn.addEventListener('click', openBookPrev);
+    bookNextBtn?.addEventListener('click', openBookNext);
+    bookPrevBtn?.addEventListener('click', openBookPrev);
 
     let fbTouchStartX = 0;
-    bookViewport.addEventListener('touchstart', (e) => {
+    bookViewport?.addEventListener('touchstart', (e) => {
       fbTouchStartX = e.touches[0].clientX;
     }, { passive: true });
 
-    bookViewport.addEventListener('touchend', (e) => {
+    bookViewport?.addEventListener('touchend', (e) => {
       const dx = e.changedTouches[0].clientX - fbTouchStartX;
       if (Math.abs(dx) > 40) {
         if (dx < 0) openBookNext();
@@ -2754,14 +2867,334 @@
       }
     }, { passive: true });
 
-    document.getElementById('moments-back-cake').addEventListener('click', () => {
-      showScene(sceneCake);
-      resizeCake();
+    // Wire Game Zone Popup
+    const gamezoneModal = document.getElementById('gamezone-modal');
+    openGamezoneBtn?.addEventListener('click', () => {
+      gamezoneModal?.classList.add('show');
+    });
+    document.getElementById('enter-gamezone-btn')?.addEventListener('click', () => {
+      gamezoneModal?.classList.remove('show');
+      showScene('scene-arrow');
+    });
+    gamezoneModal?.addEventListener('click', (e) => {
+      if (e.target === gamezoneModal) gamezoneModal.classList.remove('show');
     });
 
-    toPuzzleBtn.addEventListener('click', () => {
-      showScene(scenePuzzle);
+    /* ==================== ARROW & HEART MINI-GAME ==================== */
+    const arrowCanvas = document.getElementById('arrow-canvas');
+    const actx = arrowCanvas.getContext('2d');
+    const arrowQuoteOverlay = document.getElementById('arrow-quote-overlay');
+    let arrowRaf = null;
+    let bowPos = { x: 80, y: 290 };
+    let heartPos = { x: 270, y: 120 };
+    let dragging = false, dragPoint = { x: 80, y: 290 };
+    let arrowShot = null, arrowParticles = [], arrowHit = false;
+    let arrowsLeft = 3;
+
+    function drawHeartShape(ctx2d, x, y, size, color, glow = false) {
+      ctx2d.save();
+      ctx2d.translate(x, y);
+      if (glow) { ctx2d.shadowColor = color; ctx2d.shadowBlur = 24; }
+      ctx2d.fillStyle = color;
+      ctx2d.beginPath();
+      ctx2d.moveTo(0, size * 0.35);
+      ctx2d.bezierCurveTo(0, -size * 0.35, -size, -size * 0.35, -size, size * 0.3);
+      ctx2d.bezierCurveTo(-size, size * 0.85, 0, size * 1.25, 0, size * 1.55);
+      ctx2d.bezierCurveTo(0, size * 1.25, size, size * 0.85, size, size * 0.3);
+      ctx2d.bezierCurveTo(size, -size * 0.35, 0, -size * 0.35, 0, size * 0.35);
+      ctx2d.fill();
+      ctx2d.restore();
+    }
+
+    function drawArrowGraphic(ctx2d, x, y, angle, length = 54) {
+      ctx2d.save();
+      ctx2d.translate(x, y);
+      ctx2d.rotate(angle);
+      ctx2d.strokeStyle = '#5c1f35';
+      ctx2d.lineWidth = 2.8;
+      ctx2d.lineCap = 'round';
+      ctx2d.beginPath();
+      ctx2d.moveTo(-length * 0.45, 0);
+      ctx2d.lineTo(length * 0.55, 0);
+      ctx2d.stroke();
+      ctx2d.strokeStyle = '#c48625';
+      ctx2d.lineWidth = 2.1;
+      ctx2d.beginPath();
+      ctx2d.moveTo(-length * 0.45, 0); ctx2d.lineTo(-length * 0.45 - 8, -5);
+      ctx2d.moveTo(-length * 0.45, 0); ctx2d.lineTo(-length * 0.45 - 8, 5);
+      ctx2d.moveTo(-length * 0.34, 0); ctx2d.lineTo(-length * 0.34 - 6, -4);
+      ctx2d.moveTo(-length * 0.34, 0); ctx2d.lineTo(-length * 0.34 - 6, 4);
+      ctx2d.stroke();
+      ctx2d.fillStyle = '#d62849';
+      ctx2d.beginPath();
+      ctx2d.moveTo(length * 0.55 + 9, 0);
+      ctx2d.lineTo(length * 0.55 - 3, -6);
+      ctx2d.lineTo(length * 0.55, 0);
+      ctx2d.lineTo(length * 0.55 - 3, 6);
+      ctx2d.closePath();
+      ctx2d.fill();
+      ctx2d.restore();
+    }
+
+    function startArrowGame() {
+      stopArrowGame();
+      const rect = arrowCanvas.parentElement.getBoundingClientRect();
+      arrowCanvas.width = rect.width || 380;
+      arrowCanvas.height = rect.height || 430;
+      bowPos = { x: arrowCanvas.width * 0.16, y: arrowCanvas.height * 0.80 };
+      heartPos = { x: arrowCanvas.width * 0.80, y: arrowCanvas.height * 0.22 };
+      dragPoint = { ...bowPos };
+      dragging = false; arrowShot = null; arrowParticles = []; arrowHit = false;
+      arrowsLeft = 3;
+      arrowQuoteOverlay.classList.remove('show');
+      arrowRaf = requestAnimationFrame(loopArrowGame);
+    }
+
+    function stopArrowGame() { cancelAnimationFrame(arrowRaf); }
+
+    function loopArrowGame() {
+      if (currentScene !== 'scene-arrow') return;
+      const w = arrowCanvas.width, h = arrowCanvas.height;
+      actx.clearRect(0, 0, w, h);
+
+      // Arrows counter
+      actx.save();
+      actx.fillStyle = 'rgba(20, 14, 42, 0.72)';
+      actx.strokeStyle = 'rgba(245, 210, 122, 0.35)';
+      actx.lineWidth = 1;
+      actx.beginPath();
+      actx.roundRect(14, 14, 118, 28, 14);
+      actx.fill();
+      actx.stroke();
+      actx.fillStyle = '#f5d27a';
+      actx.font = '600 11px Montserrat, sans-serif';
+      actx.textAlign = 'left';
+      actx.textBaseline = 'middle';
+      actx.fillText(`ARROWS: ${'💘'.repeat(arrowsLeft) || '0'}`, 26, 28);
+      actx.restore();
+
+      if (!arrowHit) {
+        const pulse = 1 + Math.sin(performance.now() * 0.004) * 0.08;
+        drawHeartShape(actx, heartPos.x, heartPos.y - 10, 17 * pulse, '#ff6b8b', true);
+      }
+
+      actx.strokeStyle = '#9c6320';
+      actx.lineWidth = 3.2;
+      actx.beginPath();
+      actx.arc(bowPos.x - 6, bowPos.y + 6, 26, -Math.PI * 0.55, Math.PI * 0.2);
+      actx.stroke();
+
+      const strX = dragging ? dragPoint.x : bowPos.x;
+      const strY = dragging ? dragPoint.y : bowPos.y;
+      actx.strokeStyle = 'rgba(74, 34, 48, 0.78)';
+      actx.lineWidth = 1.6;
+      actx.beginPath();
+      actx.moveTo(bowPos.x - 10, bowPos.y - 20);
+      actx.lineTo(strX, strY);
+      actx.lineTo(bowPos.x + 15, bowPos.y + 20);
+      actx.stroke();
+
+      if (!arrowHit && !arrowShot && arrowsLeft > 0) {
+        const aimAngle = dragging
+          ? Math.atan2(bowPos.y - dragPoint.y, bowPos.x - dragPoint.x)
+          : Math.atan2(heartPos.y - bowPos.y, heartPos.x - bowPos.x);
+        const pullDist = dragging ? Math.hypot(bowPos.x - dragPoint.x, bowPos.y - dragPoint.y) * 0.45 : 0;
+        const ax = bowPos.x - Math.cos(aimAngle) * (pullDist - 8);
+        const ay = bowPos.y - Math.sin(aimAngle) * (pullDist - 8);
+        drawArrowGraphic(actx, ax, ay, aimAngle, 34);
+      }
+
+      if (arrowShot) {
+        arrowShot.x += arrowShot.vx;
+        arrowShot.y += arrowShot.vy;
+        arrowShot.vy += 0.22;
+        drawArrowGraphic(actx, arrowShot.x, arrowShot.y, Math.atan2(arrowShot.vy, arrowShot.vx), 32);
+
+        const dist = Math.hypot(arrowShot.x - heartPos.x, arrowShot.y - (heartPos.y + 4));
+        if (dist < 28 && !arrowHit) {
+          arrowHit = true;
+          arrowShot = null;
+          for (let i = 0; i < 40; i++) {
+            const a = Math.random() * Math.PI * 2;
+            const sp = Math.random() * 4.5 + 1.5;
+            arrowParticles.push({
+              x: heartPos.x, y: heartPos.y + 4,
+              vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+              r: Math.random() * 4 + 2, life: 1,
+              color: i % 2 === 0 ? '#ff6b8b' : '#f5d27a'
+            });
+          }
+          setTimeout(() => arrowQuoteOverlay.classList.add('show'), 450);
+        } else if (arrowShot.x > w + 40 || arrowShot.y > h + 40 || arrowShot.x < -40) {
+          arrowShot = null;
+        }
+      }
+
+      if (!arrowHit && !arrowShot && arrowsLeft === 0) {
+        actx.save();
+        actx.fillStyle = 'rgba(255, 248, 236, 0.85)';
+        actx.font = '500 13px Montserrat, sans-serif';
+        actx.textAlign = 'center';
+        actx.fillText('Out of arrows — tap Reset Bow to try again!', w / 2, h - 24);
+        actx.restore();
+      }
+
+      for (let i = arrowParticles.length - 1; i >= 0; i--) {
+        const p = arrowParticles[i];
+        actx.fillStyle = p.color;
+        actx.globalAlpha = Math.max(0, p.life);
+        actx.beginPath(); actx.arc(p.x, p.y, p.r, 0, Math.PI * 2); actx.fill();
+        actx.globalAlpha = 1;
+        p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.life -= 0.02;
+        if (p.life <= 0) arrowParticles.splice(i, 1);
+      }
+      arrowRaf = requestAnimationFrame(loopArrowGame);
+    }
+
+    arrowCanvas?.addEventListener('pointerdown', (e) => {
+      if (arrowHit || arrowShot || arrowsLeft <= 0) return;
+      e.preventDefault();
+      try { arrowCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+      const r = arrowCanvas.getBoundingClientRect();
+      dragging = true;
+      dragPoint = { x: e.clientX - r.left, y: e.clientY - r.top };
     });
+    arrowCanvas?.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      e.preventDefault();
+      const r = arrowCanvas.getBoundingClientRect();
+      const dx = Math.max(-85, Math.min(20, (e.clientX - r.left) - bowPos.x));
+      const dy = Math.max(-20, Math.min(85, (e.clientY - r.top) - bowPos.y));
+      dragPoint = { x: bowPos.x + dx, y: bowPos.y + dy };
+    });
+    arrowCanvas?.addEventListener('pointerup', (e) => {
+      if (!dragging) return;
+      dragging = false;
+      try { arrowCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      const vx = (bowPos.x - dragPoint.x) * 0.21;
+      const vy = (bowPos.y - dragPoint.y) * 0.21;
+      if (Math.hypot(vx, vy) > 2.5 && arrowsLeft > 0) {
+        arrowsLeft--;
+        arrowShot = { x: bowPos.x, y: bowPos.y, vx, vy };
+      }
+      dragPoint = { ...bowPos };
+    });
+    document.getElementById('reset-arrow-btn')?.addEventListener('click', startArrowGame);
+
+    /* ==================== TREE OF HEARTS ==================== */
+    const treeCanvas = document.getElementById('tree-canvas');
+    const tctx = treeCanvas.getContext('2d');
+    let treeRaf = null, treeStartTime = 0, treeHearts = [], treeMotes = [];
+
+    function generateTreeCanopy(cx2, cy2, scale2) {
+      const pts = [];
+      const colors = ['#e63963', '#ff5c8a', '#ff85a1', '#f72585', '#ff9e7d', '#fbb1bd', '#ffd6e0', '#fff0f3'];
+      for (let i = 0; i < 360; i++) {
+        const t = Math.random() * Math.PI * 2;
+        const r = Math.pow(Math.random(), 0.58);
+        const hx = 16 * Math.pow(Math.sin(t), 3) * r * scale2;
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * r * scale2;
+        pts.push({
+          x: cx2 + hx,
+          y: cy2 + hy,
+          size: Math.random() * 6.5 + 4.8,
+          delay: 950 + Math.random() * 2100,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+      return pts.sort((a, b) => a.delay - b.delay);
+    }
+
+    function startTreeScene() {
+      stopTreeScene();
+      const rect = treeCanvas.parentElement.getBoundingClientRect();
+      treeCanvas.width = rect.width || 380;
+      treeCanvas.height = rect.height || 440;
+      const cx2 = treeCanvas.width * 0.5;
+      const cy2 = treeCanvas.height * 0.24;
+      treeHearts = generateTreeCanopy(cx2, cy2, Math.min(treeCanvas.width, treeCanvas.height) * 0.0155);
+      treeMotes = Array.from({ length: 18 }, () => ({
+        x: Math.random() * treeCanvas.width,
+        y: Math.random() * treeCanvas.height,
+        vx: -0.35 - Math.random() * 0.55,
+        vy: 0.35 + Math.random() * 0.65,
+        s: Math.random() * 3.2 + 2.2,
+        c: Math.random() > 0.5 ? '#ff758f' : '#ffb3c1'
+      }));
+      treeStartTime = performance.now();
+      treeRaf = requestAnimationFrame(loopTreeScene);
+    }
+
+    function stopTreeScene() { cancelAnimationFrame(treeRaf); }
+
+    function loopTreeScene(now) {
+      if (currentScene !== 'scene-tree') return;
+      const w = treeCanvas.width, h = treeCanvas.height;
+      const cx2 = w * 0.5;
+      const baseY = h * 0.78;
+      const canopyCenterY = h * 0.24;
+      const trunkMaxH = baseY - (canopyCenterY + h * 0.14);
+      const elapsed = now - treeStartTime;
+      tctx.clearRect(0, 0, w, h);
+
+      tctx.fillStyle = 'rgba(92, 51, 64, 0.14)';
+      tctx.beginPath();
+      tctx.ellipse(cx2, baseY + 2, 26, 5, 0, 0, Math.PI * 2);
+      tctx.fill();
+
+      const trunkP = Math.min(1, elapsed / 1000);
+      const trunkTopY = baseY - trunkMaxH * trunkP;
+      tctx.fillStyle = '#5c3340';
+      tctx.beginPath();
+      tctx.moveTo(cx2 - 8, baseY);
+      tctx.quadraticCurveTo(cx2 - 4.5, baseY - trunkMaxH * 0.5 * trunkP, cx2 - 2.2, trunkTopY);
+      tctx.lineTo(cx2 + 2.2, trunkTopY);
+      tctx.quadraticCurveTo(cx2 + 4.5, baseY - trunkMaxH * 0.5 * trunkP, cx2 + 8, baseY);
+      tctx.closePath();
+      tctx.fill();
+
+      if (trunkP > 0.35) {
+        const bp = Math.min(1, (trunkP - 0.35) / 0.65);
+        tctx.strokeStyle = '#5c3340';
+        tctx.lineCap = 'round';
+        const forkY = baseY - trunkMaxH * 0.78;
+        const spreadX = Math.min(w, h) * 0.14;
+        const riseY = Math.min(w, h) * 0.16;
+
+        tctx.lineWidth = 3.2;
+        tctx.beginPath();
+        tctx.moveTo(cx2 - 1.2, forkY);
+        tctx.quadraticCurveTo(cx2 - spreadX * 0.5 * bp, forkY - riseY * 0.4 * bp, cx2 - spreadX * bp, forkY - riseY * bp);
+        tctx.moveTo(cx2 + 1.2, forkY - 2);
+        tctx.quadraticCurveTo(cx2 + spreadX * 0.5 * bp, forkY - riseY * 0.42 * bp, cx2 + spreadX * bp, forkY - riseY * 1.02 * bp);
+        tctx.stroke();
+
+        tctx.lineWidth = 1.9;
+        tctx.beginPath();
+        tctx.moveTo(cx2 - spreadX * 0.42 * bp, forkY - riseY * 0.42 * bp);
+        tctx.lineTo(cx2 - spreadX * 0.68 * bp, forkY - riseY * 1.18 * bp);
+        tctx.moveTo(cx2 + spreadX * 0.42 * bp, forkY - riseY * 0.44 * bp);
+        tctx.lineTo(cx2 + spreadX * 0.68 * bp, forkY - riseY * 1.2 * bp);
+        tctx.stroke();
+      }
+
+      for (const ht of treeHearts) {
+        if (elapsed < ht.delay) continue;
+        const p = Math.min(1, (elapsed - ht.delay) / 500);
+        const sway = Math.sin(now * 0.002 + ht.phase) * 2.2;
+        drawHeartShape(tctx, ht.x + sway, ht.y, ht.size * p, ht.color, false);
+      }
+
+      for (const m of treeMotes) {
+        m.x += m.vx; m.y += m.vy;
+        if (m.y > h + 15) { m.y = -10; m.x = Math.random() * w; }
+        if (m.x < -15) m.x = w + 10;
+        drawHeartShape(tctx, m.x, m.y, m.s, m.c, false);
+      }
+      treeRaf = requestAnimationFrame(loopTreeScene);
+    }
+    document.getElementById('replay-tree-btn')?.addEventListener('click', startTreeScene);
 
     // 7. Scene 4: Seamless Any-Tile Swap 3x3 Puzzle (puzzel.png)
     const puzzleBoard = document.getElementById('puzzle-board');
@@ -2822,21 +3255,10 @@
       renderPuzzle();
     }
 
-    document.getElementById('puzzle-shuffle-btn').addEventListener('click', shufflePuzzle);
-    document.getElementById('puzzle-skip-btn').addEventListener('click', () => {
-      tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-      selectedTileIdx = null;
-      renderPuzzle();
-      puzzleChoiceRow.classList.add('visible');
-    });
-    puzzleStayBtn.addEventListener('click', () => {
+    puzzleStayBtn?.addEventListener('click', () => {
       puzzleChoiceRow.classList.remove('visible');
     });
-    document.getElementById('puzzle-back-moments').addEventListener('click', () => {
-      showScene(sceneMoments);
-      renderFlipbook();
-    });
-    toLetterBtn.addEventListener('click', () => {
+    toLetterBtn?.addEventListener('click', () => {
       showScene(sceneLetter);
     });
 
@@ -3101,17 +3523,9 @@ and the woman who somehow still tolerates me,</span>`;
       typingTimer = setTimeout(typeNextChar, 320);
     }
 
-    bottleBtn.addEventListener('click', doubleDipAndRefill);
-    document.getElementById('letter-replay-btn').addEventListener('click', startScene5);
-    document.getElementById('letter-to-wish').addEventListener('click', () => {
+    bottleBtn?.addEventListener('click', doubleDipAndRefill);
+    document.getElementById('letter-to-wish')?.addEventListener('click', () => {
       showScene(sceneWish);
-    });
-    document.getElementById('letter-back-puzzle').addEventListener('click', () => {
-      showScene(scenePuzzle);
-    });
-    document.getElementById('letter-back-moments').addEventListener('click', () => {
-      showScene(sceneMoments);
-      renderFlipbook();
     });
 
     // 9. Scene 6: Make a Wish · Glowing Wish Boxes (Smooth Continuous Glide)
@@ -3155,7 +3569,7 @@ and the woman who somehow still tolerates me,</span>`;
       el.dataset.timers = `${fadeTimer},${removeTimer}`;
     }
 
-    wishReleaseBtn.addEventListener('click', () => {
+    wishReleaseBtn?.addEventListener('click', () => {
       const text = wishInput.value.trim();
       if (!text) {
         wishInput.focus();
@@ -3165,10 +3579,10 @@ and the woman who somehow still tolerates me,</span>`;
       wishInput.value = '';
     });
 
-    wishInput.addEventListener('keydown', (e) => {
+    wishInput?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        wishReleaseBtn.click();
+        wishReleaseBtn?.click();
       }
     });
 
@@ -3176,15 +3590,6 @@ and the woman who somehow still tolerates me,</span>`;
       btn.addEventListener('click', () => {
         spawnLantern(btn.dataset.wish || btn.textContent);
       });
-    });
-
-    document.getElementById('wish-back-letter').addEventListener('click', () => {
-      showScene(sceneLetter);
-    });
-
-    document.getElementById('wish-back-moments').addEventListener('click', () => {
-      showScene(sceneMoments);
-      renderFlipbook();
     });
 
     renderFlipbook();
