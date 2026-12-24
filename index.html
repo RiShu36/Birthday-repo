@@ -1279,6 +1279,20 @@
       margin-top: 2px;
     }
 
+    .letter-salutation .ink-char {
+      transition: color 0.14s linear, opacity 0.14s linear;
+    }
+
+    .letter-salutation .ink-char.ink-restored {
+      color: #8c1d40 !important;
+      opacity: 1 !important;
+      transition: color 0.8s ease, opacity 0.8s ease;
+    }
+
+    .letter-salutation .sal-sub .ink-char.ink-restored {
+      color: #5a2640 !important;
+    }
+
     .letter-body p {
       font-family: 'Caveat', cursive;
       font-size: 19.5px;
@@ -1825,7 +1839,6 @@
 
   <!-- SCENE 7: HANDWRITTEN LETTER & DARK SILHOUETTE PARIS SKYLINE -->
   <section class="scene" id="scene-letter">
-    <div class="eyebrow">✦ For You · Dec 27 ✦</div>
     <h2 class="title-gold">My Letter to You</h2>
 
     <div class="sketchbook-card" id="sketchbook-card">
@@ -3487,10 +3500,12 @@
     document.getElementById('replay-tree-btn')?.addEventListener('click', startTreeScene);
 
     // 8. Scene 7: Sketchbook Letter, Synced 22s Eiffel Sketch & Smooth Glide Quill
-    const LETTER_SALUTATION = `To my favorite person,<br>
-<span class="sal-sub">CEO of our household, co-author of our chaos,<br>
-permanent roommate,<br>
-and the woman who somehow still tolerates me,</span>`;
+    const LETTER_SALUTATION_LINES = [
+      { text: 'To my favorite person,', isSub: false },
+      { text: 'CEO of our household, co-author of our chaos,', isSub: true },
+      { text: 'permanent roommate,', isSub: true },
+      { text: 'and the woman who somehow still tolerates me,', isSub: true }
+    ];
 
     const LETTER_PARAGRAPHS = [
       "Happy 30th birthday. I tried to figure out how to surprise you with Paris tonight, then remembered how busy this year has been with big changes and a move on the way — so I brought Paris to your phone screen instead. Consider this my formal IOU, because someday we're going to stand under the real Eiffel Tower and laugh at the night we celebrated in pixels.",
@@ -3563,6 +3578,20 @@ and the woman who somehow still tolerates me,</span>`;
       quillRafId = requestAnimationFrame(step);
     }
 
+    function appendAnimatedText(container, text, isSubLine) {
+      for (const ch of text) {
+        const span = document.createElement('span');
+        span.className = 'ink-char';
+        span.textContent = ch;
+        span.style.opacity = '0';
+        if (isSubLine) {
+          span.style.color = '#5a2640';
+        }
+        container.appendChild(span);
+        queue.push({ span, isSalutation: Boolean(container.closest('.letter-salutation')) });
+      }
+    }
+
     function prepareDOM() {
       letterBody.innerHTML = '';
       signoffEl.style.display = 'none';
@@ -3571,20 +3600,24 @@ and the woman who somehow still tolerates me,</span>`;
 
       const sal = document.createElement('div');
       sal.className = 'letter-salutation';
-      sal.innerHTML = LETTER_SALUTATION;
       letterBody.appendChild(sal);
+
+      LETTER_SALUTATION_LINES.forEach((line, i) => {
+        if (i === 0) {
+          appendAnimatedText(sal, line.text, false);
+        } else {
+          sal.appendChild(document.createElement('br'));
+          const sub = document.createElement('span');
+          sub.className = 'sal-sub';
+          sal.appendChild(sub);
+          appendAnimatedText(sub, line.text, true);
+        }
+      });
 
       LETTER_PARAGRAPHS.forEach((text) => {
         const p = document.createElement('p');
         letterBody.appendChild(p);
-        for (const ch of text) {
-          const span = document.createElement('span');
-          span.className = 'ink-char';
-          span.textContent = ch;
-          span.style.opacity = '0';
-          p.appendChild(span);
-          queue.push(span);
-        }
+        appendAnimatedText(p, text, false);
       });
     }
 
@@ -3618,8 +3651,8 @@ and the woman who somehow still tolerates me,</span>`;
     function typeNextChar() {
       if (isDry || isDipping || !sceneLetter.classList.contains('active')) return;
       if (currentIdx >= queue.length) {
-        queue.forEach((charSpan) => {
-          charSpan.classList.add('ink-restored');
+        queue.forEach(({ span }) => {
+          span.classList.add('ink-restored');
         });
         letterScroll.classList.add('finished');
         signoffEl.style.display = 'block';
@@ -3634,12 +3667,14 @@ and the woman who somehow still tolerates me,</span>`;
         return;
       }
 
-      const span = queue[currentIdx];
+      const { span, isSalutation } = queue[currentIdx];
       const inkAlpha = 0.58 + inkRemaining * 0.42;
-      const r = Math.round(28 + (1 - inkRemaining) * 58);
-      const g = Math.round(18 + (1 - inkRemaining) * 44);
-      const b = Math.round(32 + (1 - inkRemaining) * 52);
-      span.style.color = `rgb(${r}, ${g}, ${b})`;
+      if (!isSalutation) {
+        const r = Math.round(28 + (1 - inkRemaining) * 58);
+        const g = Math.round(18 + (1 - inkRemaining) * 44);
+        const b = Math.round(32 + (1 - inkRemaining) * 52);
+        span.style.color = `rgb(${r}, ${g}, ${b})`;
+      }
       span.style.opacity = String(Math.min(1, inkAlpha));
 
       const scrollRect = letterScroll.getBoundingClientRect();
