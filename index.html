@@ -1060,58 +1060,7 @@
       text-shadow: 0 2px 14px rgba(245, 210, 122, 0.35);
     }
 
-    /* ==================== TREE OF HEARTS ==================== */
-    .tree-stage {
-      position: relative;
-      width: min(92vw, 400px);
-      height: min(56vh, 450px);
-      border-radius: 22px;
-      border: 1.5px solid rgba(245, 210, 122, 0.35);
-      background: linear-gradient(180deg, #fff6f2 0%, #fde5ea 58%, #f8d2df 100%);
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
-      margin-bottom: 14px;
-    }
-    #tree-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .tree-caption {
-      position: absolute;
-      left: 50%;
-      bottom: 12px;
-      transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 320px;
-      background: rgba(255, 250, 245, 0.9);
-      border: 1px solid rgba(140, 29, 64, 0.18);
-      border-radius: 16px;
-      padding: 6px 14px;
-      color: #3d1d2f;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 2px;
-      box-shadow: 0 6px 18px rgba(140, 29, 64, 0.12);
-    }
-    .tree-caption .mini {
-      font-size: 8.5px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #8c1d40;
-      line-height: 1.25;
-    }
-    .tree-caption .big {
-      font-family: 'Great Vibes', cursive;
-      font-size: 22px;
-      line-height: 1.05;
-      color: #b01e4a;
-    }
-
-    /* Scene 4: Seamless Any-Tile Swap Puzzle */
+    /* Scene 5: Seamless Any-Tile Swap Puzzle */
     #scene-puzzle {
       padding-top: max(30px, env(safe-area-inset-top));
       padding-bottom: max(56px, env(safe-area-inset-bottom));
@@ -1165,7 +1114,58 @@
       display: flex;
     }
 
-    /* Scene 5: Pure White Sketchbook Letter & Dark Silhouette Eiffel Skyline */
+    /* Scene 6: Tree of Hearts */
+    .tree-stage {
+      position: relative;
+      width: min(92vw, 400px);
+      height: min(56vh, 450px);
+      border-radius: 22px;
+      border: 1.5px solid rgba(245, 210, 122, 0.35);
+      background: linear-gradient(180deg, #fff6f2 0%, #fde5ea 58%, #f8d2df 100%);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+      margin-bottom: 14px;
+    }
+    #tree-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .tree-caption {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 320px;
+      background: rgba(255, 250, 245, 0.9);
+      border: 1px solid rgba(140, 29, 64, 0.18);
+      border-radius: 16px;
+      padding: 6px 14px;
+      color: #3d1d2f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 2px;
+      box-shadow: 0 6px 18px rgba(140, 29, 64, 0.12);
+    }
+    .tree-caption .mini {
+      font-size: 8.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8c1d40;
+      line-height: 1.25;
+    }
+    .tree-caption .big {
+      font-family: 'Great Vibes', cursive;
+      font-size: 22px;
+      line-height: 1.05;
+      color: #b01e4a;
+    }
+
+    /* Scene 7: Pure White Sketchbook Letter & Dark Silhouette Eiffel Skyline */
     #scene-letter {
       padding: max(18px, env(safe-area-inset-top)) 14px max(56px, env(safe-area-inset-bottom));
       justify-content: center;
@@ -1399,7 +1399,7 @@
       filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.32));
     }
 
-    /* Scene 6: Make a Wish · Glowing Wish Boxes */
+    /* Scene 8: Make a Wish · Glowing Wish Boxes */
     #scene-wish {
       padding: max(24px, env(safe-area-inset-top)) 16px max(56px, env(safe-area-inset-bottom));
       justify-content: center;
@@ -1765,7 +1765,7 @@
     </div>
   </div>
 
-  <!-- Arrow & Heart Mini-Game -->
+  <!-- SCENE 4: ARROW & HEART MINI-GAME -->
   <section id="scene-arrow" class="scene">
     <div class="eyebrow">✦ Bonus Moment · Someone Made This For You ✦</div>
     <h2 class="title-gold">Pull &amp; Let Go</h2>
@@ -1775,16 +1775,38 @@
       <div class="arrow-quote-overlay" id="arrow-quote-overlay">
         <div class="arrow-quote-text">“Still you. Always you.”</div>
         <div style="font-size:12px;color:rgba(255,248,236,0.75);margin-bottom:20px;">Bullseye right into my heart.</div>
-        <button class="btn-gold" type="button" onclick="showScene('scene-tree')">Continue to Tree of Hearts ✨</button>
+        <button class="btn-gold" type="button" onclick="showScene('scene-puzzle')">Continue to Puzzle ✨</button>
       </div>
     </div>
     <div class="row-actions">
       <button class="btn-ghost" type="button" id="reset-arrow-btn">Reset Bow</button>
-      <button class="btn-ghost" type="button" onclick="showScene('scene-tree')">Skip →</button>
+      <button class="btn-ghost" type="button" onclick="showScene('scene-puzzle')">Skip →</button>
     </div>
   </section>
 
-  <!-- Tree of Hearts -->
+  <!-- SCENE 5: SEAMLESS ANY-TILE SWAP PUZZLE -->
+  <section class="scene" id="scene-puzzle">
+    <div class="eyebrow">One Last Little Challenge</div>
+    <h2 class="title-gold" style="font-size: clamp(28px, 7vw, 38px);">Put Us Together</h2>
+    <p class="subtitle">Tap any two tiles to swap them into place.</p>
+
+    <div class="puzzle-board" id="puzzle-board"></div>
+
+    <div class="puzzle-choice-row" id="puzzle-choice-row">
+      <button class="pill-btn" id="puzzle-stay-btn" type="button">Stay Here</button>
+      <button class="btn-primary" id="to-letter-btn" type="button" style="margin-top: 0; padding: 11px 24px; font-size: 12.5px;">Grow Tree of Hearts</button>
+    </div>
+
+    <div class="env-actions">
+      <button class="small-btn" id="puzzle-shuffle-btn">shuffle</button>
+      <span style="color: rgba(255,248,236,0.28);">·</span>
+      <button class="small-btn" id="puzzle-skip-btn">unlock tree</button>
+      <span style="color: rgba(255,248,236,0.28);">·</span>
+      <button class="small-btn" id="puzzle-back-moments">back to bow</button>
+    </div>
+  </section>
+
+  <!-- SCENE 6: TREE OF HEARTS -->
   <section id="scene-tree" class="scene">
     <div class="eyebrow">✦ Bonus Moment · Growing Together ✦</div>
     <h2 class="title-gold">Tree of Hearts</h2>
@@ -1797,33 +1819,11 @@
     </div>
     <div class="row-actions">
       <button class="btn-ghost" type="button" id="replay-tree-btn">Regrow Tree</button>
-      <button class="btn-gold" type="button" onclick="showScene('scene-puzzle')">Unlock Puzzle →</button>
+      <button class="btn-gold" type="button" onclick="showScene('scene-letter')">Unlock Letter →</button>
     </div>
   </section>
 
-  <!-- SCENE 4: SEAMLESS ANY-TILE SWAP PUZZLE -->
-  <section class="scene" id="scene-puzzle">
-    <div class="eyebrow">One Last Little Challenge</div>
-    <h2 class="title-gold" style="font-size: clamp(28px, 7vw, 38px);">Put Us Together</h2>
-    <p class="subtitle">Tap any two tiles to swap them into place.</p>
-
-    <div class="puzzle-board" id="puzzle-board"></div>
-
-    <div class="puzzle-choice-row" id="puzzle-choice-row">
-      <button class="pill-btn" id="puzzle-stay-btn" type="button">Stay Here</button>
-      <button class="btn-primary" id="to-letter-btn" type="button" style="margin-top: 0; padding: 11px 24px; font-size: 12.5px;">Read Your Letter</button>
-    </div>
-
-    <div class="env-actions">
-      <button class="small-btn" id="puzzle-shuffle-btn">shuffle</button>
-      <span style="color: rgba(255,248,236,0.28);">·</span>
-      <button class="small-btn" id="puzzle-skip-btn">unlock letter</button>
-      <span style="color: rgba(255,248,236,0.28);">·</span>
-      <button class="small-btn" id="puzzle-back-moments">back to moments</button>
-    </div>
-  </section>
-
-  <!-- SCENE 5: HANDWRITTEN LETTER & DARK SILHOUETTE PARIS SKYLINE -->
+  <!-- SCENE 7: HANDWRITTEN LETTER & DARK SILHOUETTE PARIS SKYLINE -->
   <section class="scene" id="scene-letter">
     <div class="eyebrow">✦ For You · Dec 27 ✦</div>
     <h2 class="title-gold">My Letter to You</h2>
@@ -1946,12 +1946,12 @@
         <button class="btn-primary" id="letter-to-wish" type="button">Make a Wish ✨</button>
       </div>
       <button class="pill-btn" id="letter-replay-btn" type="button">replay reveal</button>
-      <button class="pill-btn" id="letter-back-puzzle" type="button">back to puzzle</button>
+      <button class="pill-btn" id="letter-back-puzzle" type="button">back to tree</button>
       <button class="pill-btn" id="letter-back-moments" type="button">back to moments</button>
     </div>
   </section>
 
-  <!-- SCENE 6: MAKE A WISH / GLOWING WISH BOXES -->
+  <!-- SCENE 8: MAKE A WISH / GLOWING WISH BOXES -->
   <section class="scene" id="scene-wish">
     <div class="lantern-layer" id="lantern-layer" aria-hidden="true"></div>
 
@@ -1999,10 +1999,10 @@
     <button type="button" data-qa="scene-moments">3 Book</button>
     <button type="button" data-qa="gamezone">GZ</button>
     <button type="button" data-qa="scene-arrow">Bow</button>
-    <button type="button" data-qa="scene-tree">Tree</button>
-    <button type="button" data-qa="scene-puzzle">4 Puzzle</button>
-    <button type="button" data-qa="scene-letter">5 Letter</button>
-    <button type="button" data-qa="scene-wish">6 Wish</button>
+    <button type="button" data-qa="scene-puzzle">5 Puzzle</button>
+    <button type="button" data-qa="scene-tree">6 Tree</button>
+    <button type="button" data-qa="scene-letter">Letter</button>
+    <button type="button" data-qa="scene-wish">Wish</button>
   </div>
 
   <script>
@@ -2167,8 +2167,8 @@
     const sceneCake = document.getElementById('scene-cake');
     const sceneMoments = document.getElementById('scene-moments');
     const sceneArrow = document.getElementById('scene-arrow');
-    const sceneTree = document.getElementById('scene-tree');
     const scenePuzzle = document.getElementById('scene-puzzle');
+    const sceneTree = document.getElementById('scene-tree');
     const sceneLetter = document.getElementById('scene-letter');
     const sceneWish = document.getElementById('scene-wish');
     const video = document.getElementById('magic-video');
@@ -3295,7 +3295,83 @@
     });
     document.getElementById('reset-arrow-btn')?.addEventListener('click', startArrowGame);
 
-    /* ==================== TREE OF HEARTS ==================== */
+    /* ==================== SCENE 5: SEAMLESS ANY-TILE SWAP 3x3 PUZZLE ==================== */
+    const puzzleBoard = document.getElementById('puzzle-board');
+    const puzzleChoiceRow = document.getElementById('puzzle-choice-row');
+    const puzzleStayBtn = document.getElementById('puzzle-stay-btn');
+    const toLetterBtn = document.getElementById('to-letter-btn');
+    let tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    let selectedTileIdx = null;
+
+    function isSolved() {
+      return tiles.every((val, idx) => val === idx);
+    }
+
+    function renderPuzzle() {
+      puzzleBoard.innerHTML = '';
+      tiles.forEach((val, idx) => {
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'puzzle-tile' + (selectedTileIdx === idx ? ' selected' : '');
+        const col = val % 3;
+        const row = Math.floor(val / 3);
+        tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+        tile.addEventListener('click', () => handleTileTap(idx));
+        puzzleBoard.appendChild(tile);
+      });
+    }
+
+    function handleTileTap(idx) {
+      if (selectedTileIdx === null) {
+        selectedTileIdx = idx;
+        renderPuzzle();
+        return;
+      }
+      if (selectedTileIdx === idx) {
+        selectedTileIdx = null;
+        renderPuzzle();
+        return;
+      }
+      [tiles[selectedTileIdx], tiles[idx]] = [tiles[idx], tiles[selectedTileIdx]];
+      selectedTileIdx = null;
+      renderPuzzle();
+      if (isSolved()) {
+        puzzleChoiceRow.classList.add('visible');
+      }
+    }
+
+    function shufflePuzzle() {
+      tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      for (let i = tiles.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
+      }
+      if (isSolved()) {
+        [tiles[0], tiles[1]] = [tiles[1], tiles[0]];
+      }
+      selectedTileIdx = null;
+      puzzleChoiceRow.classList.remove('visible');
+      renderPuzzle();
+    }
+
+    document.getElementById('puzzle-shuffle-btn').addEventListener('click', shufflePuzzle);
+    document.getElementById('puzzle-skip-btn').addEventListener('click', () => {
+      tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      selectedTileIdx = null;
+      renderPuzzle();
+      puzzleChoiceRow.classList.add('visible');
+    });
+    puzzleStayBtn.addEventListener('click', () => {
+      puzzleChoiceRow.classList.remove('visible');
+    });
+    document.getElementById('puzzle-back-moments').addEventListener('click', () => {
+      showScene(sceneArrow);
+    });
+    toLetterBtn.addEventListener('click', () => {
+      showScene(sceneTree);
+    });
+
+    /* ==================== SCENE 6: TREE OF HEARTS ==================== */
     const treeCanvas = document.getElementById('tree-canvas');
     const tctx = treeCanvas.getContext('2d');
     let treeRaf = null, treeStartTime = 0, treeHearts = [], treeMotes = [];
@@ -3410,84 +3486,7 @@
     }
     document.getElementById('replay-tree-btn')?.addEventListener('click', startTreeScene);
 
-    // 7. Scene 4: Seamless Any-Tile Swap 3x3 Puzzle (puzzel.png)
-    const puzzleBoard = document.getElementById('puzzle-board');
-    const puzzleChoiceRow = document.getElementById('puzzle-choice-row');
-    const puzzleStayBtn = document.getElementById('puzzle-stay-btn');
-    const toLetterBtn = document.getElementById('to-letter-btn');
-    let tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-    let selectedTileIdx = null;
-
-    function isSolved() {
-      return tiles.every((val, idx) => val === idx);
-    }
-
-    function renderPuzzle() {
-      puzzleBoard.innerHTML = '';
-      tiles.forEach((val, idx) => {
-        const tile = document.createElement('button');
-        tile.type = 'button';
-        tile.className = 'puzzle-tile' + (selectedTileIdx === idx ? ' selected' : '');
-        const col = val % 3;
-        const row = Math.floor(val / 3);
-        tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
-        tile.addEventListener('click', () => handleTileTap(idx));
-        puzzleBoard.appendChild(tile);
-      });
-    }
-
-    function handleTileTap(idx) {
-      if (selectedTileIdx === null) {
-        selectedTileIdx = idx;
-        renderPuzzle();
-        return;
-      }
-      if (selectedTileIdx === idx) {
-        selectedTileIdx = null;
-        renderPuzzle();
-        return;
-      }
-      [tiles[selectedTileIdx], tiles[idx]] = [tiles[idx], tiles[selectedTileIdx]];
-      selectedTileIdx = null;
-      renderPuzzle();
-      if (isSolved()) {
-        puzzleChoiceRow.classList.add('visible');
-      }
-    }
-
-    function shufflePuzzle() {
-      tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-      for (let i = tiles.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
-      }
-      if (isSolved()) {
-        [tiles[0], tiles[1]] = [tiles[1], tiles[0]];
-      }
-      selectedTileIdx = null;
-      puzzleChoiceRow.classList.remove('visible');
-      renderPuzzle();
-    }
-
-    document.getElementById('puzzle-shuffle-btn').addEventListener('click', shufflePuzzle);
-    document.getElementById('puzzle-skip-btn').addEventListener('click', () => {
-      tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-      selectedTileIdx = null;
-      renderPuzzle();
-      puzzleChoiceRow.classList.add('visible');
-    });
-    puzzleStayBtn.addEventListener('click', () => {
-      puzzleChoiceRow.classList.remove('visible');
-    });
-    document.getElementById('puzzle-back-moments').addEventListener('click', () => {
-      showScene(sceneMoments);
-      renderFlipbook();
-    });
-    toLetterBtn.addEventListener('click', () => {
-      showScene(sceneLetter);
-    });
-
-    // 8. Scene 5: Sketchbook Letter, Synced 22s Eiffel Sketch & Smooth Glide Quill
+    // 8. Scene 7: Sketchbook Letter, Synced 22s Eiffel Sketch & Smooth Glide Quill
     const LETTER_SALUTATION = `To my favorite person,<br>
 <span class="sal-sub">CEO of our household, co-author of our chaos,<br>
 permanent roommate,<br>
@@ -3754,14 +3753,14 @@ and the woman who somehow still tolerates me,</span>`;
       showScene(sceneWish);
     });
     document.getElementById('letter-back-puzzle').addEventListener('click', () => {
-      showScene(scenePuzzle);
+      showScene(sceneTree);
     });
     document.getElementById('letter-back-moments').addEventListener('click', () => {
       showScene(sceneMoments);
       renderFlipbook();
     });
 
-    // 9. Scene 6: Make a Wish · Glowing Wish Boxes (Smooth Continuous Glide)
+    // 9. Scene 8: Make a Wish · Glowing Wish Boxes (Smooth Continuous Glide)
     const lanternLayer = document.getElementById('lantern-layer');
     const wishInput = document.getElementById('wish-input');
     const wishReleaseBtn = document.getElementById('wish-release-btn');
