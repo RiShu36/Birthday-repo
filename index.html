@@ -1108,7 +1108,7 @@
       opacity: 1 !important;
     }
 
-    /* Fix 1: Borderless, label-free Ink Bottle */
+    /* Borderless, label-free Ink Bottle */
     .ink-bottle-btn {
       position: absolute;
       left: 12px;
@@ -1132,7 +1132,7 @@
 
     @keyframes bottlePulse {
       0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(140, 29, 64, 0)); }
-      50% { transform: scale(1.1); filter: drop-shadow(0 0 8px rgba(140, 29, 64, 0.65)); }
+      50% { transform: scale(1.12); filter: drop-shadow(0 0 10px rgba(140, 29, 64, 0.82)); }
     }
 
     .scene5-actions {
@@ -1192,7 +1192,6 @@
       justify-content: center;
     }
 
-    /* Fix 3: Above wish-card so rising boxes never hide behind it */
     .lantern-layer {
       position: fixed;
       inset: 0;
@@ -1308,16 +1307,6 @@
       flex-wrap: wrap;
     }
 
-    .wish-counter {
-      margin-top: 14px;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(245, 210, 122, 0.78);
-      min-height: 16px;
-    }
-
-    /* Smooth continuous upward transition (no stepped keyframes) */
     .sky-lantern {
       position: absolute;
       bottom: -90px;
@@ -1671,8 +1660,6 @@
         <button type="button" class="wish-pill" data-wish="A thousand new adventures">A thousand new adventures</button>
         <button type="button" class="wish-pill" data-wish="Always you &amp; me ♥">Always you &amp; me ♥</button>
       </div>
-
-      <div class="wish-counter" id="wish-counter"></div>
     </div>
 
     <div class="wish-footer">
@@ -2783,7 +2770,7 @@
       showScene(sceneLetter);
     });
 
-    // 8. Scene 5: Sketchbook Letter, Synced 22s Eiffel Sketch & Double-Dip Quill
+    // 8. Scene 5: Sketchbook Letter, Synced 22s Eiffel Sketch & Smooth Glide Quill
     const LETTER_SALUTATION = 'My favorite human,';
     const LETTER_PARAGRAPHS = [
       "Happy 30th birthday! If I had tickets to Paris right now, I'd hand them to you before you could even finish reading this — so for now, consider this Eiffel Tower sketch our temporary Paris theme.",
@@ -2821,13 +2808,37 @@
     let sketchRafId = null;
     let dipTimers = [];
 
+    let quillTargetX = 0;
+    let quillTargetY = 0;
+    let quillCurrX = 0;
+    let quillCurrY = 0;
+    let quillRafId = null;
+
     function clearDipTimers() {
       dipTimers.forEach(id => clearTimeout(id));
       dipTimers = [];
     }
 
-    function moveQuillTo(x, y, angle = -6) {
+    function setQuillTransform(x, y, angle) {
       quillEl.style.transform = `translate3d(${Math.round(x - 8)}px, ${Math.round(y - 56)}px, 0) rotate(${angle}deg)`;
+    }
+
+    function startQuillGlide() {
+      if (quillRafId) cancelAnimationFrame(quillRafId);
+      const step = () => {
+        if (!sceneLetter.classList.contains('active') || quillEl.style.display === 'none') {
+          quillRafId = null;
+          return;
+        }
+        if (!isDipping) {
+          quillCurrX += (quillTargetX - quillCurrX) * 0.28;
+          quillCurrY += (quillTargetY - quillCurrY) * 0.28;
+          const tilt = isDry ? -16 : (-8 + Math.sin(currentIdx * 0.45) * 4);
+          setQuillTransform(quillCurrX, quillCurrY, tilt);
+        }
+        quillRafId = requestAnimationFrame(step);
+      };
+      quillRafId = requestAnimationFrame(step);
     }
 
     function prepareDOM() {
@@ -2889,6 +2900,10 @@
         letterFinishCta.style.display = 'flex';
         quillEl.style.opacity = '0';
         quillEl.style.display = 'none';
+        if (quillRafId) {
+          cancelAnimationFrame(quillRafId);
+          quillRafId = null;
+        }
         return;
       }
 
@@ -2899,13 +2914,19 @@
       const b = Math.round(32 + (1 - inkRemaining) * 52);
       span.style.color = `rgb(${r}, ${g}, ${b})`;
       span.style.opacity = String(Math.min(1, inkAlpha));
-      span.scrollIntoView({ block: 'nearest', behavior: 'auto' });
 
-      const rect = span.getBoundingClientRect();
-      moveQuillTo(rect.right, rect.bottom - 6, -4 + Math.sin(currentIdx * 0.6) * 5);
+      const scrollRect = letterScroll.getBoundingClientRect();
+      const spanRect = span.getBoundingClientRect();
+      if (spanRect.bottom > scrollRect.bottom - 36) {
+        letterScroll.scrollTop += spanRect.bottom - (scrollRect.bottom - 48);
+      }
+
+      const updatedRect = span.getBoundingClientRect();
+      quillTargetX = updatedRect.right;
+      quillTargetY = updatedRect.bottom - 4;
 
       currentIdx++;
-      inkRemaining = Math.max(0, inkRemaining - 0.0085);
+      inkRemaining = Math.max(0, inkRemaining - 0.0032);
 
       if (inkRemaining <= 0.04) {
         isDry = true;
@@ -2927,18 +2948,21 @@
       const bottleY = bRect.top + 8;
 
       quillEl.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
-      moveQuillTo(bottleX, bottleY - 12, -18);
+      setQuillTransform(bottleX, bottleY - 12, -18);
 
-      dipTimers.push(setTimeout(() => moveQuillTo(bottleX, bottleY + 6, -12), 460));
-      dipTimers.push(setTimeout(() => moveQuillTo(bottleX, bottleY - 10, -18), 680));
-      dipTimers.push(setTimeout(() => moveQuillTo(bottleX, bottleY + 6, -12), 880));
+      dipTimers.push(setTimeout(() => setQuillTransform(bottleX, bottleY + 6, -12), 460));
+      dipTimers.push(setTimeout(() => setQuillTransform(bottleX, bottleY - 10, -18), 680));
+      dipTimers.push(setTimeout(() => setQuillTransform(bottleX, bottleY + 6, -12), 880));
 
       dipTimers.push(setTimeout(() => {
         inkRemaining = 1;
         isDry = false;
         isDipping = false;
-        quillEl.style.transition = 'transform 0.08s linear';
+        quillCurrX = bottleX;
+        quillCurrY = bottleY;
+        quillEl.style.transition = 'none';
         lastTick = performance.now();
+        startQuillGlide();
         typeNextChar();
       }, 1150));
     }
@@ -2951,6 +2975,10 @@
       if (sketchRafId) {
         cancelAnimationFrame(sketchRafId);
         sketchRafId = null;
+      }
+      if (quillRafId) {
+        cancelAnimationFrame(quillRafId);
+        quillRafId = null;
       }
       quillEl.style.opacity = '0';
       quillEl.style.display = 'none';
@@ -2972,15 +3000,20 @@
       prepareDOM();
 
       const cardRect = document.getElementById('sketchbook-card').getBoundingClientRect();
+      quillCurrX = cardRect.left + 40;
+      quillCurrY = cardRect.top + 60;
+      quillTargetX = quillCurrX;
+      quillTargetY = quillCurrY;
       quillEl.style.display = 'block';
       quillEl.style.opacity = '1';
-      quillEl.style.transition = 'transform 0.08s linear';
-      moveQuillTo(cardRect.left + 40, cardRect.top + 60, -8);
+      quillEl.style.transition = 'none';
+      setQuillTransform(quillCurrX, quillCurrY, -8);
 
       lastTick = performance.now();
       if (!sketchRafId) {
         sketchRafId = requestAnimationFrame(sketchLoop);
       }
+      startQuillGlide();
       typingTimer = setTimeout(typeNextChar, 320);
     }
 
@@ -3001,8 +3034,6 @@
     const lanternLayer = document.getElementById('lantern-layer');
     const wishInput = document.getElementById('wish-input');
     const wishReleaseBtn = document.getElementById('wish-release-btn');
-    const wishCounter = document.getElementById('wish-counter');
-    let releasedCount = 0;
 
     function spawnLantern(text) {
       const clean = (text || '').trim();
@@ -3038,12 +3069,6 @@
       }, durSec * 1000 + 300);
 
       el.dataset.timers = `${fadeTimer},${removeTimer}`;
-
-      releasedCount++;
-      wishCounter.textContent =
-        releasedCount === 1
-          ? '1 wish drifting into the stars ✨'
-          : `${releasedCount} wishes drifting into the stars ✨`;
     }
 
     wishReleaseBtn.addEventListener('click', () => {
