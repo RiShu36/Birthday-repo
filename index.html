@@ -1090,6 +1090,12 @@
     }
     .letter-scroll::-webkit-scrollbar { display: none; }
 
+    .letter-scroll.finished {
+      -webkit-mask-image: none;
+      mask-image: none;
+      padding-bottom: 120px;
+    }
+
     .letter-salutation {
       font-family: 'Caveat', cursive;
       font-size: 27px;
@@ -1101,6 +1107,15 @@
       text-shadow:
         0 0 8px #ffffff,
         0 0 14px rgba(255, 255, 255, 0.95);
+    }
+
+    .letter-salutation .sal-sub {
+      display: block;
+      font-size: 16.5px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: #5a2640;
+      margin-top: 2px;
     }
 
     .letter-body p {
@@ -1119,6 +1134,12 @@
 
     .ink-char {
       transition: color 0.14s linear, opacity 0.14s linear;
+    }
+
+    .ink-char.ink-restored {
+      color: #160f1d !important;
+      opacity: 1 !important;
+      transition: color 0.8s ease, opacity 0.8s ease;
     }
 
     .letter-signoff {
@@ -2820,13 +2841,18 @@
     });
 
     // 8. Scene 5: Sketchbook Letter, Synced 22s Eiffel Sketch & Smooth Glide Quill
-    const LETTER_SALUTATION = 'My favorite human,';
+    const LETTER_SALUTATION = `To my favorite person,<br>
+<span class="sal-sub">CEO of our household, co-author of our chaos,<br>
+permanent roommate,<br>
+and the woman who somehow still tolerates me,</span>`;
+
     const LETTER_PARAGRAPHS = [
-      "Happy 30th birthday! If I had tickets to Paris right now, I'd hand them to you before you could even finish reading this — so for now, consider this Eiffel Tower sketch our temporary Paris theme.",
-      "We also bought our very first car this year — our Mahindra XUV 3XO! No more getting all dressed up only to sit on the scooty and pray the wind doesn't ruin everything.",
-      "Beyond the laughs, I want you to know how deeply grateful I am for the quiet, ordinary magic you bring into every single day — the way you turn a regular evening into home, your endless patience, and the gentle way you love me.",
-      "Looking back at every memory we have built — and forward to every new road, new apartment, and new adventure waiting for us — I honestly cannot imagine walking through this next decade beside anyone else.",
-      "Here is to calm mornings, louder laughs, better photos (no promises), and every single dream your heart has been quietly wishing for."
+      "Happy 30th birthday. I tried to figure out how to surprise you with Paris tonight, then remembered how busy this year has been with big changes and a move on the way — so I brought Paris to your phone screen instead. Consider this my formal IOU, because someday we're going to stand under the real Eiffel Tower and laugh at the night we celebrated in pixels.",
+      "When I look back at this year, it really feels like we stepped into a whole new chapter together in the best possible way. We finally upgraded our rides and brought home our Mahindra XUV 3XO — so no more getting all dressed up only to sit on the scooty and pray the wind doesn't ruin everything. We spent the year collecting tiny inside jokes, started writing down our memories in that shared diary of ours with our blue, red, and black pens, and now we're getting ready to unpack our lives into a fresh new space right as your thirties begin.",
+      "More than anything today, I just want to celebrate you. The quiet grace you carry, the pride you take in everything you do, and the way you make every corner of our life feel cared for without ever asking for applause. You notice the tiny details no one else catches, you laugh with your whole heart, and you have this rare way of making people around you feel completely seen and safe. Whether we're dressed up for a night out or sitting at home doing absolutely nothing, you are always the best thing in the room.",
+      "It's funny how loud the big milestones feel, yet when I think about us, what actually stays with me are the quiet moments in between. The way you turn an ordinary Tuesday evening into home just by being there. The warmth of coming back to you after a long day, your endless patience when my mind is stuck in ten places at once, and the gentle way you make everything feel a little lighter without even trying.",
+      "You have been my calm on the noisy days, my biggest supporter when I chase crazy ideas, and easily my favorite part of the good days. Watching you step into your thirties makes me so proud of who you are and everything we've built side by side. Honestly, I can't imagine taking on any new road, any new chapter, or any wild dream waiting for us without you right next to me.",
+      "So here's to the next decade — to slow, calm mornings, louder laughs, better photos (still no promises), long drives with good music, that real trip to Paris, and every single dream your heart has been quietly wishing for."
     ];
 
     const letterBody = document.getElementById('letter-body');
@@ -2899,7 +2925,7 @@
 
       const sal = document.createElement('div');
       sal.className = 'letter-salutation';
-      sal.textContent = LETTER_SALUTATION;
+      sal.innerHTML = LETTER_SALUTATION;
       letterBody.appendChild(sal);
 
       LETTER_PARAGRAPHS.forEach((text) => {
@@ -2946,6 +2972,10 @@
     function typeNextChar() {
       if (isDry || isDipping || !sceneLetter.classList.contains('active')) return;
       if (currentIdx >= queue.length) {
+        queue.forEach((charSpan) => {
+          charSpan.classList.add('ink-restored');
+        });
+        letterScroll.classList.add('finished');
         signoffEl.style.display = 'block';
         letterScroll.scrollTop = letterScroll.scrollHeight;
         letterFinishCta.style.display = 'flex';
@@ -3044,6 +3074,7 @@
       isDipping = false;
       sketchElapsed = 0;
       letterScroll.scrollTop = 0;
+      letterScroll.classList.remove('finished');
       washGroup.style.opacity = 0;
       silhouetteFills.style.opacity = '0';
       strokeEls.forEach((el, i) => {
