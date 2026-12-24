@@ -8,7 +8,7 @@
   <meta property="og:description" content="A little birthday surprise made just for you — unlocking December 27 at 12:00 AM IST." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-top: #140f2d;
@@ -135,11 +135,15 @@
     }
 
     .subtitle {
-      font-size: 13px;
-      color: var(--text-soft);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(17px, 4.4vw, 20px);
+      line-height: 1.45;
+      color: rgba(255, 241, 204, 0.9);
       text-align: center;
-      margin-top: 6px;
-      letter-spacing: 0.03em;
+      margin-top: 8px;
+      max-width: 340px;
+      letter-spacing: 0.02em;
     }
 
     /* Countdown Grid */
@@ -147,7 +151,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin: 30px 0 26px;
+      margin: 26px 0 24px;
       width: 100%;
       max-width: 360px;
     }
@@ -168,7 +172,7 @@
       line-height: 1;
     }
     .time-label {
-      font-size: 9px;
+      font-size: 8.5px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: rgba(245, 210, 122, 0.8);
@@ -948,7 +952,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Scene 4: Swap-Any-Tile Puzzle */
+    /* Scene 4: Sliding Puzzle */
     #scene-puzzle {
       padding-top: max(30px, env(safe-area-inset-top));
       padding-bottom: max(22px, env(safe-area-inset-bottom));
@@ -978,14 +982,14 @@
       background-size: 300% 300%;
       background-repeat: no-repeat;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
     .puzzle-tile:active { transform: scale(0.96); }
-    .puzzle-tile.selected {
-      transform: scale(0.95);
-      border: 2.5px solid #fce29f;
-      box-shadow: 0 0 18px rgba(245, 210, 122, 0.85), inset 0 0 0 1.5px rgba(255, 255, 255, 0.45);
-      z-index: 2;
+    .puzzle-tile.empty {
+      background: rgba(255, 248, 236, 0.04);
+      border-style: dashed;
+      border-color: rgba(245, 210, 122, 0.2);
+      cursor: default;
     }
 
     .puzzle-status {
@@ -1185,6 +1189,185 @@
       will-change: transform;
       filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.32));
     }
+
+    /* Scene 6: Make a Wish · Glowing Wish Boxes */
+    #scene-wish {
+      padding: max(24px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+      justify-content: center;
+    }
+
+    .lantern-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 18;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .wish-card {
+      position: relative;
+      z-index: 20;
+      width: min(92vw, 390px);
+      padding: 28px 20px 24px;
+      border-radius: 24px;
+      background: rgba(18, 13, 38, 0.72);
+      border: 1px solid rgba(245, 210, 122, 0.28);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        inset 0 0 40px rgba(245, 210, 122, 0.05);
+      text-align: center;
+    }
+
+    .wish-subtitle {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-soft);
+      margin: 8px auto 20px;
+      max-width: 290px;
+    }
+
+    .wish-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .wish-input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 210, 122, 0.35);
+      background: rgba(10, 7, 24, 0.65);
+      color: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wish-input::placeholder {
+      color: rgba(255, 248, 236, 0.45);
+    }
+
+    .wish-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(245, 210, 122, 0.2);
+    }
+
+    .wish-release-btn {
+      flex-shrink: 0;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #fce29f 0%, #e5b85c 55%, #c9973b 100%);
+      color: #1a1026;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(245, 210, 122, 0.28);
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .wish-release-btn:active { transform: scale(0.95); }
+
+    .wish-presets {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wish-pill {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 210, 122, 0.28);
+      background: rgba(255, 248, 236, 0.05);
+      color: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .wish-pill:hover {
+      background: rgba(245, 210, 122, 0.14);
+      border-color: rgba(245, 210, 122, 0.55);
+    }
+
+    .wish-pill:active { transform: scale(0.98); }
+
+    .wish-footer {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .wish-counter {
+      margin-top: 14px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245, 210, 122, 0.78);
+      min-height: 16px;
+    }
+
+    /* Floating Glowing Wish Box */
+    .sky-lantern {
+      position: absolute;
+      bottom: -80px;
+      width: clamp(168px, 48vw, 236px);
+      min-height: 58px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(255, 224, 148, 0.96) 0%, rgba(235, 168, 66, 0.92) 55%, rgba(196, 122, 34, 0.88) 100%);
+      border: 1px solid rgba(255, 245, 205, 0.72);
+      box-shadow:
+        0 0 26px rgba(245, 190, 85, 0.58),
+        0 0 64px rgba(230, 155, 50, 0.28),
+        inset 0 1px 12px rgba(255, 255, 235, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #24120c;
+      font-family: 'Caveat', cursive;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.2;
+      will-change: transform, opacity;
+      animation: wishBoxRise var(--dur, 8.8s) cubic-bezier(0.22, 0.88, 0.36, 1) forwards;
+    }
+
+    @keyframes wishBoxRise {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.92);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.96;
+      }
+      45% {
+        transform: translate3d(var(--drift-1, 10px), -42vh, 0) scale(1);
+        opacity: 0.82;
+      }
+      78% {
+        transform: translate3d(var(--drift-2, -10px), -78vh, 0) scale(0.97);
+        opacity: 0.42;
+      }
+      100% {
+        transform: translate3d(var(--drift-3, 6px), -114vh, 0) scale(0.94);
+        opacity: 0;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1197,7 +1380,7 @@
   <section class="scene active" id="scene-countdown">
     <div class="eyebrow">Locked Until December 27 · 12:00 AM IST</div>
     <h1 class="title-gold">Counting Down<br />to You</h1>
-    <p class="subtitle">Something magical is waiting for you at midnight.</p>
+    <p class="subtitle">At midnight, the stars align to unlock something magical for you. Honestly, they’re still trying to match the magic you bring—meanwhile, I just stayed up coding a website to keep up.</p>
 
     <div class="countdown-grid">
       <div class="time-box">
@@ -1293,7 +1476,7 @@
   <!-- SCENE 3: MOMENTS 2-PAGE SCRAPBOOK FLIPBOOK -->
   <section class="scene" id="scene-moments">
     <h2 class="title-gold" style="font-size: clamp(30px, 7.8vw, 44px); margin-bottom: 4px;">Our 2026 Season Finale</h2>
-    <p class="subtitle" style="margin-top: 0; font-size: 12.5px; letter-spacing: 0.04em;">12 months, 47 blurry photos, and zero regrets.</p>
+    <p class="subtitle" style="margin-top: 0; font-size: 13.5px; letter-spacing: 0.02em;">12 months, 47 blurry photos, and zero regrets.</p>
 
     <div class="flipbook-wrap">
       <div class="book-viewport" id="book-viewport">
@@ -1348,11 +1531,11 @@
     </div>
   </section>
 
-  <!-- SCENE 4: SWAP-ANY-TILE PUZZLE -->
+  <!-- SCENE 4: SLIDING PUZZLE -->
   <section class="scene" id="scene-puzzle">
     <div class="eyebrow">One Last Little Challenge</div>
     <h2 class="title-gold" style="font-size: clamp(28px, 7vw, 38px);">Put Us Together</h2>
-    <p class="subtitle">Tap any two boxes to swap them into place.</p>
+    <p class="subtitle">Tap a tile next to the empty space to slide it.</p>
 
     <div class="puzzle-board" id="puzzle-board"></div>
     <div class="puzzle-status" id="puzzle-status"></div>
@@ -1474,9 +1657,46 @@
     </div>
 
     <div class="scene5-actions">
+      <button class="pill-btn" id="letter-to-wish" type="button">make a wish ✨</button>
       <button class="pill-btn" id="letter-replay-btn" type="button">replay reveal</button>
       <button class="pill-btn" id="letter-back-puzzle" type="button">back to puzzle</button>
       <button class="pill-btn" id="letter-back-moments" type="button">back to moments</button>
+    </div>
+  </section>
+
+  <!-- SCENE 6: MAKE A WISH / GLOWING WISH BOXES -->
+  <section class="scene" id="scene-wish">
+    <div class="lantern-layer" id="lantern-layer" aria-hidden="true"></div>
+
+    <div class="wish-card">
+      <div class="eyebrow">Make a Wish</div>
+      <h2 class="title-gold" style="font-size: clamp(32px, 8.5vw, 44px);">Light up the sky</h2>
+      <p class="wish-subtitle">Type your own wish and send it drifting up into the stars, or tap a wish below.</p>
+
+      <div class="wish-input-row">
+        <input
+          type="text"
+          id="wish-input"
+          class="wish-input"
+          placeholder="Write your birthday wish..."
+          maxlength="80"
+          autocomplete="off"
+        />
+        <button type="button" id="wish-release-btn" class="wish-release-btn">Release 🏮</button>
+      </div>
+
+      <div class="wish-presets">
+        <button type="button" class="wish-pill" data-wish="Endless laughter &amp; joy">Endless laughter &amp; joy</button>
+        <button type="button" class="wish-pill" data-wish="A thousand new adventures">A thousand new adventures</button>
+        <button type="button" class="wish-pill" data-wish="Always you &amp; me ♥">Always you &amp; me ♥</button>
+      </div>
+
+      <div class="wish-counter" id="wish-counter"></div>
+    </div>
+
+    <div class="wish-footer">
+      <button class="pill-btn" id="wish-back-letter" type="button">back to letter</button>
+      <button class="pill-btn" id="wish-back-moments" type="button">back to moments</button>
     </div>
   </section>
 
@@ -1636,6 +1856,7 @@
     const sceneMoments = document.getElementById('scene-moments');
     const scenePuzzle = document.getElementById('scene-puzzle');
     const sceneLetter = document.getElementById('scene-letter');
+    const sceneWish = document.getElementById('scene-wish');
     const video = document.getElementById('magic-video');
     const videoOverlay = document.getElementById('video-overlay');
     const videoShield = document.getElementById('video-shield');
@@ -2504,13 +2725,11 @@
       showScene(scenePuzzle);
     });
 
-    // 7. Scene 4: 3x3 Swap-Any-Tile Puzzle (puzzel.png)
+    // 7. Scene 4: 3x3 Sliding Puzzle (puzzel.png)
     const puzzleBoard = document.getElementById('puzzle-board');
     const puzzleStatus = document.getElementById('puzzle-status');
     const toLetterBtn = document.getElementById('to-letter-btn');
     let tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-    let selectedTileIdx = null;
-    let swapCount = 0;
 
     function isSolved() {
       return tiles.every((val, idx) => val === idx);
@@ -2521,55 +2740,48 @@
       tiles.forEach((val, idx) => {
         const tile = document.createElement('button');
         tile.type = 'button';
-        tile.className = 'puzzle-tile' + (idx === selectedTileIdx ? ' selected' : '');
-        const col = val % 3;
-        const row = Math.floor(val / 3);
-        tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
-        tile.setAttribute('aria-label', `Puzzle piece ${val + 1} at position ${idx + 1}`);
-        tile.addEventListener('click', () => handleTileSelect(idx));
+        tile.className = 'puzzle-tile' + (val === 8 ? ' empty' : '');
+        if (val !== 8) {
+          const col = val % 3;
+          const row = Math.floor(val / 3);
+          tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+          tile.addEventListener('click', () => moveTile(idx));
+        }
         puzzleBoard.appendChild(tile);
       });
     }
 
-    function handleTileSelect(idx) {
-      if (selectedTileIdx === null) {
-        selectedTileIdx = idx;
-        puzzleStatus.textContent = 'Tap another box to swap';
-        renderPuzzle();
-        return;
-      }
-
-      if (selectedTileIdx === idx) {
-        selectedTileIdx = null;
-        puzzleStatus.textContent = '';
-        renderPuzzle();
-        return;
-      }
-
-      [tiles[selectedTileIdx], tiles[idx]] = [tiles[idx], tiles[selectedTileIdx]];
-      selectedTileIdx = null;
-      swapCount++;
+    function moveTile(idx) {
+      const emptyIdx = tiles.indexOf(8);
+      const r1 = Math.floor(idx / 3), c1 = idx % 3;
+      const r2 = Math.floor(emptyIdx / 3), c2 = emptyIdx % 3;
+      if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) return;
+      [tiles[idx], tiles[emptyIdx]] = [tiles[emptyIdx], tiles[idx]];
       renderPuzzle();
-
       if (isSolved()) {
-        puzzleStatus.textContent = `You solved it in ${swapCount} swaps! ✨`;
+        puzzleStatus.textContent = 'You solved it! ✨';
         toLetterBtn.style.display = 'inline-block';
-      } else {
-        puzzleStatus.textContent = `Swaps: ${swapCount}`;
       }
     }
 
     function shufflePuzzle() {
       tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-      for (let i = tiles.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
+      let emptyIdx = 8;
+      let prevIdx = -1;
+      for (let i = 0; i < 40; i++) {
+        const r = Math.floor(emptyIdx / 3), c = emptyIdx % 3;
+        const neighbors = [];
+        if (r > 0) neighbors.push(emptyIdx - 3);
+        if (r < 2) neighbors.push(emptyIdx + 3);
+        if (c > 0) neighbors.push(emptyIdx - 1);
+        if (c < 2) neighbors.push(emptyIdx + 1);
+        const filtered = neighbors.filter(n => n !== prevIdx);
+        const pick = filtered[Math.floor(Math.random() * filtered.length)];
+        [tiles[emptyIdx], tiles[pick]] = [tiles[pick], tiles[emptyIdx]];
+        prevIdx = emptyIdx;
+        emptyIdx = pick;
       }
-      if (isSolved()) {
-        [tiles[0], tiles[1]] = [tiles[1], tiles[0]];
-      }
-      selectedTileIdx = null;
-      swapCount = 0;
+      if (isSolved()) shufflePuzzle();
       puzzleStatus.textContent = '';
       toLetterBtn.style.display = 'none';
       renderPuzzle();
@@ -2578,7 +2790,6 @@
     document.getElementById('puzzle-shuffle-btn').addEventListener('click', shufflePuzzle);
     document.getElementById('puzzle-skip-btn').addEventListener('click', () => {
       tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-      selectedTileIdx = null;
       renderPuzzle();
       puzzleStatus.textContent = 'Letter unlocked ✨';
       toLetterBtn.style.display = 'inline-block';
@@ -2796,10 +3007,82 @@
 
     bottleBtn.addEventListener('click', doubleDipAndRefill);
     document.getElementById('letter-replay-btn').addEventListener('click', startScene5);
+    document.getElementById('letter-to-wish').addEventListener('click', () => {
+      showScene(sceneWish);
+    });
     document.getElementById('letter-back-puzzle').addEventListener('click', () => {
       showScene(scenePuzzle);
     });
     document.getElementById('letter-back-moments').addEventListener('click', () => {
+      showScene(sceneMoments);
+      renderFlipbook();
+    });
+
+    // 9. Scene 6: Make a Wish · Glowing Wish Boxes
+    const lanternLayer = document.getElementById('lantern-layer');
+    const wishInput = document.getElementById('wish-input');
+    const wishReleaseBtn = document.getElementById('wish-release-btn');
+    const wishCounter = document.getElementById('wish-counter');
+    let releasedCount = 0;
+
+    function spawnLantern(text) {
+      const clean = (text || '').trim();
+      if (!clean) return;
+
+      const el = document.createElement('div');
+      el.className = 'sky-lantern';
+      el.textContent = clean;
+
+      const leftPct = 16 + Math.random() * 44;
+      const dur = (8.2 + Math.random() * 2.8).toFixed(2);
+      const drift1 = (Math.random() * 28 - 14).toFixed(0);
+      const drift2 = (Math.random() * 28 - 14).toFixed(0);
+      const drift3 = (Math.random() * 28 - 14).toFixed(0);
+
+      el.style.left = `${leftPct}%`;
+      el.style.setProperty('--dur', `${dur}s`);
+      el.style.setProperty('--drift-1', `${drift1}px`);
+      el.style.setProperty('--drift-2', `${drift2}px`);
+      el.style.setProperty('--drift-3', `${drift3}px`);
+
+      lanternLayer.appendChild(el);
+      el.addEventListener('animationend', () => el.remove());
+
+      releasedCount++;
+      wishCounter.textContent =
+        releasedCount === 1
+          ? '1 wish drifting into the stars ✨'
+          : `${releasedCount} wishes drifting into the stars ✨`;
+    }
+
+    wishReleaseBtn.addEventListener('click', () => {
+      const text = wishInput.value.trim();
+      if (!text) {
+        wishInput.focus();
+        return;
+      }
+      spawnLantern(text);
+      wishInput.value = '';
+    });
+
+    wishInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        wishReleaseBtn.click();
+      }
+    });
+
+    document.querySelectorAll('.wish-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        spawnLantern(btn.dataset.wish || btn.textContent);
+      });
+    });
+
+    document.getElementById('wish-back-letter').addEventListener('click', () => {
+      showScene(sceneLetter);
+    });
+
+    document.getElementById('wish-back-moments').addEventListener('click', () => {
       showScene(sceneMoments);
       renderFlipbook();
     });
