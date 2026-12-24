@@ -182,15 +182,19 @@
     /* Buttons */
     .btn-primary {
       margin-top: 10px;
-      padding: 14px 34px;
+      padding: 14px 28px;
       border-radius: 999px;
       border: none;
       background: linear-gradient(135deg, #fce29f 0%, #e5b85c 55%, #c9973b 100%);
       color: #1a1026;
       font-family: 'Montserrat', sans-serif;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       box-shadow: 0 8px 26px rgba(245, 210, 122, 0.3);
       transition: transform 0.2s ease, opacity 0.2s ease;
@@ -490,7 +494,7 @@
 
     .cake-modal-card {
       width: 100%;
-      max-width: 340px;
+      max-width: 350px;
       background: linear-gradient(160deg, rgba(35, 21, 61, 0.98), rgba(16, 9, 32, 0.99));
       border: 1px solid rgba(245, 210, 122, 0.52);
       border-radius: 24px;
@@ -945,14 +949,14 @@
       animation: fadeUpUnlock 0.55s ease;
     }
     #to-puzzle-btn.unlocked {
-      display: inline-block;
+      display: inline-flex;
     }
     @keyframes fadeUpUnlock {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Scene 4: Sliding Puzzle */
+    /* Scene 4: Seamless Any-Tile Swap Puzzle */
     #scene-puzzle {
       padding-top: max(30px, env(safe-area-inset-top));
       padding-bottom: max(22px, env(safe-area-inset-bottom));
@@ -962,42 +966,48 @@
       position: relative;
       width: min(82vw, 300px);
       height: min(82vw, 300px);
-      margin: 20px auto 14px;
+      margin: 20px auto 16px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      gap: 4px;
-      padding: 6px;
-      border-radius: 18px;
-      border: 1.5px solid rgba(245, 210, 122, 0.45);
-      background: rgba(16, 11, 34, 0.72);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5), 0 0 28px rgba(245, 210, 122, 0.14);
+      gap: 0;
+      padding: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid rgba(245, 210, 122, 0.52);
+      background: #140f2d;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55), 0 0 28px rgba(245, 210, 122, 0.16);
     }
 
     .puzzle-tile {
-      border-radius: 10px;
-      border: 1px solid rgba(245, 210, 122, 0.3);
+      border-radius: 0;
+      border: none;
       background-color: #1a1236;
       background-image: url('puzzel.png');
       background-size: 300% 300%;
       background-repeat: no-repeat;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease;
+      position: relative;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
     }
-    .puzzle-tile:active { transform: scale(0.96); }
-    .puzzle-tile.empty {
-      background: rgba(255, 248, 236, 0.04);
-      border-style: dashed;
-      border-color: rgba(245, 210, 122, 0.2);
-      cursor: default;
+    .puzzle-tile:active { transform: scale(0.98); }
+    .puzzle-tile.selected {
+      z-index: 3;
+      box-shadow: inset 0 0 0 3px var(--gold), 0 0 18px rgba(245, 210, 122, 0.65);
+      filter: brightness(1.08);
     }
 
-    .puzzle-status {
-      font-size: 12px;
-      color: var(--gold);
-      min-height: 18px;
+    .puzzle-choice-row {
+      display: none;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
       margin-bottom: 6px;
-      letter-spacing: 0.06em;
+      animation: fadeUpUnlock 0.45s ease;
+    }
+    .puzzle-choice-row.visible {
+      display: flex;
     }
 
     /* Scene 5: Sketchbook Letter & Eiffel Skyline */
@@ -1437,7 +1447,7 @@
         <p class="cake-modal-text">
           Here’s to thirty wonderful years of you — may this new chapter bring endless laughter, adventures, and every dream your heart holds.
         </p>
-        <button id="btn-cut-again" class="btn-primary" type="button" style="width: 100%;">See Your Year in Moments ✨</button>
+        <button id="btn-cut-again" class="btn-primary" type="button" style="width: 100%;">Open Our Scrapbook</button>
       </div>
     </div>
   </section>
@@ -1492,7 +1502,7 @@
         <button class="nav-circle-btn" id="book-next-btn" type="button" aria-label="Next page">›</button>
       </div>
 
-      <button class="btn-primary" id="to-puzzle-btn" type="button">Survive One Last Brain Teaser 🧩</button>
+      <button class="btn-primary" id="to-puzzle-btn" type="button">Survive One Last Brain Teaser</button>
     </div>
 
     <div class="env-actions">
@@ -1500,16 +1510,18 @@
     </div>
   </section>
 
-  <!-- SCENE 4: SLIDING PUZZLE -->
+  <!-- SCENE 4: SEAMLESS ANY-TILE SWAP PUZZLE -->
   <section class="scene" id="scene-puzzle">
     <div class="eyebrow">One Last Little Challenge</div>
     <h2 class="title-gold" style="font-size: clamp(28px, 7vw, 38px);">Put Us Together</h2>
-    <p class="subtitle">Tap a tile next to the empty space to slide it.</p>
+    <p class="subtitle">Tap any two tiles to swap them into place.</p>
 
     <div class="puzzle-board" id="puzzle-board"></div>
-    <div class="puzzle-status" id="puzzle-status"></div>
 
-    <button class="btn-primary" id="to-letter-btn" style="display: none;">Read Your Letter ✨</button>
+    <div class="puzzle-choice-row" id="puzzle-choice-row">
+      <button class="pill-btn" id="puzzle-stay-btn" type="button">Stay Here</button>
+      <button class="btn-primary" id="to-letter-btn" type="button" style="margin-top: 0; padding: 11px 24px; font-size: 12.5px;">Read Your Letter</button>
+    </div>
 
     <div class="env-actions">
       <button class="small-btn" id="puzzle-shuffle-btn">shuffle</button>
@@ -2433,7 +2445,7 @@
     resizeCake();
     requestAnimationFrame(drawCakeScene);
 
-    // 6. Scene 3: Responsive 2-Page Scrapbook Flipbook (Smooth Cover Hinge + Synced Cross-Fade)
+    // 6. Scene 3: Responsive 2-Page Scrapbook Flipbook
     const ASSET_VERSION = 'sync-flip-2';
 
     const MONTHS = [
@@ -2693,11 +2705,13 @@
       showScene(scenePuzzle);
     });
 
-    // 7. Scene 4: 3x3 Sliding Puzzle (puzzel.png)
+    // 7. Scene 4: Seamless Any-Tile Swap 3x3 Puzzle (puzzel.png)
     const puzzleBoard = document.getElementById('puzzle-board');
-    const puzzleStatus = document.getElementById('puzzle-status');
+    const puzzleChoiceRow = document.getElementById('puzzle-choice-row');
+    const puzzleStayBtn = document.getElementById('puzzle-stay-btn');
     const toLetterBtn = document.getElementById('to-letter-btn');
     let tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    let selectedTileIdx = null;
 
     function isSolved() {
       return tiles.every((val, idx) => val === idx);
@@ -2708,59 +2722,57 @@
       tiles.forEach((val, idx) => {
         const tile = document.createElement('button');
         tile.type = 'button';
-        tile.className = 'puzzle-tile' + (val === 8 ? ' empty' : '');
-        if (val !== 8) {
-          const col = val % 3;
-          const row = Math.floor(val / 3);
-          tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
-          tile.addEventListener('click', () => moveTile(idx));
-        }
+        tile.className = 'puzzle-tile' + (selectedTileIdx === idx ? ' selected' : '');
+        const col = val % 3;
+        const row = Math.floor(val / 3);
+        tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+        tile.addEventListener('click', () => handleTileTap(idx));
         puzzleBoard.appendChild(tile);
       });
     }
 
-    function moveTile(idx) {
-      const emptyIdx = tiles.indexOf(8);
-      const r1 = Math.floor(idx / 3), c1 = idx % 3;
-      const r2 = Math.floor(emptyIdx / 3), c2 = emptyIdx % 3;
-      if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) return;
-      [tiles[idx], tiles[emptyIdx]] = [tiles[emptyIdx], tiles[idx]];
+    function handleTileTap(idx) {
+      if (selectedTileIdx === null) {
+        selectedTileIdx = idx;
+        renderPuzzle();
+        return;
+      }
+      if (selectedTileIdx === idx) {
+        selectedTileIdx = null;
+        renderPuzzle();
+        return;
+      }
+      [tiles[selectedTileIdx], tiles[idx]] = [tiles[idx], tiles[selectedTileIdx]];
+      selectedTileIdx = null;
       renderPuzzle();
       if (isSolved()) {
-        puzzleStatus.textContent = 'You solved it! ✨';
-        toLetterBtn.style.display = 'inline-block';
+        puzzleChoiceRow.classList.add('visible');
       }
     }
 
     function shufflePuzzle() {
       tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-      let emptyIdx = 8;
-      let prevIdx = -1;
-      for (let i = 0; i < 40; i++) {
-        const r = Math.floor(emptyIdx / 3), c = emptyIdx % 3;
-        const neighbors = [];
-        if (r > 0) neighbors.push(emptyIdx - 3);
-        if (r < 2) neighbors.push(emptyIdx + 3);
-        if (c > 0) neighbors.push(emptyIdx - 1);
-        if (c < 2) neighbors.push(emptyIdx + 1);
-        const filtered = neighbors.filter(n => n !== prevIdx);
-        const pick = filtered[Math.floor(Math.random() * filtered.length)];
-        [tiles[emptyIdx], tiles[pick]] = [tiles[pick], tiles[emptyIdx]];
-        prevIdx = emptyIdx;
-        emptyIdx = pick;
+      for (let i = tiles.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
       }
-      if (isSolved()) shufflePuzzle();
-      puzzleStatus.textContent = '';
-      toLetterBtn.style.display = 'none';
+      if (isSolved()) {
+        [tiles[0], tiles[1]] = [tiles[1], tiles[0]];
+      }
+      selectedTileIdx = null;
+      puzzleChoiceRow.classList.remove('visible');
       renderPuzzle();
     }
 
     document.getElementById('puzzle-shuffle-btn').addEventListener('click', shufflePuzzle);
     document.getElementById('puzzle-skip-btn').addEventListener('click', () => {
       tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      selectedTileIdx = null;
       renderPuzzle();
-      puzzleStatus.textContent = 'Letter unlocked ✨';
-      toLetterBtn.style.display = 'inline-block';
+      puzzleChoiceRow.classList.add('visible');
+    });
+    puzzleStayBtn.addEventListener('click', () => {
+      puzzleChoiceRow.classList.remove('visible');
     });
     document.getElementById('puzzle-back-moments').addEventListener('click', () => {
       showScene(sceneMoments);
