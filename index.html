@@ -93,7 +93,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 20px 64px;
+      padding: 24px 20px 44px;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -247,23 +247,6 @@
       padding: 28px 22px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 42px rgba(245, 210, 122, 0.18);
     }
-
-    .text-link {
-      position: fixed;
-      bottom: 52px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: none;
-      border: none;
-      color: rgba(255, 248, 236, 0.42);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: lowercase;
-      cursor: pointer;
-      z-index: 20;
-    }
-    .text-link:hover { color: var(--gold); }
 
     /* Scene 1: Video Reveal Wrapper */
     .env-header {
@@ -423,7 +406,7 @@
     #scene-cake {
       justify-content: flex-start;
       padding-top: max(32px, env(safe-area-inset-top));
-      padding-bottom: max(56px, env(safe-area-inset-bottom));
+      padding-bottom: max(36px, env(safe-area-inset-bottom));
     }
 
     .cake-header {
@@ -489,7 +472,7 @@
 
     .cake-footer {
       position: fixed;
-      bottom: max(50px, env(safe-area-inset-bottom));
+      bottom: max(28px, env(safe-area-inset-bottom));
       left: 0;
       right: 0;
       z-index: 20;
@@ -572,7 +555,7 @@
 
     /* Scene 3: Responsive 2-Page Scrapbook Flipbook */
     #scene-moments {
-      padding: max(20px, env(safe-area-inset-top)) 12px max(56px, env(safe-area-inset-bottom));
+      padding: max(20px, env(safe-area-inset-top)) 12px max(36px, env(safe-area-inset-bottom));
       justify-content: center;
     }
 
@@ -1063,7 +1046,7 @@
     /* Scene 5: Seamless Any-Tile Swap Puzzle */
     #scene-puzzle {
       padding-top: max(30px, env(safe-area-inset-top));
-      padding-bottom: max(56px, env(safe-area-inset-bottom));
+      padding-bottom: max(36px, env(safe-area-inset-bottom));
     }
 
     .puzzle-board {
@@ -1167,7 +1150,7 @@
 
     /* Scene 7: Pure White Sketchbook Letter & Dark Silhouette Eiffel Skyline */
     #scene-letter {
-      padding: max(18px, env(safe-area-inset-top)) 14px max(56px, env(safe-area-inset-bottom));
+      padding: max(18px, env(safe-area-inset-top)) 14px max(36px, env(safe-area-inset-bottom));
       justify-content: center;
     }
 
@@ -1415,7 +1398,7 @@
 
     /* Scene 8: Make a Wish · Glowing Wish Boxes */
     #scene-wish {
-      padding: max(24px, env(safe-area-inset-top)) 16px max(56px, env(safe-area-inset-bottom));
+      padding: max(24px, env(safe-area-inset-top)) 16px max(36px, env(safe-area-inset-bottom));
       justify-content: center;
     }
 
@@ -1564,50 +1547,6 @@
         transform var(--dur, 9.5s) linear,
         opacity var(--fade-dur, 2.8s) ease-in-out;
     }
-
-    /* Collapsible QA Footer Bar */
-    .qa-bar {
-      position: fixed;
-      left: 50%;
-      bottom: 8px;
-      transform: translateX(-50%);
-      z-index: 120;
-      display: flex;
-      gap: 5px;
-      align-items: center;
-      max-width: 96vw;
-      overflow-x: auto;
-      padding: 5px 8px;
-      border-radius: 999px;
-      background: rgba(11, 8, 28, 0.88);
-      border: 1px solid rgba(245, 210, 122, 0.38);
-      backdrop-filter: blur(8px);
-      scrollbar-width: none;
-    }
-    .qa-bar::-webkit-scrollbar { display: none; }
-    .qa-bar button {
-      flex: 0 0 auto;
-      border: 1px solid rgba(245, 210, 122, 0.25);
-      background: rgba(255, 248, 236, 0.06);
-      color: var(--cream);
-      border-radius: 999px;
-      padding: 4px 8px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9.5px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .qa-bar button.active-qa {
-      background: var(--gold);
-      color: #1a1026;
-      font-weight: 700;
-    }
-    .qa-bar.collapsed {
-      padding: 4px 10px;
-    }
-    .qa-bar.collapsed button:not(.qa-toggle) {
-      display: none;
-    }
   </style>
 </head>
 <body>
@@ -1642,7 +1581,6 @@
     </div>
 
     <button class="btn-primary" id="begin-btn" disabled>Locked until Midnight ✨</button>
-    <button class="text-link" id="preview-env-btn">preview envelope</button>
   </section>
 
   <!-- SCENE 1: MAGIC VIDEO REVEAL -->
@@ -2004,22 +1942,8 @@
     <path d="M8 56 L13 51" stroke="#1b1422" stroke-width="2.6" stroke-linecap="round" />
   </svg>
 
-  <div class="qa-bar collapsed" id="qa-bar" aria-label="Scene QA navigation">
-    <button type="button" class="qa-toggle" id="qa-toggle">QA</button>
-    <button type="button" data-qa="scene-countdown">0 Lock</button>
-    <button type="button" data-qa="scene-envelope">1 Video</button>
-    <button type="button" data-qa="scene-cake">2 Cake</button>
-    <button type="button" data-qa="scene-moments">3 Book</button>
-    <button type="button" data-qa="gamezone">GZ</button>
-    <button type="button" data-qa="scene-arrow">Bow</button>
-    <button type="button" data-qa="scene-puzzle">5 Puzzle</button>
-    <button type="button" data-qa="scene-tree">6 Tree</button>
-    <button type="button" data-qa="scene-letter">Letter</button>
-    <button type="button" data-qa="scene-wish">Wish</button>
-  </div>
-
   <script>
-    const UNLOCK_ALL_FOR_QA = true; // Set to false before final Dec 27 lock
+    const UNLOCK_ALL_FOR_QA = false; // Locked until Dec 27, 2026 00:00:00 IST
 
     // 1. Starfield & Shooting Stars
     const canvas = document.getElementById('sky-canvas');
@@ -2142,24 +2066,13 @@
 
     function updateCountdown() {
       const diff = targetTime - Date.now();
-      if (diff <= 0 || UNLOCK_ALL_FOR_QA) {
-        if (diff <= 0) {
-          cdDays.textContent = '00';
-          cdHours.textContent = '00';
-          cdMins.textContent = '00';
-          cdSecs.textContent = '00';
-        } else {
-          const d = Math.floor(diff / 86400000);
-          const h = Math.floor((diff % 86400000) / 3600000);
-          const m = Math.floor((diff % 3600000) / 60000);
-          const s = Math.floor((diff % 60000) / 1000);
-          cdDays.textContent = String(d).padStart(2, '0');
-          cdHours.textContent = String(h).padStart(2, '0');
-          cdMins.textContent = String(m).padStart(2, '0');
-          cdSecs.textContent = String(s).padStart(2, '0');
-        }
+      if (diff <= 0) {
+        cdDays.textContent = '00';
+        cdHours.textContent = '00';
+        cdMins.textContent = '00';
+        cdSecs.textContent = '00';
         beginBtn.disabled = false;
-        beginBtn.textContent = diff <= 0 ? 'Begin Your Surprise ✨' : 'Begin Your Surprise (QA) ✨';
+        beginBtn.textContent = 'Begin Your Surprise ✨';
         return;
       }
       const d = Math.floor(diff / 86400000);
@@ -2170,6 +2083,14 @@
       cdHours.textContent = String(h).padStart(2, '0');
       cdMins.textContent = String(m).padStart(2, '0');
       cdSecs.textContent = String(s).padStart(2, '0');
+
+      if (UNLOCK_ALL_FOR_QA) {
+        beginBtn.disabled = false;
+        beginBtn.textContent = 'Begin Your Surprise (QA) ✨';
+      } else {
+        beginBtn.disabled = true;
+        beginBtn.textContent = 'Locked until Midnight ✨';
+      }
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
@@ -2188,15 +2109,8 @@
     const videoOverlay = document.getElementById('video-overlay');
     const videoShield = document.getElementById('video-shield');
     const noteOverlay = document.getElementById('note-overlay');
-    const qaBar = document.getElementById('qa-bar');
     let currentScene = 'scene-countdown';
     let noteRevealTimer = null;
-
-    function syncQaHighlight() {
-      qaBar?.querySelectorAll('button[data-qa]').forEach((btn) => {
-        btn.classList.toggle('active-qa', btn.dataset.qa === currentScene);
-      });
-    }
 
     function clearNoteRevealTimer() {
       if (noteRevealTimer) {
@@ -2223,7 +2137,6 @@
       document.querySelectorAll('.scene').forEach(el => el.classList.remove('active'));
       targetEl.classList.add('active');
       currentScene = id;
-      syncQaHighlight();
 
       if (id === 'scene-arrow' && typeof startArrowGame === 'function') {
         startArrowGame();
@@ -2235,25 +2148,6 @@
         startScene5();
       }
     }
-
-    document.getElementById('qa-toggle')?.addEventListener('click', () => {
-      qaBar.classList.toggle('collapsed');
-    });
-
-    qaBar?.querySelectorAll('button[data-qa]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.qa;
-        if (target === 'gamezone') {
-          gamezoneModal.classList.add('show');
-          return;
-        }
-        gamezoneModal.classList.remove('show');
-        if (target === 'scene-envelope') resetVideoScene();
-        if (target === 'scene-cake') { resetCake(); showScene(sceneCake); resizeCake(); return; }
-        if (target === 'scene-moments') { showScene(sceneMoments); renderFlipbook(); return; }
-        showScene(target);
-      });
-    });
 
     function resetVideoScene() {
       clearNoteRevealTimer();
@@ -2279,11 +2173,6 @@
 
     beginBtn.addEventListener('click', () => {
       if (beginBtn.disabled) return;
-      resetVideoScene();
-      showScene(sceneEnvelope);
-    });
-
-    document.getElementById('preview-env-btn').addEventListener('click', () => {
       resetVideoScene();
       showScene(sceneEnvelope);
     });
@@ -2842,7 +2731,7 @@
     // 6. Scene 3: Responsive 2-Page Scrapbook Flipbook
     const ASSET_VERSION = 'sync-flip-2';
 
-      const MONTHS = [
+    const MONTHS = [
       { name: 'January',   file: 'jan.jpg',       note: "Helmet on, sunglasses up, and starting the year side by side on two wheels. No big itinerary yet—just good sunlight and the best co-pilot." },
       { name: 'February',  file: 'feb.jpg',       note: "Quiet evening at home, soft smiles, and the kind of slow hangouts that make doing nothing feel like a real plan." },
       { name: 'March',     file: 'march.jpg',     note: "A little blue on our cheeks, way too much smiling, and Holi chaos done exactly the way we like it." },
@@ -2856,7 +2745,6 @@
       { name: 'November',  file: 'november.jpg',  note: "Diwali lights, warm laughter, and soaking in the festive glow together—the brightest kind of pause before the year wraps up." },
       { name: 'December',  file: 'december.jpg',  note: "Made it to the finish line—and happy 30th to my favorite human. Here's to every new road ahead of us." }
     ];
-
 
     const bookCover = document.getElementById('book-cover');
     const bookSpread = document.getElementById('book-spread');
@@ -3869,7 +3757,6 @@
       renderFlipbook();
     });
 
-    syncQaHighlight();
     renderFlipbook();
     shufflePuzzle();
   </script>
