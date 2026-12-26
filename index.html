@@ -1716,7 +1716,7 @@
   <!-- SCENE 3: MOMENTS 2-PAGE SCRAPBOOK FLIPBOOK -->
   <section class="scene" id="scene-moments">
     <h2 class="title-gold" style="font-size: clamp(30px, 7.8vw, 44px); margin-bottom: 4px;">Our 2026 Season Finale</h2>
-    <p class="subtitle" style="margin-top: 0; font-size: 13.5px; letter-spacing: 0.02em;">12 months, 47 blurry photos, and zero regrets.</p>
+    <p class="subtitle" style="margin-top: 0; font-size: 13.5px; letter-spacing: 0.02em;">12 , 47 blurry photos, and zero regrets.</p>
 
     <div class="flipbook-wrap">
       <div class="book-viewport" id="book-viewport">
@@ -2842,20 +2842,21 @@
     // 6. Scene 3: Responsive 2-Page Scrapbook Flipbook
     const ASSET_VERSION = 'sync-flip-2';
 
-    const MONTHS = [
-      { name: 'January',   file: 'jan.jpg',       note: "Official start of 'this year we'll be super organized.' Status: still looking for the charger." },
-      { name: 'February',  file: 'feb.jpg',       note: "Still pretending we remember what happened in the first two weeks of the year." },
-      { name: 'March',     file: 'march.jpg',     note: "Survived another month of 'let's just stay in' vs. 'okay, fine, let's go out.'" },
-      { name: 'April',     file: 'april.jpg',     note: "Peak confidence that we can plan things ahead of time. Spoiler: we winged it." },
-      { name: 'May',       file: 'may.jpg',       note: "Somehow made it nearly halfway through 2026 without losing our minds." },
-      { name: 'June',      file: 'june.jpg',      note: "Mid-year review: 10/10 vibes, 2/10 decision-making on what to eat." },
-      { name: 'July',      file: 'july.jpg',      note: "Weather said stay inside. We debated it for 45 minutes and still went out." },
-      { name: 'August',    file: 'august.jpg',    note: "Another month of saying 'we need to take more photos' and taking 47 blurry ones." },
-      { name: 'September', file: 'september.jpg', note: "Officially entering the 'how is it almost October already?' phase of the year." },
-      { name: 'October',   file: 'october.jpg',   note: "Good times, questionable sleep schedules, and zero regrets." },
-      { name: 'November',  file: 'november.jpg',  note: "Mentally already in December. Physically still catching up from September." },
-      { name: 'December',  file: 'december.jpg',  note: "Made it to the finish line! Also, happy 30th to my favorite human. 🎉" }
+      const MONTHS = [
+      { name: 'January',   file: 'jan.jpg',       note: "Helmet on, sunglasses up, and starting the year side by side on two wheels. No big itinerary yet—just good sunlight and the best co-pilot." },
+      { name: 'February',  file: 'feb.jpg',       note: "Quiet evening at home, soft smiles, and the kind of slow hangouts that make doing nothing feel like a real plan." },
+      { name: 'March',     file: 'march.jpg',     note: "A little blue on our cheeks, way too much smiling, and Holi chaos done exactly the way we like it." },
+      { name: 'April',     file: 'april.jpg',     note: "Caught peeking through the balcony like a happy little secret. Proof that even a blurry, half-hidden glance can brighten the whole day." },
+      { name: 'May',       file: 'may.jpg',       note: "Puja thali in hand, bright yellow on, and bringing home our Mahindra XUV 3XO to kick off a brand-new chapter together." },
+      { name: 'June',      file: 'june.jpg',      note: "Quick elevator selfie before heading out—dressed up, looking good, and still taking five extra minutes just to decide where to start." },
+      { name: 'July',      file: 'july.jpg',      note: "Yellow and blue raincoats, mountain mist, and waterfalls behind us. Completely soaked, slightly chaotic, and having the best time." },
+      { name: 'August',    file: 'august.jpg',    note: "Long dinner table, warm lights, and the people who turn an ordinary evening out into a real memory." },
+      { name: 'September', file: 'september.jpg', note: "Bringing Bappa home in our new car for the very first time, with the whole family packed in—crowded seats, marigolds, and blessings all around." },
+      { name: 'October',   file: 'october.jpg',   note: "Mehndi on your palms, yellow in the frame, and that exact laugh that makes every festive moment feel extra special." },
+      { name: 'November',  file: 'november.jpg',  note: "Diwali lights, warm laughter, and soaking in the festive glow together—the brightest kind of pause before the year wraps up." },
+      { name: 'December',  file: 'december.jpg',  note: "Made it to the finish line—and happy 30th to my favorite human. Here's to every new road ahead of us." }
     ];
+
 
     const bookCover = document.getElementById('book-cover');
     const bookSpread = document.getElementById('book-spread');
